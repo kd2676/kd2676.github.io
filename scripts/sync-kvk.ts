@@ -83,6 +83,58 @@ async function saveToAll(relPath: string, content: string) {
   }
 }
 
+// Mùa KvK cho khung "My KvK": mùa đang diễn ra, nếu không có thì mùa gần nhất.
+// Ghi vào kingdom-snapshot.json (trường currentKvk) thay cho dữ liệu viết tay trước đây.
+async function updateCurrentKvk(activeLk: any, lostKingdoms: any[]) {
+  const latest = activeLk?.code
+    ? activeLk
+    : [...lostKingdoms]
+        .filter((l) => l && !l.canceled && l.openTime)
+        .sort((a, b) => new Date(b.openTime).getTime() - new Date(a.openTime).getTime())[0];
+  if (!latest?.code) return;
+
+  const story = STORY_MAP[Number(latest.storyId)] || { codePrefix: 'C', name: 'Lost Kingdom', cover: '' };
+  const now = Date.now();
+  const open = new Date(latest.openTime).getTime();
+  const close = latest.closeTime ? new Date(latest.closeTime).getTime() : NaN;
+  const status = latest.isActive || activeLk?.code === latest.code
+    ? 'active'
+    : Number.isFinite(close) && now >= close ? 'ended' : now < open ? 'upcoming' : 'active';
+
+  const participants: any[] = Array.isArray(latest.participants) ? latest.participants : [];
+  const homeServer = Number(kingdom) - 1000;
+  const home = participants.find((p) => Number(p.serverId) === homeServer || String(p.kingdomDisplay) === String(kingdom));
+  const campCounts = new Map<number, number>();
+  for (const p of participants) {
+    const camp = Number(p.campNum ?? p.camp);
+    if (Number.isFinite(camp)) campCounts.set(camp, (campCounts.get(camp) || 0) + 1);
+  }
+
+  const snapshotPath = path.resolve('public/kingdom-snapshot.json');
+  let snapshot: any = {};
+  try {
+    snapshot = JSON.parse(await readFile(snapshotPath, 'utf8'));
+  } catch {
+    snapshot = {};
+  }
+  snapshot.currentKvk = {
+    name: story.name,
+    code: `${story.codePrefix}${latest.code}`,
+    codeNumber: Number(latest.code),
+    season: latest.season,
+    storyId: Number(latest.storyId) || undefined,
+    startDate: String(latest.openTime).slice(0, 10),
+    endDate: latest.closeTime ? String(latest.closeTime).slice(0, 10) : undefined,
+    status,
+    coverUrl: story.cover ? `/covers/${story.cover}` : '',
+    totalKingdoms: participants.length || undefined,
+    camps: [...campCounts.entries()].sort((a, b) => a[0] - b[0]).map(([camp, count]) => ({ camp, count })),
+    yourCamp: home ? Number(home.campNum ?? home.camp) : undefined,
+  };
+  await saveToAll('kingdom-snapshot.json', JSON.stringify(snapshot, null, 2));
+  console.log(`🗡️ My KvK: ${snapshot.currentKvk.code} (${story.name}) — ${status}`);
+}
+
 export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
   console.log('🔄 Đang đồng bộ KvK Performance & Dashboard cho Kingdom 2676...');
   
@@ -107,6 +159,12 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
   }
 
   console.log(`Tìm thấy ${orderedCodes.length} mùa KvK của KD ${kingdom}:`, orderedCodes);
+
+  try {
+    await updateCurrentKvk(activeLk, lostKingdoms);
+  } catch (err) {
+    console.warn('⚠️ Không cập nhật được khung My KvK:', (err as Error).message);
+  }
 
   const kvkList: any[] = [];
 

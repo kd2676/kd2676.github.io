@@ -14,11 +14,39 @@ export interface ChronicleStage {
 export interface CurrentKvkInfo {
   name: string;
   code?: string;
+  codeNumber?: number;
+  season?: number;
+  storyId?: number;
   startDate?: string;
   endDate?: string;
+  /** 'active' | 'ended' | 'upcoming' (do scripts/sync-kvk.ts tính) */
   status?: string;
   coverUrl?: string;
+  totalKingdoms?: number;
+  camps?: { camp: number; count: number }[];
+  yourCamp?: number;
   chronicles?: ChronicleStage[];
+}
+
+const CAMP_INFO: Record<number, { key: string; name: string }> = {
+  1: { key: 'fire', name: 'Fire' },
+  2: { key: 'earth', name: 'Earth' },
+  3: { key: 'wind', name: 'Wind' },
+  4: { key: 'water', name: 'Water' },
+};
+
+// Bộ 26 giai đoạn có sẵn chỉ đúng cho kịch bản Mighty Assembly (storyId 21).
+const DEFAULT_CHRONICLES_STORY_ID = 21;
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function formatDay(iso: string | undefined, lang: 'vi' | 'en') {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return lang === 'vi'
+    ? `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`
+    : `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
 }
 
 interface CurrentKvkCardProps {
@@ -323,8 +351,23 @@ export function CurrentKvkCard({
   const elapsed = Math.max(0, Math.min(totalDuration, now - start));
   const progressPercent = Math.round((elapsed / totalDuration) * 100);
 
-  // Dynamic days left calculation (17 days left on Oct 30)
   const daysLeft = Math.max(0, Math.ceil((end - now) / (1000 * 60 * 60 * 24)));
+  const daysToStart = Math.max(0, Math.ceil((start - now) / (1000 * 60 * 60 * 24)));
+  const status: 'active' | 'ended' | 'upcoming' =
+    kvk?.status === 'ended' || kvk?.status === 'upcoming' || kvk?.status === 'active'
+      ? kvk.status
+      : now >= end ? 'ended' : now < start ? 'upcoming' : 'active';
+
+  const camps = kvk?.camps && kvk.camps.length > 0
+    ? kvk.camps
+    : [{ camp: 1, count: 9 }, { camp: 2, count: 10 }, { camp: 3, count: 11 }, { camp: 4, count: 5 }];
+  const yourCamp = kvk?.yourCamp ?? (kvk?.camps ? undefined : 3);
+  const totalKingdoms = kvk?.totalKingdoms ?? camps.reduce((n, c) => n + c.count, 0);
+
+  // Chỉ hiện chuỗi giai đoạn khi mùa đang diễn ra và có dữ liệu đúng cho kịch bản đó.
+  const showChronicles =
+    status === 'active' &&
+    ((kvk?.chronicles && kvk.chronicles.length > 0) || (kvk?.storyId ?? DEFAULT_CHRONICLES_STORY_ID) === DEFAULT_CHRONICLES_STORY_ID);
 
   const coverUrl = kvk?.coverUrl || '/covers/s21mighty_assembly_cover.png';
 
@@ -358,7 +401,11 @@ export function CurrentKvkCard({
         </div>
         <div className="my-kvk-top-title-wrap">
           <h3 className="my-kvk-top-title">My KvK</h3>
-          <span className="my-kvk-top-sub">Home kingdom · #2676</span>
+          <span className="my-kvk-top-sub">
+            {status === 'ended'
+              ? lang === 'vi' ? 'KvK gần nhất · đã kết thúc' : 'Latest KvK · ended'
+              : 'Home kingdom · #2676'}
+          </span>
         </div>
       </div>
 
@@ -372,6 +419,12 @@ export function CurrentKvkCard({
           <div className="my-kvk-banner-overlay">
             <span className="my-kvk-scenario-name">{name}</span>
             <h2 className="my-kvk-scenario-code">{code}</h2>
+            {status === 'ended' && (
+              <span className="my-kvk-status-pill ended">{lang === 'vi' ? 'Đã kết thúc' : 'Ended'}</span>
+            )}
+            {status === 'upcoming' && (
+              <span className="my-kvk-status-pill upcoming">{lang === 'vi' ? 'Sắp diễn ra' : 'Upcoming'}</span>
+            )}
           </div>
         </div>
 
@@ -379,41 +432,39 @@ export function CurrentKvkCard({
         <div className="my-kvk-content">
           {/* Kingdoms & Camps Info */}
           <div className="my-kvk-camps-meta">
-            Kingdoms: 35 · 4 camps
+            Kingdoms: {totalKingdoms} · {camps.length} camps
           </div>
 
           <div className="my-kvk-camps-grid">
-            <div className="my-kvk-camp-pill camp-fire" title="Fire Camp: 9 Kingdoms">
-              <span className="camp-dot dot-fire" />
-              <span className="camp-name">Fire</span>
-              <span className="camp-count">9 KD</span>
-            </div>
-
-            <div className="my-kvk-camp-pill camp-earth" title="Earth Camp: 10 Kingdoms">
-              <span className="camp-dot dot-earth" />
-              <span className="camp-name">Earth</span>
-              <span className="camp-count">10 KD</span>
-            </div>
-
-            <div className="my-kvk-camp-pill camp-wind is-yours" title="Wind Camp: 11 Kingdoms (Kingdom 2676 Camp)">
-              <span className="camp-dot dot-wind" />
-              <span className="camp-name">Wind</span>
-              <span className="camp-count">11 KD</span>
-              <span className="camp-yours-tag">· Yours</span>
-            </div>
-
-            <div className="my-kvk-camp-pill camp-water" title="Water Camp: 5 Kingdoms">
-              <span className="camp-dot dot-water" />
-              <span className="camp-name">Water</span>
-              <span className="camp-count">5 KD</span>
-            </div>
+            {camps.map(({ camp, count }) => {
+              const info = CAMP_INFO[camp] || { key: 'water', name: `Camp ${camp}` };
+              const isYours = camp === yourCamp;
+              return (
+                <div
+                  key={camp}
+                  className={`my-kvk-camp-pill camp-${info.key}${isYours ? ' is-yours' : ''}`}
+                  title={`${info.name} Camp: ${count} Kingdoms${isYours ? ' (Kingdom 2676 Camp)' : ''}`}
+                >
+                  <span className={`camp-dot dot-${info.key}`} />
+                  <span className="camp-name">{info.name}</span>
+                  <span className="camp-count">{count} KD</span>
+                  {isYours && <span className="camp-yours-tag">· Yours</span>}
+                </div>
+              );
+            })}
           </div>
 
           {/* War Phase & Progress Bar */}
           <div className="my-kvk-timeline-section">
             <div className="my-kvk-phase-header">
               <span className="phase-title">
-                War phase · <b>{daysLeft}d left</b>
+                {status === 'ended' && (lang === 'vi'
+                  ? <>KvK gần nhất · <b>đã kết thúc {formatDay(endDate, lang)}</b></>
+                  : <>Latest KvK · <b>ended {formatDay(endDate, lang)}</b></>)}
+                {status === 'upcoming' && (lang === 'vi'
+                  ? <>Sắp diễn ra · <b>còn {daysToStart} ngày</b></>
+                  : <>Upcoming · <b>starts in {daysToStart}d</b></>)}
+                {status === 'active' && <>War phase · <b>{daysLeft}d left</b></>}
               </span>
             </div>
 
@@ -427,8 +478,8 @@ export function CurrentKvkCard({
             </div>
 
             <div className="my-kvk-timeline-dates">
-              <span>Sep 25, 2026</span>
-              <span>Nov 16, 2026 · UTC</span>
+              <span>{formatDay(startDate, lang)}</span>
+              <span>{formatDay(endDate, lang)} · UTC</span>
             </div>
           </div>
 
@@ -447,7 +498,8 @@ export function CurrentKvkCard({
             </button>
           </div>
 
-          {/* Chronicles Section (Always visible) */}
+          {/* Chronicles: only while the season is running */}
+          {showChronicles && (
           <div className="my-kvk-chronicles-drawer">
             <div className="chronicles-header">
               <div className="chronicles-title-wrap">
@@ -515,6 +567,7 @@ export function CurrentKvkCard({
               ))}
             </div>
           </div>
+          )}
 
           {/* Footer Timestamp matching RoKStats */}
           <div className="my-kvk-footer">

@@ -96,7 +96,11 @@ async function applyOverviewData(overviewApiData: any) {
         troopPower: Number(top300.powerBreakdown?.troop) || 0,
         ch25Count: Number(top300.ch25Count) || 0,
         maxAcclaim: Number(top300.totalMaxAcclaim) || 0,
+        players: Number(overviewApiData.top300Aggregates?.countedPlayers) || 300,
         scannedAt: overviewApiData.latestDataHistory?.updatedAt,
+        trendPower: (Array.isArray(overviewApiData.top300Trend?.power) ? overviewApiData.top300Trend.power : [])
+          .slice(-30)
+          .map((p: any) => ({ x: String(p.x || '').slice(0, 10), y: Number(p.y) || 0 })),
       } : undefined,
     };
   }

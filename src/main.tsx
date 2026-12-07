@@ -64,7 +64,10 @@ type KingdomStats = {
   changeKill?: number;
   changeDead?: number;
   trend?: { power?: TrendPoint[]; kill?: TrendPoint[]; dead?: TrendPoint[] };
-  top300?: { power: number; killPoints: number; dead: number; troopPower: number; ch25Count: number; maxAcclaim: number; scannedAt?: string };
+  top300?: {
+    power: number; killPoints: number; dead: number; troopPower: number; ch25Count: number; maxAcclaim: number;
+    players?: number; scannedAt?: string; trendPower?: TrendPoint[];
+  };
 };
 type KingdomSnapshot = {
   kingdom: string; opened: string; king: string; kingAlliance: string; globalRank: number; capturedAt: string;
@@ -495,11 +498,23 @@ function App() {
   const total = (field: 'power' | 'killPoints' | 'dead' | 't4Kills' | 't5Kills') =>
     ks && ks[field] > 0 ? ks[field] : sum(rows, field);
 
+  const governorScanDate = useMemo(() => {
+    let latest = 0;
+    for (const row of rows) {
+      const t = row.snapshotTime ? new Date(row.snapshotTime).getTime() : NaN;
+      if (Number.isFinite(t) && t > latest) latest = t;
+    }
+    if (!latest) return null;
+    const d = new Date(latest);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${pad(d.getUTCDate())}/${pad(d.getUTCMonth() + 1)}/${d.getUTCFullYear()}`;
+  }, [rows]);
+
   const metrics = [
     {
       label: i18n.overview.metrics.governors,
       value: fmt.format(rows.length),
-      foot: i18n.overview.metrics.governorsFoot,
+      foot: governorScanDate ? i18n.governors.scanNote(governorScanDate) : i18n.overview.metrics.governorsFoot,
       iconClass: 'stat-icon-cyan',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -515,7 +530,7 @@ function App() {
       value: compact.format(total('power')),
       delta: ks?.changePower,
       trend: ks?.trend?.power,
-      foot: i18n.overview.metrics.powerFoot,
+      foot: snapshot?.globalRank ? i18n.overview.metrics.globalRank(snapshot.globalRank) : i18n.overview.metrics.powerFoot,
       iconClass: 'stat-icon-green',
       icon: (
         <svg viewBox="0 0 1024 1024" fill="currentColor">
@@ -624,28 +639,30 @@ function App() {
       )
     },
     {
-      label: i18n.overview.metrics.troopPower,
-      value: compact.format(sum(rows, 'troopPower')),
-      foot: i18n.overview.metrics.troopPowerFoot,
-      iconClass: 'stat-icon-emerald',
+      label: i18n.overview.metrics.top300Power,
+      value: ks?.top300?.power ? compact.format(ks.top300.power) : '—',
+      trend: ks?.top300?.trendPower,
+      foot: i18n.overview.metrics.top300PowerFoot(ks?.top300?.ch25Count ?? 0),
+      iconClass: 'stat-icon-amber',
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
-          <line x1="4" y1="22" x2="4" y2="15" />
+          <path d="M8 21h8" />
+          <path d="M12 17v4" />
+          <path d="M7 4h10v5a5 5 0 0 1-10 0V4z" />
+          <path d="M17 6h2a2 2 0 0 1 0 4h-2" />
+          <path d="M7 6H5a2 2 0 0 0 0 4h2" />
         </svg>
       )
     },
     {
-      label: i18n.overview.metrics.alliances,
-      value: fmt.format(alliances.length),
-      foot: i18n.overview.metrics.alliancesFoot,
-      iconClass: 'stat-icon-teal',
+      label: i18n.overview.metrics.top300Acclaim,
+      value: ks?.top300?.maxAcclaim ? compact.format(ks.top300.maxAcclaim) : '—',
+      foot: i18n.overview.metrics.top300AcclaimFoot(ks?.top300?.players ?? 300),
+      iconClass: 'stat-icon-red',
       icon: (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3 21h18" />
-          <path d="M5 21V7l4-4 4 4v14" />
-          <path d="M15 21V11l4-4v14" />
-          <rect x="8" y="11" width="2" height="3" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="6 13 12 7 18 13" />
+          <polyline points="6 19 12 13 18 19" />
         </svg>
       )
     },
@@ -878,7 +895,7 @@ function App() {
               lang={lang}
               onNavigateRanking={() => {
                 setKvkModalSection('ranking');
-                setSelectedKvkCode(13315);
+                setSelectedKvkCode(snapshot?.currentKvk?.codeNumber ?? 13315);
               }}
             />
 
@@ -1123,6 +1140,15 @@ function App() {
               </div>
               <span className="section-meta">{i18n.governors.countMeta(filtered.length, rows.length)}</span>
             </div>
+            {governorScanDate && (
+              <div className="governor-scan-note" title={i18n.governors.scanHint}>
+                <span className="governor-scan-icon" aria-hidden="true">🕒</span>
+                <span>
+                  <b>{i18n.governors.scanNote(governorScanDate)}</b>
+                  <small>{i18n.governors.scanHint}</small>
+                </span>
+              </div>
+            )}
             <div className="toolbar">
               <label className="search">
                 <span aria-hidden="true">⌕</span>
