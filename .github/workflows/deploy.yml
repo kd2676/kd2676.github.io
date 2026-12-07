@@ -54,6 +54,31 @@ jobs:
         with:
           path: './dist'
 
+  # Kiểm tra API ROKStats có đổi cấu trúc không. Chạy song song, không chặn deploy;
+  # nếu lỗi, run sẽ hiện đỏ và GitHub gửi email thông báo.
+  check-rokstats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Cài đặt thư viện
+        run: npm ci
+
+      - name: Đồng bộ và kiểm tra dữ liệu ROKStats
+        env:
+          ROKSTATS_SESSION: ${{ secrets.ROKSTATS_SESSION }}
+          ROKSTATS_KINGDOM: '2676'
+        run: |
+          npm run sync
+          node scripts/check-data.mjs
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
