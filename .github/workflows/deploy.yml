@@ -79,6 +79,30 @@ jobs:
           npm run sync
           node scripts/check-data.mjs
 
+  # Gọi Supabase định kỳ (cùng lịch 2 tiếng/lần) để project gói miễn phí không bị
+  # tạm dừng do 7 ngày không có hoạt động. Không chặn deploy; nếu lỗi, run hiện đỏ.
+  keep-supabase-alive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "::error::Chưa cấu hình secret VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY"
+            exit 1
+          fi
+          status=$(curl -sS -m 30 -o response.txt -w '%{http_code}' \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/kingdom_config?select=kingdom_id&limit=1" || echo 000)
+          echo "Supabase trả về HTTP $status"
+          if [ "$status" != "200" ]; then
+            head -c 300 response.txt 2>/dev/null; echo
+            echo "::error::Không gọi được Supabase (HTTP $status). Project có thể đã bị tạm dừng, sai URL/key, hoặc chưa tạo bảng kingdom_config."
+            exit 1
+          fi
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
