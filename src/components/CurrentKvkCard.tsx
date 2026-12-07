@@ -25,6 +25,16 @@ interface CurrentKvkCardProps {
   kvk?: CurrentKvkInfo;
   lang?: 'vi' | 'en';
   onNavigateRanking?: () => void;
+  checkedAt?: string;
+}
+
+function formatCheckedAt(iso?: string) {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleString('en-US', {
+    timeZone: 'UTC', year: '2-digit', month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit',
+  }) + ' UTC';
 }
 
 export const DEFAULT_CHRONICLES: ChronicleStage[] = [
@@ -294,6 +304,7 @@ export function CurrentKvkCard({
   kvk,
   lang = 'vi',
   onNavigateRanking,
+  checkedAt,
 }: CurrentKvkCardProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   
@@ -508,7 +519,7 @@ export function CurrentKvkCard({
           {/* Footer Timestamp matching RoKStats */}
           <div className="my-kvk-footer">
             <span className="my-kvk-checked">
-              🕒 Checked 10/30/26, 5:04 AM UTC
+              🕒 Checked {formatCheckedAt(checkedAt) ?? '—'}
             </span>
           </div>
         </div>

@@ -50,6 +50,19 @@ type RecentKing = {
   avatar: string;
   avatarFrame: string;
 };
+type KingdomStats = {
+  day?: string;
+  updatedAt?: string;
+  power: number;
+  killPoints: number;
+  dead: number;
+  t4Kills: number;
+  t5Kills: number;
+  changePower?: number;
+  changeKill?: number;
+  changeDead?: number;
+  top300?: { power: number; killPoints: number; dead: number; troopPower: number; ch25Count: number; maxAcclaim: number; scannedAt?: string };
+};
 type KingdomSnapshot = {
   kingdom: string; opened: string; king: string; kingAlliance: string; globalRank: number; capturedAt: string;
   alliances?: [string, string, string][];
@@ -58,6 +71,7 @@ type KingdomSnapshot = {
   currentKvk?: CurrentKvkInfo;
   currentKing?: CurrentKingInfo;
   recentKings?: RecentKing[];
+  kingdomStats?: KingdomStats;
 };
 type KingdomGuild = {
   guildId: number;
@@ -473,6 +487,11 @@ function App() {
     return filtered.slice(start, start + PAGE_SIZE);
   }, [filtered, govPage]);
 
+  // Ưu tiên số liệu toàn kingdom từ ROKStats overview; nếu chưa có thì cộng dồn từ danh sách governors.
+  const ks = snapshot?.kingdomStats;
+  const total = (field: 'power' | 'killPoints' | 'dead' | 't4Kills' | 't5Kills') =>
+    ks && ks[field] > 0 ? ks[field] : sum(rows, field);
+
   const metrics = [
     {
       label: i18n.overview.metrics.governors,
@@ -490,7 +509,7 @@ function App() {
     },
     {
       label: i18n.overview.metrics.power,
-      value: compact.format(sum(rows, 'power')),
+      value: compact.format(total('power')),
       foot: i18n.overview.metrics.powerFoot,
       iconClass: 'stat-icon-green',
       icon: (
@@ -503,7 +522,7 @@ function App() {
     },
     {
       label: i18n.overview.metrics.killPoints,
-      value: compact.format(sum(rows, 'killPoints')),
+      value: compact.format(total('killPoints')),
       foot: i18n.overview.metrics.killPointsFoot,
       iconClass: 'stat-icon-red',
       icon: (
@@ -516,7 +535,7 @@ function App() {
     },
     {
       label: i18n.overview.metrics.dead,
-      value: compact.format(sum(rows, 'dead')),
+      value: compact.format(total('dead')),
       foot: i18n.overview.metrics.deadFoot,
       iconClass: 'stat-icon-purple',
       icon: (
@@ -529,7 +548,7 @@ function App() {
     },
     {
       label: i18n.overview.metrics.t4Kills,
-      value: compact.format(sum(rows, 't4Kills')),
+      value: compact.format(total('t4Kills')),
       foot: i18n.overview.metrics.t4KillsFoot,
       iconClass: 'stat-icon-tier',
       icon: (
@@ -563,7 +582,7 @@ function App() {
     },
     {
       label: i18n.overview.metrics.t5Kills,
-      value: compact.format(sum(rows, 't5Kills')),
+      value: compact.format(total('t5Kills')),
       foot: i18n.overview.metrics.t5KillsFoot,
       iconClass: 'stat-icon-tier',
       icon: (
@@ -845,6 +864,7 @@ function App() {
             </div>
 
             <CurrentKvkCard
+              checkedAt={ks?.updatedAt}
               kvk={snapshot?.currentKvk}
               lang={lang}
               onNavigateRanking={() => {

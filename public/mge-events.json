@@ -1,20 +1,398 @@
 {
-  "updatedAt": "2026-10-27T17:30:01.895Z",
+  "updatedAt": "2026-12-07T08:03:26.711Z",
   "events": [
+    {
+      "id": "mge_bc36ff31877ee15bb101804a9ec12926",
+      "edition": 127,
+      "title": "Dec 14, 2026 · #127",
+      "dateLabel": "Dec 14, 2026",
+      "dates": "Dec 14, 2026 — Dec 20, 2026",
+      "status": "upcoming",
+      "commanders": [
+        "Selim I",
+        "Ivar",
+        "Tokugawa Ieyasu"
+      ],
+      "troopType": "infantry",
+      "rankings": []
+    },
+    {
+      "id": "mge_9ac1f4b620b0c0f847a38f7a5109abc3",
+      "edition": 126,
+      "title": "Nov 30, 2026 · #126",
+      "dateLabel": "Nov 30, 2026",
+      "dates": "Nov 30, 2026 — Dec 6, 2026",
+      "status": "closed",
+      "commanders": [
+        "Selim I",
+        "William Marshal",
+        "David IV"
+      ],
+      "troopType": "cavalry",
+      "rankings": [
+        {
+          "rank": 1,
+          "governorId": "2709537",
+          "name": "Ҝ0乇几iG",
+          "score": 12396617,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/2554018/2026-12-01/6DEDF3ED52CCD40056DB746C68F5F879_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_82.png"
+        },
+        {
+          "rank": 2,
+          "governorId": "125918725",
+          "name": "Sent0sa",
+          "score": 11716627,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-12-02/09ECBCA2A6906A19CCF2BAE41AE8A1F2_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
+        },
+        {
+          "rank": 3,
+          "governorId": "58947895",
+          "name": "Soda Pressed",
+          "score": 9080042,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/23693469/2026-07-29/27413CF6231CB605AC3AFD76A91858B3_250x250.jpg",
+          "avatarFrame": "https://imimg.lilithcdn.com/img_AvatarFrame_263.png"
+        },
+        {
+          "rank": 4,
+          "governorId": "15981459",
+          "name": "Noobo Genie",
+          "score": 8992347,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/14504362/2026-12-02/A0580745B1EB638DC1FFCC98F389BE47_250x250.jpg",
+          "avatarFrame": "https://imimg.lilithcdn.com/roc/img_AvatarFrame_261.png"
+        },
+        {
+          "rank": 5,
+          "governorId": "12550083",
+          "name": "ChefMex",
+          "score": 8888063,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/11405035/2026-07-16/897C5167B2FA69B6F270DD9A887BB9F3_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_31.png"
+        },
+        {
+          "rank": 6,
+          "governorId": "143088412",
+          "name": "EvohxStr8",
+          "score": 8372047,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/57925831/2026-02-18/139B2A3C7F411C4C75ACBBF0A1CBB733_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_237.png"
+        },
+        {
+          "rank": 7,
+          "governorId": "159631184",
+          "name": "匚六个 ヅ",
+          "score": 7588187,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/23367866/2026-10-31/3CBB9EED82D2BE363143BB7B1568BC9A_250x250.jpg",
+          "avatarFrame": "https://imimg.lilithcdn.com/roc/img_AvatarFrame_262.png"
+        },
+        {
+          "rank": 8,
+          "governorId": "120187563",
+          "name": "Aixleft",
+          "score": 7362676,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "http://imimg.lilithcdn.com/roc/img_player_head_festive_1023.png",
+          "avatarFrame": "null"
+        },
+        {
+          "rank": 9,
+          "governorId": "81617240",
+          "name": "JOKER ᴬʳᴹ",
+          "score": 6458309,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/IM/10043/0/12352/2024-10-28/64166365C433E5E634F0E4DEDE8524B4_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_206.png"
+        },
+        {
+          "rank": 10,
+          "governorId": "149530952",
+          "name": "Sterlingsilver",
+          "score": 6354597,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/207448894/2026-10-30/BB3AFE46C89FF419AB4A651548B1F753_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_230.png"
+        }
+      ]
+    },
+    {
+      "id": "mge_0e9f1e9aa8362f118c0d59f09b3eb38d",
+      "edition": 125,
+      "title": "Nov 16, 2026 · #125",
+      "dateLabel": "Nov 16, 2026",
+      "dates": "Nov 16, 2026 — Nov 22, 2026",
+      "status": "closed",
+      "commanders": [
+        "Selim I",
+        "Vercingetorix",
+        "Matthias I"
+      ],
+      "troopType": "leadership",
+      "rankings": [
+        {
+          "rank": 1,
+          "governorId": "15981459",
+          "name": "I am Genie",
+          "score": 14158975,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/14504362/2026-11-13/D513CC2A66A06BCB025C5B3DFF7E097A_250x250.jpg",
+          "avatarFrame": "null"
+        },
+        {
+          "rank": 2,
+          "governorId": "116999038",
+          "name": "S is Ffrshfr",
+          "score": 10533983,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/94919934/2026-10-07/5CC1139CA31D3A11136A0416648BEDB4_250x250.jpg",
+          "avatarFrame": "https://imimg.lilithcdn.com/roc/img_AvatarFrame_261.png"
+        },
+        {
+          "rank": 3,
+          "governorId": "34475412",
+          "name": "Hellebore",
+          "score": 9735942,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/404798/2026-02-24/D0DAE731D30841110C545CAED0F60A15_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_7.png"
+        },
+        {
+          "rank": 4,
+          "governorId": "135589782",
+          "name": "bighog",
+          "score": 9290820,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://imv2-gl.lilithgame.com/p/10043/0/135589782/220924/9AEC77B0E92A9022CE5467016589B084_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_26.png"
+        },
+        {
+          "rank": 5,
+          "governorId": "2709537",
+          "name": "Ҝ0乇几iG",
+          "score": 9184911,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/2554018/2026-11-04/4F4666C706A1682D000B01978EB0E0E9_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_82.png"
+        },
+        {
+          "rank": 6,
+          "governorId": "125918725",
+          "name": "Sent0sa",
+          "score": 7972552,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-11-13/90430AE24E11A6989B89F691A6759D9D_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
+        },
+        {
+          "rank": 7,
+          "governorId": "129642353",
+          "name": "๛ÐRACULEAツ",
+          "score": 7812581,
+          "allianceTag": "",
+          "allianceName": "",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/102932530/2026-08-09/E1442EB2CBBF8EA046BDDCF5E7ACF794_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
+        },
+        {
+          "rank": 8,
+          "governorId": "130928087",
+          "name": "Maximus180AD",
+          "score": 6648453,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/65434316/2026-03-28/AA9CB0239B4F400ABE19EA4795E6EC95_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
+        },
+        {
+          "rank": 9,
+          "governorId": "175779115",
+          "name": "Hellebud",
+          "score": 6426238,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/222136983/2026-08-09/DABF149F50E7D5901B82FE64C5935B80_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
+        },
+        {
+          "rank": 10,
+          "governorId": "141021766",
+          "name": "ᴷᴰJumbo",
+          "score": 6068281,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://imv2-gl.lilithgame.com/p/roc/avatar/141021766/24/03/26/6cf5f754a49b574b_800x800.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_149.png"
+        }
+      ]
+    },
     {
       "id": "mge_c4f02e23effa61dc505aef4758aa0e97",
       "edition": 124,
       "title": "Nov 2, 2026 · #124",
       "dateLabel": "Nov 2, 2026",
       "dates": "Nov 2, 2026 — Nov 8, 2026",
-      "status": "upcoming",
+      "status": "closed",
       "commanders": [
         "Hayam Wuruk",
         "Shapur I",
         "Choe Yeong"
       ],
-      "rankings": [],
-      "troopType": "archer"
+      "troopType": "archer",
+      "rankings": [
+        {
+          "rank": 1,
+          "governorId": "143713134",
+          "name": "ᴱᴰ Elite",
+          "score": 42613841,
+          "allianceTag": "07KT",
+          "allianceName": "聖殿騎士團",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/203835116/2026-11-03/4EF91F22E20082C981BE312478AA5764_250x250.jpg",
+          "avatarFrame": "https://imimg.lilithcdn.com/img_AvatarFrame_263.png"
+        },
+        {
+          "rank": 2,
+          "governorId": "125918725",
+          "name": "Sent0sa",
+          "score": 16123850,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-05-03/E8BF3318DAF4472684032FC72B027B85_250x250.jpg",
+          "avatarFrame": "https://imimg.lilithcdn.com/img_AvatarFrame_263.png"
+        },
+        {
+          "rank": 3,
+          "governorId": "116999038",
+          "name": "S is Ffrshfr",
+          "score": 13905167,
+          "allianceTag": "07KT",
+          "allianceName": "聖殿騎士團",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/94919934/2026-10-07/5CC1139CA31D3A11136A0416648BEDB4_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_239.png"
+        },
+        {
+          "rank": 4,
+          "governorId": "135640629",
+          "name": "Salsa Fierce",
+          "score": 9902256,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-03-25/08E6B087CE58952F2ACC2D266BC25246_250x250.jpg",
+          "avatarFrame": "https://imimg.lilithcdn.com/img_AvatarFrame_263.png"
+        },
+        {
+          "rank": 5,
+          "governorId": "15981459",
+          "name": "GovGenie",
+          "score": 8969801,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "http://imimg.lilithcdn.com/roc/img_player_head_Ryu_2.png",
+          "avatarFrame": "null"
+        },
+        {
+          "rank": 6,
+          "governorId": "2709537",
+          "name": "Ҝ0乇几iG",
+          "score": 8787564,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/2554018/2026-11-04/4F4666C706A1682D000B01978EB0E0E9_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_82.png"
+        },
+        {
+          "rank": 7,
+          "governorId": "135589782",
+          "name": "bighog",
+          "score": 7513905,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://imv2-gl.lilithgame.com/p/10043/0/135589782/220924/9AEC77B0E92A9022CE5467016589B084_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_26.png"
+        },
+        {
+          "rank": 8,
+          "governorId": "68208358",
+          "name": "Hope4Umay",
+          "score": 6683205,
+          "allianceTag": "IF28",
+          "allianceName": "Invincible Family 28",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/55813239/2026-09-26/4D2240F901E7A2F47FE35B1642ECC5CB_250x250.jpg",
+          "avatarFrame": "https://imimg.lilithcdn.com/roc/img_AvatarFrame_260.png"
+        },
+        {
+          "rank": 9,
+          "governorId": "151885905",
+          "name": "Gold x4",
+          "score": 5464568,
+          "allianceTag": "76F!",
+          "allianceName": "Farm76 fam",
+          "ch": 24,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/103166897/2026-08-20/35851123959C6485E7DC23EC689B9AE6_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_203.png"
+        },
+        {
+          "rank": 10,
+          "governorId": "132555150",
+          "name": "Gold x5",
+          "score": 4933626,
+          "allianceTag": "76F!",
+          "allianceName": "Farm76 fam",
+          "ch": 24,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/103166897/2026-08-20/35851123959C6485E7DC23EC689B9AE6_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_203.png"
+        }
+      ]
     },
     {
       "id": "mge_4aba898a434d9d95b55e41134b16cdd5",
@@ -28,6 +406,7 @@
         "Tokugawa Ieyasu",
         "Scipio Aemilianus"
       ],
+      "troopType": "infantry",
       "rankings": [
         {
           "rank": 1,
@@ -139,8 +518,7 @@
           "avatar": "https://plat-fau-global.lilithgame.com/p/IM/10043/0/12352/2024-10-28/64166365C433E5E634F0E4DEDE8524B4_250x250.jpg",
           "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_206.png"
         }
-      ],
-      "troopType": "infantry"
+      ]
     },
     {
       "id": "mge_b0ab2eb6ef3adb4a2f940262a014599e",
@@ -154,6 +532,7 @@
         "William Marshal",
         "Attila"
       ],
+      "troopType": "cavalry",
       "rankings": [
         {
           "rank": 1,
@@ -265,8 +644,7 @@
           "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/99997081/2026-08-12/10C66F8D1FB59D39345DF21A219DCC42_250x250.jpg",
           "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_26.png"
         }
-      ],
-      "troopType": "cavalry"
+      ]
     },
     {
       "id": "mge_dbd3e96edc6c6fa0c6e4aabea7072ae7",
@@ -280,6 +658,7 @@
         "Vercingetorix",
         "Heraclius"
       ],
+      "troopType": "leadership",
       "rankings": [
         {
           "rank": 1,
@@ -391,8 +770,7 @@
           "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/23367866/2026-02-06/E48656FD3C404A4DFD150BBE242B7F53_250x250.jpg",
           "avatarFrame": "https://imimg.lilithcdn.com/roc/img_AvatarFrame_259.png"
         }
-      ],
-      "troopType": "leadership"
+      ]
     },
     {
       "id": "mge_9c2b11f709e7dfa1cff3e99d627d0b73",
@@ -404,6 +782,7 @@
       "commanders": [
         "William Marshal"
       ],
+      "troopType": "leadership",
       "rankings": [
         {
           "rank": 1,
@@ -515,386 +894,7 @@
           "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/11405035/2026-07-16/897C5167B2FA69B6F270DD9A887BB9F3_250x250.jpg",
           "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_252.png"
         }
-      ],
-      "troopType": "leadership"
-    },
-    {
-      "id": "mge_6d06d4b71cc18e31e3d64a4fa872c733",
-      "edition": null,
-      "title": "Aug 24, 2026",
-      "dateLabel": "Aug 24, 2026",
-      "dates": "Aug 24, 2026 — Aug 30, 2026",
-      "status": "finished",
-      "commanders": [
-        "Ivar",
-        "Gorgo",
-        "Tokugawa Ieyasu"
-      ],
-      "rankings": [
-        {
-          "rank": 1,
-          "governorId": "116999038",
-          "name": "S is prafa34",
-          "score": 9088226,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/94919934/2025-05-28/CE5D92DD03BAE5D685A6B1D79D9A6E0A_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_239.png"
-        },
-        {
-          "rank": 2,
-          "governorId": "34475412",
-          "name": "Hellebore",
-          "score": 8977458,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/404798/2026-02-24/D0DAE731D30841110C545CAED0F60A15_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_7.png"
-        },
-        {
-          "rank": 3,
-          "governorId": "15981459",
-          "name": "Genie 乡 Elite",
-          "score": 8693230,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/14504362/2026-08-14/F9E55C11867EF316A328BC935FBCCBA0_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_16.png"
-        },
-        {
-          "rank": 4,
-          "governorId": "62108250",
-          "name": "k0eniG s K9",
-          "score": 8339107,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "http://imimg.lilithcdn.com/roc/img_player_head_SP_01.png",
-          "avatarFrame": "null"
-        },
-        {
-          "rank": 5,
-          "governorId": "129642353",
-          "name": "๛ÐRACULEAツ",
-          "score": 7812241,
-          "allianceTag": "",
-          "allianceName": "",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/102932530/2026-08-09/E1442EB2CBBF8EA046BDDCF5E7ACF794_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
-        },
-        {
-          "rank": 6,
-          "governorId": "135640629",
-          "name": "Salsa Fierce",
-          "score": 7632191,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-03-25/08E6B087CE58952F2ACC2D266BC25246_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_251.png"
-        },
-        {
-          "rank": 7,
-          "governorId": "156916258",
-          "name": "ᴱˢGympinky",
-          "score": 7017609,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/212032636/2026-08-29/DF4796DE8308DDFCA45108C6D39D5A6B_250x250.jpg",
-          "avatarFrame": "null"
-        },
-        {
-          "rank": 8,
-          "governorId": "141021766",
-          "name": "ᴷᴰJumbo",
-          "score": 6836522,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://imv2-gl.lilithgame.com/p/roc/avatar/141021766/24/03/26/6cf5f754a49b574b_800x800.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_149.png"
-        },
-        {
-          "rank": 9,
-          "governorId": "130928087",
-          "name": "Maximus180AD",
-          "score": 5505980,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/65434316/2026-03-28/AA9CB0239B4F400ABE19EA4795E6EC95_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
-        },
-        {
-          "rank": 10,
-          "governorId": "21784065",
-          "name": "DOPAMINЕ",
-          "score": 4747500,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "http://imimg.lilithcdn.com/roc/img_player_head08.png",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
-        }
-      ],
-      "troopType": "infantry"
-    },
-    {
-      "id": "mge_e93d67c0fcbf72ea8703190402f1fe0a",
-      "edition": null,
-      "title": "Aug 10, 2026",
-      "dateLabel": "Aug 10, 2026",
-      "dates": "Aug 10, 2026 — Aug 16, 2026",
-      "status": "finished",
-      "commanders": [
-        "David IV",
-        "Attila",
-        "Subutai"
-      ],
-      "rankings": [
-        {
-          "rank": 1,
-          "governorId": "143713134",
-          "name": "乡DarkElite乡",
-          "score": 27498434,
-          "allianceTag": "FK76",
-          "allianceName": "Foolish Knoobs",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/203835116/2026-08-14/EB6A3547CD0A202E5BF95A8E24F4EB5D_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_233.png"
-        },
-        {
-          "rank": 2,
-          "governorId": "6769650",
-          "name": "Jagster",
-          "score": 10505145,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://imimg.lilithcdn.com/llc_avatar/6769650/22/03/09/87c2fba5f79cf2be_800x800.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_9.png"
-        },
-        {
-          "rank": 3,
-          "governorId": "120187563",
-          "name": "Aixleft",
-          "score": 9719986,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "http://imimg.lilithcdn.com/roc/img_player_head_festive_1023.png",
-          "avatarFrame": "null"
-        },
-        {
-          "rank": 4,
-          "governorId": "135640629",
-          "name": "Salsa Fierce",
-          "score": 8857389,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-03-25/08E6B087CE58952F2ACC2D266BC25246_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_251.png"
-        },
-        {
-          "rank": 5,
-          "governorId": "149530952",
-          "name": "Sterlingsilver",
-          "score": 8570060,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/207448894/2026-07-09/C4C1F0D7C373DEB68DE31DD97765DF41_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_230.png"
-        },
-        {
-          "rank": 6,
-          "governorId": "34475412",
-          "name": "Hellebore",
-          "score": 6278282,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/404798/2026-02-24/D0DAE731D30841110C545CAED0F60A15_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_7.png"
-        },
-        {
-          "rank": 7,
-          "governorId": "15981459",
-          "name": "Genie 乡 Elite",
-          "score": 6021258,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/14504362/2026-08-14/F9E55C11867EF316A328BC935FBCCBA0_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_16.png"
-        },
-        {
-          "rank": 8,
-          "governorId": "68208358",
-          "name": "ᴶˢᵀH O P E",
-          "score": 6007805,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/55813239/2026-03-22/355F9C264CF9AC8A63AC616FF51E9F78_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_227.png"
-        },
-        {
-          "rank": 9,
-          "governorId": "130928087",
-          "name": "Maximus180AD",
-          "score": 5879073,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/65434316/2026-03-28/AA9CB0239B4F400ABE19EA4795E6EC95_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
-        },
-        {
-          "rank": 10,
-          "governorId": "62108250",
-          "name": "k0eniG s K9",
-          "score": 5770516,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/18366/2026-08-11/E1F252A5A0D192D4B1EC83424AD215EC_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_233.png"
-        }
-      ],
-      "troopType": "cavalry"
-    },
-    {
-      "id": "mge_01985a2fa67d02d027e2c09b05a23838",
-      "edition": null,
-      "title": "Jul 27, 2026",
-      "dateLabel": "Jul 27, 2026",
-      "dates": "Jul 27, 2026 — Aug 2, 2026",
-      "status": "finished",
-      "commanders": [
-        "Vercingetorix",
-        "Matthias I",
-        "Heraclius"
-      ],
-      "rankings": [
-        {
-          "rank": 1,
-          "governorId": "135640629",
-          "name": "Salsa Fierce",
-          "score": 13542843,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-03-25/08E6B087CE58952F2ACC2D266BC25246_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_251.png"
-        },
-        {
-          "rank": 2,
-          "governorId": "12550083",
-          "name": "MexNoobie",
-          "score": 11184358,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/11405035/2026-07-16/897C5167B2FA69B6F270DD9A887BB9F3_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_252.png"
-        },
-        {
-          "rank": 3,
-          "governorId": "130928087",
-          "name": "Maximus180AD",
-          "score": 8994842,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/65434316/2026-03-28/AA9CB0239B4F400ABE19EA4795E6EC95_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
-        },
-        {
-          "rank": 4,
-          "governorId": "125918725",
-          "name": "Sent0sa",
-          "score": 8069057,
-          "allianceTag": "",
-          "allianceName": "",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-05-03/E8BF3318DAF4472684032FC72B027B85_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_251.png"
-        },
-        {
-          "rank": 5,
-          "governorId": "141021766",
-          "name": "ᴷᴰJumbo",
-          "score": 6859691,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://imv2-gl.lilithgame.com/p/roc/avatar/141021766/24/03/26/6cf5f754a49b574b_800x800.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_149.png"
-        },
-        {
-          "rank": 6,
-          "governorId": "17105438",
-          "name": "悪K Z Ʌ F魔",
-          "score": 6756341,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/15559924/2026-04-19/01223B240DF82846CF94AC087F9E5B4B_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_27.png"
-        },
-        {
-          "rank": 7,
-          "governorId": "35964016",
-          "name": "Sk0rm",
-          "score": 5354832,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "http://imimg.lilithcdn.com/roc/img_player_head12.png",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_26.png"
-        },
-        {
-          "rank": 8,
-          "governorId": "68208358",
-          "name": "ᴶˢᵀH O P E",
-          "score": 4531362,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/55813239/2026-03-22/355F9C264CF9AC8A63AC616FF51E9F78_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_227.png"
-        },
-        {
-          "rank": 9,
-          "governorId": "69527755",
-          "name": "亗 Molaris",
-          "score": 3410393,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/56839949/2026-07-20/9E5ED2DF3C8598E85CE4E3E963972275_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_9.png"
-        },
-        {
-          "rank": 10,
-          "governorId": "120217128",
-          "name": "HairyPotter",
-          "score": 2552473,
-          "allianceTag": "76WN",
-          "allianceName": "Wolfs Nest",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97211442/2026-05-09/11A7E21B44F9CEEDE9C82FE0C441281F_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_105.png"
-        }
-      ],
-      "troopType": "leadership"
+      ]
     }
   ]
 }

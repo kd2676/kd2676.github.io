@@ -65,6 +65,34 @@ async function applyOverviewData(overviewApiData: any) {
   const cr = overviewApiData.currentRanking;
   const ck = overviewApiData.currentKing;
   const rk = overviewApiData.recentKings;
+  const ki = overviewApiData.kingdomInformation?.latest;
+  const top300 = overviewApiData.latestDataHistory?.top300;
+
+  // Tổng số liệu toàn kingdom — ROKStats hiển thị các số này ở trang Kingdom Overview
+  // (không phải tổng cộng dồn từ danh sách governors, vốn chỉ là lần scan gần nhất).
+  if (ki) {
+    existingSnapshot.kingdomStats = {
+      day: ki.day,
+      updatedAt: cr?.lastUpdated || ki.date,
+      power: Number(ki.power) || 0,
+      killPoints: Number(ki.kill) || 0,
+      dead: Number(ki.dead) || 0,
+      t4Kills: Number(ki.t4) || 0,
+      t5Kills: Number(ki.t5) || 0,
+      changePower: Number(ki.changePower) || 0,
+      changeKill: Number(ki.changeKill) || 0,
+      changeDead: Number(ki.changeDead) || 0,
+      top300: top300 ? {
+        power: Number(top300.totalPowerOriginal) || 0,
+        killPoints: Number(top300.totalKillPoints) || 0,
+        dead: Number(top300.totalDead) || 0,
+        troopPower: Number(top300.powerBreakdown?.troop) || 0,
+        ch25Count: Number(top300.ch25Count) || 0,
+        maxAcclaim: Number(top300.totalMaxAcclaim) || 0,
+        scannedAt: overviewApiData.latestDataHistory?.updatedAt,
+      } : undefined,
+    };
+  }
 
   if (cr) {
     existingSnapshot.capturedAt = cr.process || new Date().toISOString().slice(0, 10);

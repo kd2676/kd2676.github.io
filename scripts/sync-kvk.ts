@@ -200,14 +200,23 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
       console.warn(`Không thể lấy dashboard cho KvK ${code}:`, (e as Error).message);
     }
 
-    // Build perf object
-    const perfKp = domainData?.killPoints !== undefined ? Number(domainData.killPoints) : Number(perfMatch?.kp) || 0;
-    const perfDead = domainData?.dead !== undefined ? Number(domainData.dead) : Number(perfMatch?.dead) || 0;
-    const perfHealed = domainData?.troopsHealed !== undefined ? Number(domainData.troopsHealed) : Number(perfMatch?.healed) || 0;
-    const perfT4T5 = (domainData?.t4 && domainData?.t5)
-      ? (Number(domainData.t4) * 20 + Number(domainData.t5) * 100)
-      : Number(perfMatch?.t4t5kp) || 0;
-    const perfAcclaim = domainData?.acclaim !== undefined ? Number(domainData.acclaim) : Number(perfMatch?.acclaim) || 0;
+    // Build perf object.
+    // Ưu tiên số liệu seed-ranking (bảng KvK Performance chính thức của ROKStats, theo dõi đủ người chơi);
+    // domainStats của dashboard chỉ tính số governor đã scan nên thấp hơn → chỉ dùng khi seed không có.
+    const pick = (seedVal: any, domainVal: any) => {
+      const seedNum = Number(seedVal);
+      if (seedVal !== undefined && seedVal !== null && Number.isFinite(seedNum)) return seedNum;
+      const domainNum = Number(domainVal);
+      return Number.isFinite(domainNum) ? domainNum : 0;
+    };
+    const perfKp = pick(perfMatch?.kp, domainData?.killPoints);
+    const perfDead = pick(perfMatch?.dead, domainData?.dead);
+    const perfHealed = pick(perfMatch?.healed, domainData?.troopsHealed);
+    // Kill points theo bậc trong Rise of Kingdoms: T4 = 10 điểm/lính, T5 = 20 điểm/lính.
+    const perfT4T5 = perfMatch?.t4t5kp !== undefined && perfMatch?.t4t5kp !== null
+      ? Number(perfMatch.t4t5kp) || 0
+      : (Number(domainData?.t4) || 0) * 10 + (Number(domainData?.t5) || 0) * 20;
+    const perfAcclaim = pick(perfMatch?.acclaim, domainData?.acclaim);
 
     const perfObj = {
       kp: perfKp,
@@ -257,7 +266,7 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
   }, null, 2);
 
   await saveToAll('kvk-performance.json', payload);
-  console.log(`✅ Đã lưu dữ liệu 8 KvK của Kingdom ${kingdom} vào kvk-performance.json!`);
+  console.log(`✅ Đã lưu dữ liệu ${kvkList.length} KvK của Kingdom ${kingdom} vào kvk-performance.json!`);
 }
 
 async function run() {
@@ -275,4 +284,7 @@ async function run() {
   await fetchAndBuildKvkData(headers, overviewRes?.data || overviewRes);
 }
 
-run().catch(console.error);
+// Chỉ tự chạy khi gọi trực tiếp `tsx scripts/sync-kvk.ts`, không chạy lại khi được import từ sync.ts.
+if (process.argv[1] && /sync-kvk\.(ts|js)$/.test(process.argv[1])) {
+  run().catch(console.error);
+}
