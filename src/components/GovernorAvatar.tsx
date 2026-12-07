@@ -15,12 +15,25 @@ function cleanUrl(url?: string): string | undefined {
   return trimmed.replace(/^http:\/\//i, 'https://');
 }
 
+// Một số khung avatar không còn trên CDN của Lilith (404). Thử lần lượt: link gốc → CDN chuẩn /roc/ →
+// bản sao đã tải về public/images/frames/ (do scripts/sync-frames.mjs tải).
+function frameCandidates(url?: string): string[] {
+  if (!url) return [];
+  const list = [url];
+  const name = url.split('?')[0].split('/').pop()?.replace(/\.png$/i, '');
+  if (name && /^img_[A-Za-z0-9_]+$/.test(name)) {
+    list.push(`https://imimg.lilithcdn.com/roc/${name}.png`, `/images/frames/${name}.png`);
+  }
+  return [...new Set(list)];
+}
+
 export function GovernorAvatar({ src, frame, name, size = 38, className = '' }: GovernorAvatarProps) {
   const safeSrc = cleanUrl(src);
   const safeFrame = cleanUrl(frame);
 
   const [loadError, setLoadError] = useState(false);
-  const [frameError, setFrameError] = useState(false);
+  const frames = frameCandidates(safeFrame);
+  const [frameIndex, setFrameIndex] = useState(0);
 
   // Reset errors whenever image source changes
   useEffect(() => {
@@ -28,7 +41,7 @@ export function GovernorAvatar({ src, frame, name, size = 38, className = '' }: 
   }, [safeSrc]);
 
   useEffect(() => {
-    setFrameError(false);
+    setFrameIndex(0);
   }, [safeFrame]);
 
   // Clean initials from governor name (skip leading non-alphanumeric symbols like ﷻ, 乡, 亗)
@@ -68,14 +81,15 @@ export function GovernorAvatar({ src, frame, name, size = 38, className = '' }: 
         </div>
       )}
 
-      {safeFrame && !frameError && (
+      {frameIndex < frames.length && (
         <img
-          src={safeFrame}
+          key={frames[frameIndex]}
+          src={frames[frameIndex]}
           alt=""
           className="gov-avatar-frame"
           decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setFrameError(true)}
+          onError={() => setFrameIndex((i) => i + 1)}
         />
       )}
     </div>
