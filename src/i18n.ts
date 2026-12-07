@@ -10,7 +10,7 @@ export const translations = {
     syncingRok: 'Đang đồng bộ ROKStats...',
     syncedLocal: 'Đã đồng bộ trực tuyến',
     exportedSnapshot: 'Bản dữ liệu đã xuất',
-    lastUpdate: 'Cập nhật (UTC):',
+    lastUpdate: 'Cập nhật:',
     reportSubtitle: 'RISE OF KINGDOMS · THÔNG TIN VƯƠNG QUỐC',
     tabs: {
       overview: 'Tổng quan',
@@ -194,7 +194,7 @@ export const translations = {
     syncingRok: 'Syncing from ROKStats...',
     syncedLocal: 'Online Synced',
     exportedSnapshot: 'Exported snapshot',
-    lastUpdate: 'Updated (UTC):',
+    lastUpdate: 'Updated:',
     reportSubtitle: 'RISE OF KINGDOMS · KINGDOM INFORMATION',
     tabs: {
       overview: 'Overview',

@@ -5,6 +5,7 @@ import { GuildLogo } from './components/GuildLogo';
 import { GovernorAvatar } from './components/GovernorAvatar';
 import { KingdomGradeRadar, type RadarMetric } from './components/KingdomGradeRadar';
 import { CurrentKvkCard, type CurrentKvkInfo } from './components/CurrentKvkCard';
+import { Sparkline } from './components/Sparkline';
 import { KvkPerformanceGrid, type KvKItem } from './components/KvkPerformanceGrid';
 import { KvkDashboardModal } from './components/KvkDashboardModal';
 import { Pagination } from './components/Pagination';
@@ -50,6 +51,7 @@ type RecentKing = {
   avatar: string;
   avatarFrame: string;
 };
+type TrendPoint = { x: string; y: number };
 type KingdomStats = {
   day?: string;
   updatedAt?: string;
@@ -61,6 +63,7 @@ type KingdomStats = {
   changePower?: number;
   changeKill?: number;
   changeDead?: number;
+  trend?: { power?: TrendPoint[]; kill?: TrendPoint[]; dead?: TrendPoint[] };
   top300?: { power: number; killPoints: number; dead: number; troopPower: number; ch25Count: number; maxAcclaim: number; scannedAt?: string };
 };
 type KingdomSnapshot = {
@@ -510,6 +513,8 @@ function App() {
     {
       label: i18n.overview.metrics.power,
       value: compact.format(total('power')),
+      delta: ks?.changePower,
+      trend: ks?.trend?.power,
       foot: i18n.overview.metrics.powerFoot,
       iconClass: 'stat-icon-green',
       icon: (
@@ -523,6 +528,8 @@ function App() {
     {
       label: i18n.overview.metrics.killPoints,
       value: compact.format(total('killPoints')),
+      delta: ks?.changeKill,
+      trend: ks?.trend?.kill,
       foot: i18n.overview.metrics.killPointsFoot,
       iconClass: 'stat-icon-red',
       icon: (
@@ -536,6 +543,8 @@ function App() {
     {
       label: i18n.overview.metrics.dead,
       value: compact.format(total('dead')),
+      delta: ks?.changeDead,
+      trend: ks?.trend?.dead,
       foot: i18n.overview.metrics.deadFoot,
       iconClass: 'stat-icon-purple',
       icon: (
@@ -678,7 +687,7 @@ function App() {
         </div>
       )}
 
-      <header className="hero">
+      <header className={`hero ${tab === 'overview' ? '' : 'hero-compact'}`}>
         <div className="hero-top">
           <div className="brand">
             <span className="brand-icon">✦</span>
@@ -883,7 +892,17 @@ function App() {
                     </div>
                   </div>
                   <div className="stat-value">{m.value}</div>
-                  <div className="stat-foot">{m.foot}</div>
+                  {'trend' in m && m.trend && m.trend.length > 1 && (
+                    <Sparkline points={m.trend.map((p) => p.y)} className="stat-sparkline" />
+                  )}
+                  <div className="stat-foot">
+                    {'delta' in m && typeof m.delta === 'number' && m.delta !== 0 && (
+                      <span className={`stat-delta ${m.delta > 0 ? 'up' : 'down'}`}>
+                        {m.delta > 0 ? '▲' : '▼'} {compact.format(Math.abs(m.delta))}
+                      </span>
+                    )}
+                    <span>{m.foot}</span>
+                  </div>
                 </article>
               ))}
             </div>
@@ -955,7 +974,7 @@ function App() {
                         <div>
                           <b>{row.name}</b>
                           <div className="gov-meta-row">
-                            <small>{row.guildTag ? `[${row.guildTag}] ` : ''}{row.alliance || i18n.overview.noAlliance}</small>
+                            <small>{row.alliance || i18n.overview.noAlliance}</small>
                             <CopyIdButton id={row.id} lang={lang} />
                           </div>
                         </div>
@@ -1128,7 +1147,7 @@ function App() {
             </div>
             <div className="panel table-panel">
               <div className="table-scroll">
-                <table>
+                <table className="gov-table">
                   <thead>
                     <tr>
                       <th>{i18n.governors.headers.governor}</th>
@@ -1155,15 +1174,15 @@ function App() {
                             </div>
                           </div>
                         </td>
-                        <td>
+                        <td className="gov-alliance-cell">
                           {row.guildTag ? (
                             <span className="alliance-tag-badge">[{row.guildTag}]</span>
                           ) : null}
-                          <span>{row.alliance || '—'}</span>
+                          <span>{(row.guildTag && row.guildName) || row.alliance || '—'}</span>
                         </td>
-                        <td className="num num-power">{fmt.format(row.power)}</td>
-                        <td className="num num-kp">{fmt.format(row.killPoints)}</td>
-                        <td className="num num-acclaim">
+                        <td className="num num-power" data-label={i18n.governors.headers.power}>{fmt.format(row.power)}</td>
+                        <td className="num num-kp" data-label={i18n.governors.headers.killPoints}>{fmt.format(row.killPoints)}</td>
+                        <td className="num num-acclaim" data-label={i18n.governors.headers.acclaim}>
                           <b>{fmt.format(row.acclaim || 0)}</b>
                           {row.maxAcclaim ? (
                             <small className="acclaim-sub">
@@ -1171,8 +1190,8 @@ function App() {
                             </small>
                           ) : null}
                         </td>
-                        <td className="num num-t4t5">{compact.format(row.t4Kills)} / {compact.format(row.t5Kills)}</td>
-                        <td className="num num-dead">{fmt.format(row.dead)}</td>
+                        <td className="num num-t4t5" data-label={i18n.governors.headers.t4t5}>{compact.format(row.t4Kills)} / {compact.format(row.t5Kills)}</td>
+                        <td className="num num-dead" data-label={i18n.governors.headers.dead}>{fmt.format(row.dead)}</td>
                       </tr>
                     ))}
                   </tbody>

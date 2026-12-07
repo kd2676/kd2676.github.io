@@ -7627,3 +7627,246 @@ footer {
 .scan-info-list li strong {
   color: #94a3b8;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   UI refresh (12/2026): cleaner tables, compact header, mobile cards
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Governors table: one accent (power), the rest neutral ── */
+.gov-table td.num-kp,
+.gov-table td.num-t4t5,
+.gov-table td.num-dead {
+  color: #e2e8f0 !important;
+  text-shadow: none;
+  font-weight: 600 !important;
+}
+
+.gov-table td.num-acclaim,
+.gov-table td.num-acclaim b {
+  color: #f1f5f9 !important;
+  text-shadow: none;
+}
+
+.gov-table td.num-power {
+  text-shadow: none;
+}
+
+.gov-table td.num-dead {
+  color: #fda4af !important;
+}
+
+.gov-alliance-cell {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Alliance power list: room for names, thicker bars ── */
+.category-row {
+  grid-template-columns: 26px 28px minmax(0, 1.5fr) minmax(60px, 1fr) 76px;
+}
+
+.category-row .bar {
+  height: 8px;
+}
+
+@media (max-width: 600px) {
+  .category-row {
+    grid-template-columns: 22px 24px minmax(0, 1fr) 60px;
+  }
+
+  .category-row .bar {
+    display: none;
+  }
+}
+
+/* ── Compact header on every tab except Overview ── */
+.hero.hero-compact {
+  padding-top: 20px;
+  padding-bottom: 14px;
+}
+
+.hero.hero-compact .hero-content {
+  margin: 18px 0 10px;
+  gap: 16px;
+}
+
+.hero.hero-compact .hero-main-info {
+  gap: 16px;
+  flex-basis: auto;
+}
+
+.hero.hero-compact .kd-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  animation: none;
+}
+
+.hero.hero-compact h1 {
+  font-size: clamp(26px, 3vw, 34px);
+  padding-bottom: 0;
+  line-height: 1.1;
+}
+
+.hero.hero-compact h1 em {
+  padding-bottom: 0;
+}
+
+.hero.hero-compact .eyebrow,
+.hero.hero-compact .current-king-hero-card {
+  display: none;
+}
+
+.hero.hero-compact .hero-sub {
+  margin-top: 2px;
+  font-size: 13px;
+}
+
+.hero.hero-compact .hero-foot {
+  padding-top: 10px;
+}
+
+/* Keep "Kingdom 2676" on one line on phones */
+@media (max-width: 580px) {
+  .hero h1 {
+    font-size: 32px;
+    white-space: nowrap;
+  }
+
+  .hero h1 em {
+    margin-left: 0.18em;
+  }
+
+  .hero-main-info {
+    gap: 16px;
+  }
+
+  .hero.hero-compact .hero-content {
+    margin: 14px 0 6px;
+  }
+
+  .hero.hero-compact h1 {
+    font-size: 24px;
+  }
+
+  .hero.hero-compact .kd-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hero.hero-compact .hero-sub {
+    display: none;
+  }
+}
+
+/* ── Governors table → stacked cards on phones ── */
+@media (max-width: 640px) {
+  .gov-table {
+    min-width: 0;
+  }
+
+  .gov-table thead {
+    display: none;
+  }
+
+  .gov-table tbody,
+  .gov-table tr {
+    display: block;
+  }
+
+  .gov-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .gov-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .gov-table td:first-child,
+  .gov-table td.gov-alliance-cell {
+    grid-column: 1 / -1;
+  }
+
+  .gov-table td.gov-alliance-cell {
+    max-width: none;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .gov-table td.num {
+    text-align: left;
+    font-size: 14px;
+  }
+
+  .gov-table td.num::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font: 700 10px 'Manrope', sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .gov-table tbody tr:hover td {
+    background: transparent;
+  }
+}
+
+/* ── Stat cards: 30-day sparkline + daily change ── */
+.stat-sparkline {
+  position: absolute;
+  right: 18px;
+  bottom: 40px;
+  width: 42%;
+  max-width: 140px;
+  height: 36px;
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+.stat-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.stat-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font: 700 11px 'JetBrains Mono', monospace;
+}
+
+.stat-delta.up {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+
+.stat-delta.down {
+  color: #fb7185;
+  background: rgba(251, 113, 133, 0.12);
+  border: 1px solid rgba(251, 113, 133, 0.25);
+}
+
+@media (max-width: 580px) {
+  .stat-sparkline {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin-top: 10px;
+  }
+}

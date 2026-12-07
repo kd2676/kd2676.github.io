@@ -82,6 +82,13 @@ async function applyOverviewData(overviewApiData: any) {
       changePower: Number(ki.changePower) || 0,
       changeKill: Number(ki.changeKill) || 0,
       changeDead: Number(ki.changeDead) || 0,
+      trend: (() => {
+        const t = overviewApiData.kingdomInformation?.trend || {};
+        const last = (arr: any) => (Array.isArray(arr) ? arr : [])
+          .slice(-30)
+          .map((p: any) => ({ x: String(p.x || '').slice(0, 10), y: Number(p.y) || 0 }));
+        return { power: last(t.power), kill: last(t.kill), dead: last(t.dead) };
+      })(),
       top300: top300 ? {
         power: Number(top300.totalPowerOriginal) || 0,
         killPoints: Number(top300.totalKillPoints) || 0,
