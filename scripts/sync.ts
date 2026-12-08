@@ -187,6 +187,34 @@ function buildDatasetFromApi(govApiData: any[]): any {
   };
 }
 
+// Giống nút "Refresh from game" ở khung Current King trên ROKStats: yêu cầu ROKStats
+// đọc lại vua hiện tại từ game. Giới hạn 1 lần/giờ (429) — bị từ chối thì dùng dữ liệu sẵn có.
+async function refreshKingFromGame(headers: Record<string, string>) {
+  try {
+    const res = await fetch(`https://app.rokstats.online/api/kingdoms/${kingdom}/king/refresh`, {
+      method: 'POST',
+      headers: {
+        ...headers,
+        'Content-Type': 'application/json',
+        Origin: 'https://app.rokstats.online',
+        Referer: 'https://app.rokstats.online/kingdom/overview',
+      },
+      body: '{}',
+    });
+    if (res.ok) {
+      const json: any = await res.json().catch(() => null);
+      const king = (json?.data || json)?.currentKing?.playerName;
+      console.log(`👑 Đã làm mới vua từ game${king ? `: ${king}` : ''}.`);
+    } else if (res.status === 429) {
+      console.log('👑 Vua vừa được làm mới trong vòng 1 giờ qua, bỏ qua.');
+    } else {
+      console.warn(`⚠️ Không làm mới được vua từ game (HTTP ${res.status}), dùng dữ liệu sẵn có.`);
+    }
+  } catch (err) {
+    console.warn('⚠️ Không làm mới được vua từ game:', (err as Error).message);
+  }
+}
+
 export async function syncData() {
   if (!session) {
     console.warn('⚠️ CẢNH BÁO: Chưa cấu hình ROKSTATS_SESSION trong môi trường. Bỏ qua đồng bộ mới, sử dụng dữ liệu sẵn có.');
@@ -200,6 +228,7 @@ export async function syncData() {
   };
 
   console.log(`Đang đồng bộ dữ liệu Kingdom ${kingdom} từ ROKStats API...`);
+  await refreshKingFromGame(headers);
   try {
     const [govRes, guildsRes, overviewRes] = await Promise.all([
       fetch('https://app.rokstats.online/api/governors?limit=1000', { headers }).then(r => r.ok ? r.json() : null).catch(() => null),

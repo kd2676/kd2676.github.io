@@ -3,19 +3,28 @@
   "kingdom": "Zipporania",
   "globalRank": 1743,
   "opened": "10/02/2022",
-  "king": "Sent0sa",
+  "king": "Sen 3",
   "kingAlliance": "[ROFF] Rise of FinalFantasy",
   "currentKing": {
-    "name": "Sent0sa",
+    "name": "Sen 3",
     "alliance": "[ROFF] Rise of FinalFantasy",
     "allianceTag": "ROFF",
-    "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-12-02/09ECBCA2A6906A19CCF2BAE41AE8A1F2_250x250.jpg",
+    "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-06-17/DC9EAB76ECE7575ADED511B929BEEA2F_250x250.jpg",
     "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png",
-    "sinceDate": "2026-12-07T07:45:43.221Z",
-    "since": "Since an hour ago",
-    "sinceVi": "Từ 1 giờ trước"
+    "sinceDate": "2026-12-08T02:53:46.917Z",
+    "since": "Just now",
+    "sinceVi": "Vừa xong"
   },
   "recentKings": [
+    {
+      "name": "Sent0sa",
+      "alliance": "[ROFF] Rise of FinalFantasy",
+      "allianceTag": "ROFF",
+      "dates": "Dec 7, 2026 — Dec 8, 2026",
+      "datesVi": "07/12/2026 — 08/12/2026",
+      "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-12-02/09ECBCA2A6906A19CCF2BAE41AE8A1F2_250x250.jpg",
+      "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
+    },
     {
       "name": "Sen 3",
       "alliance": "[ROFF] Rise of FinalFantasy",
@@ -51,15 +60,6 @@
       "datesVi": "26/11/2026 — 02/12/2026",
       "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-06-17/067E6C0EC9CADA52480295114135F8E1_250x250.jpg",
       "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_41.png"
-    },
-    {
-      "name": "Sen 3",
-      "alliance": "[ROFF] Rise of FinalFantasy",
-      "allianceTag": "ROFF",
-      "dates": "Nov 25, 2026 — Nov 26, 2026",
-      "datesVi": "25/11/2026 — 26/11/2026",
-      "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-06-17/DC9EAB76ECE7575ADED511B929BEEA2F_250x250.jpg",
-      "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
     }
   ],
   "metrics": [

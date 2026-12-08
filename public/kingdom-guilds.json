@@ -2,22 +2,37 @@
   {
     "guildId": 4409628,
     "rank": 1,
-    "score": 5344983773,
+    "score": 4826169552,
     "guildInfo": {
       "guildName": "Rise of FinalFantasy",
       "guildAbbr": "ROFF",
       "guildLogo": "14_16_14_4_0_3",
-      "leaderId": 125918725,
-      "leaderName": "Sent0sa",
+      "leaderId": 135308687,
+      "leaderName": "Sen 3",
       "serverId": 1676,
       "territory": 498
     },
     "previousRank": 1
   },
   {
-    "guildId": 4409450,
+    "guildId": 4412523,
     "rank": 2,
-    "score": 941808275,
+    "score": 1087151541,
+    "guildInfo": {
+      "guildName": "TＩTＡNＳ",
+      "guildAbbr": "76T!",
+      "guildLogo": "7_4_52_5_0_0",
+      "leaderId": 200379101,
+      "leaderName": "DoNotRemove1",
+      "serverId": 1676,
+      "territory": 380
+    },
+    "previousRank": 2
+  },
+  {
+    "guildId": 4409450,
+    "rank": 3,
+    "score": 913752260,
     "guildInfo": {
       "guildName": "Realm of Divine War",
       "guildAbbr": "RODW",
@@ -31,8 +46,8 @@
   },
   {
     "guildId": 4410481,
-    "rank": 3,
-    "score": 865007286,
+    "rank": 4,
+    "score": 865035667,
     "guildInfo": {
       "guildName": "Bold Farmers",
       "guildAbbr": "76BF",
@@ -42,12 +57,12 @@
       "serverId": 1676,
       "territory": 371
     },
-    "previousRank": 2
+    "previousRank": 3
   },
   {
     "guildId": 4409569,
-    "rank": 4,
-    "score": 597973657,
+    "rank": 5,
+    "score": 556304916,
     "guildInfo": {
       "guildName": "Farm76 fam",
       "guildAbbr": "76F!",
@@ -58,21 +73,6 @@
       "territory": 496
     },
     "previousRank": 4
-  },
-  {
-    "guildId": 4412523,
-    "rank": 5,
-    "score": 495650386,
-    "guildInfo": {
-      "guildName": "TＩTＡNＳ",
-      "guildAbbr": "76T!",
-      "guildLogo": "7_4_52_5_0_0",
-      "leaderId": 200379101,
-      "leaderName": "DoNotRemove1",
-      "serverId": 1676,
-      "territory": 380
-    },
-    "previousRank": 5
   },
   {
     "guildId": 4410136,
@@ -122,7 +122,7 @@
   {
     "guildId": 4414279,
     "rank": 9,
-    "score": 251811915,
+    "score": 238395843,
     "guildInfo": {
       "guildName": "Farm 76fam",
       "guildAbbr": "76Fr",
