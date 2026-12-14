@@ -113,14 +113,17 @@ async function main() {
   if (mge && !(Array.isArray(events) && events.length > 0)) fail('mge', 'thiếu mảng data');
   else if (events) {
     expectFields('mge.data[0]', events[0], ['eventUid', 'openAt', 'lifecycle']);
-    const done = events.find((e) => ['finished', 'closed', 'active'].includes(e.lifecycle));
+    const done =
+      events.find((e) => ['finished', 'closed'].includes(e.lifecycle)) ||
+      events.find((e) => e.lifecycle === 'active');
     if (!done) fail('mge', `không thấy giá trị lifecycle quen thuộc (${[...new Set(events.map((e) => e.lifecycle))].join(', ')})`);
     else {
       const view = done.lifecycle === 'active' ? 'latest' : 'final';
       const rk = await fetchJson('mge-rankings', `/api/kingdoms/${kingdom}/mge/events/${done.eventUid}/rankings?board=overall&view=${view}&limit=10`);
       const rows = rk?.data?.rows || rk?.data?.entries;
-      if (rk && !(Array.isArray(rows) && rows.length > 0)) fail('mge-rankings', 'thiếu data.rows');
-      else if (rows) expectFields('mge-rankings.rows[0]', rows[0], ['governorId', 'points:num', 'profile.name']);
+      if (rk && !Array.isArray(rows)) fail('mge-rankings', 'thiếu data.rows');
+      else if (rk && rows.length === 0 && done.lifecycle !== 'active') fail('mge-rankings', 'data.rows rỗng ở kỳ MGE đã kết thúc');
+      else if (rows && rows.length > 0) expectFields('mge-rankings.rows[0]', rows[0], ['governorId', 'points:num', 'profile.name']);
     }
   }
 
