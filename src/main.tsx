@@ -13,12 +13,12 @@ import { FlagVN, FlagGB } from './components/FlagIcons';
 import { CopyIdButton } from './components/CopyIdButton';
 import { GovernorDetailModal, type GovernorDetails } from './components/GovernorDetailModal';
 import { WinterBackdrop3D } from './components/WinterBackdrop3D';
-import { isChristmasSeason, useSnowSetting, Snowfall, XmasLights, SantaHat, XmasGreeting } from './components/Christmas';
+import { isChristmasActive, readCachedTheme, cacheTheme, useSnowSetting, Snowfall, XmasLights, SantaHat, XmasGreeting } from './components/Christmas';
 import { MgeView, type MgeEvent } from './components/MgeView';
 import { ZenithView, type ZenithEvent } from './components/ZenithView';
 import { RecruitmentView } from './components/RecruitmentView';
 import { AdminView } from './components/AdminView';
-import { type KingdomConfig, type RecruitmentData, getKingdomConfig, getRecruitment } from './lib/kingdomApi';
+import { type KingdomConfig, type RecruitmentData, type SiteTheme, getKingdomConfig, getRecruitment, isSiteTheme } from './lib/kingdomApi';
 import './styles.css';
 
 type Governor = {
@@ -305,7 +305,12 @@ function App() {
   const [kvkList, setKvkList] = useState<KvKItem[]>([]);
   const [selectedKvkCode, setSelectedKvkCode] = useState<number | null>(null);
   const [selectedGovernorId, setSelectedGovernorId] = useState<string | null>(null);
-  const [xmas] = useState(() => isChristmasSeason());
+  const [siteTheme, setSiteThemeState] = useState<SiteTheme>(readCachedTheme);
+  const xmas = isChristmasActive(siteTheme);
+  const setSiteTheme = (theme: SiteTheme) => {
+    cacheTheme(theme);
+    setSiteThemeState(theme);
+  };
   const [snowOn, toggleSnow] = useSnowSetting();
   const [kvkModalSection, setKvkModalSection] = useState<'overview' | 'ranking'>('overview');
   const [mgeData, setMgeData] = useState<{ updatedAt?: string; events: MgeEvent[] } | null>(null);
@@ -328,7 +333,11 @@ function App() {
 
   const refreshData = async () => {
       setRecruitmentLoading(true);
-      getKingdomConfig('2676').then(cfg => { if (cfg) setKingdomConfig(cfg); }).catch(() => {});
+      getKingdomConfig('2676').then(cfg => {
+        if (!cfg) return;
+        setKingdomConfig(cfg);
+        if (isSiteTheme(cfg.site_theme)) setSiteTheme(cfg.site_theme);
+      }).catch(() => {});
       getRecruitment('2676').then(rec => { if (rec) setRecruitmentData(rec); }).catch(() => {}).finally(() => setRecruitmentLoading(false));
 
     try {
@@ -676,12 +685,18 @@ function App() {
 
   const updatedAt = dataset?.exportedAt;
 
+  // html.xmas-early drives the still backdrop and styles for things rendered outside .shell
+  useEffect(() => {
+    document.documentElement.classList.toggle('xmas-early', xmas && tab !== 'admin');
+  }, [xmas, tab]);
+
   if (tab === 'admin') {
     return (
       <div className="shell admin-shell">
         <AdminView
           lang={lang}
           onNavigateHome={() => setTab('overview')}
+          onThemeUpdated={setSiteTheme}
           onLogoUpdated={(newLogo) => {
             setKingdomConfig((prev) =>
               prev

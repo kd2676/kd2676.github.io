@@ -120,3 +120,7 @@ INSERT INTO public.admin_users (username, password, role)
 VALUES 
     ('admin', 'kd2676admin', 'Admin')
 ON CONFLICT (username) DO UPDATE SET role = 'Admin';
+
+
+-- 7. CHỦ ĐỀ GIAO DIỆN (chọn trong Admin → Chủ Đề Giao Diện): 'auto' | 'default' | 'christmas'
+ALTER TABLE public.kingdom_config ADD COLUMN IF NOT EXISTS site_theme TEXT DEFAULT 'auto';

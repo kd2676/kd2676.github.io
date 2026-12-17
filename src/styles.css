@@ -8470,14 +8470,6 @@ footer {
   color: #7dd3fc;
 }
 
-.xmas .tab.active {
-  text-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
-}
-
-.xmas .tab::after {
-  background: linear-gradient(90deg, #dc2626, #fbbf24, #16a34a);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .xmas-lights .bulb {
     animation: none;
@@ -8630,7 +8622,8 @@ html.xmas-early body {
 
 .xmas :is(.panel, .my-kvk-card, .kvk-card, .table-card, .event-archive-selector-card, .selected-event-banner,
   .discord-cta-card, .recruitment-poster-card, .zenith-skin-card)::after,
-.xmas .stat::before {
+.xmas .stat::before,
+html.xmas-early .kvk-dash-container::after {
   content: '';
   position: absolute;
   top: -1px;
@@ -8660,4 +8653,89 @@ html.xmas-early body {
 
 .xmas .stat:hover::before {
   opacity: 0.95;
+}
+
+/* KvK dashboard is rendered outside .shell (portal), so key it off the season class on <html>:
+   let the winter scene show through instead of an almost opaque cover */
+html.xmas-early .kvk-dash-overlay {
+  background: rgba(4, 7, 14, 0.4);
+  backdrop-filter: blur(3px);
+}
+
+html.xmas-early .kvk-dash-container {
+  position: relative;
+  background: rgba(11, 15, 25, 0.84);
+  backdrop-filter: blur(12px);
+}
+
+html.xmas-early .kvk-dash-container::after {
+  z-index: 11;
+}
+
+/* ── Admin: site theme picker ── */
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.theme-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  text-align: left;
+  color: var(--text);
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.theme-option:hover:not(:disabled) {
+  border-color: rgba(56, 189, 248, 0.5);
+  transform: translateY(-1px);
+}
+
+.theme-option.active {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.12);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+}
+
+.theme-option.soon {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.theme-option:disabled:not(.soon) {
+  cursor: progress;
+}
+
+.theme-option-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.theme-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.theme-option-text small {
+  color: var(--muted, #94a3b8);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.theme-option-check {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: #38bdf8;
+  font-weight: 700;
 }

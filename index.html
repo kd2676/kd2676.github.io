@@ -15,11 +15,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <script>
-      // Christmas season (1 Dec - 6 Jan, or ?xmas=1): show the still winter scene right away.
+      // Christmas look on: show the still winter scene right away.
       (function () {
+        // ?xmas=1/0 wins, then the theme last chosen in admin (cached), then the calendar
         var f = new URLSearchParams(location.search).get('xmas');
+        var t = null;
+        try { t = localStorage.getItem('kd2676-theme'); } catch (e) {}
         var d = new Date();
-        var on = f === '1' || (f !== '0' && (d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6)));
+        var season = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
+        var on = f === '1' || (f !== '0' && (t === 'christmas' || (t !== 'default' && season)));
+        if (location.pathname.indexOf('/admin') === 0) on = false;
         if (!on) return;
         document.documentElement.classList.add('xmas-early');
         var l = document.createElement('link');

@@ -1,15 +1,45 @@
+import { type SiteTheme, isSiteTheme } from '../lib/kingdomApi';
 import { useEffect, useRef, useState } from 'react';
 
 /**
  * Christmas season decorations. Shown automatically from 1 December to 6 January.
  * For testing: add ?xmas=1 to the URL to force it on, ?xmas=0 to force it off.
  */
-export function isChristmasSeason(now = new Date()): boolean {
+/** Last theme chosen in the admin page, cached so the first paint (index.html) can use it. */
+export const THEME_CACHE_KEY = 'kd2676-theme';
+
+export function readCachedTheme(): SiteTheme {
+  try {
+    const saved = localStorage.getItem(THEME_CACHE_KEY);
+    if (isSiteTheme(saved)) return saved;
+  } catch {
+    /* storage blocked */
+  }
+  return 'auto';
+}
+
+export function cacheTheme(theme: SiteTheme) {
+  try {
+    localStorage.setItem(THEME_CACHE_KEY, theme);
+  } catch {
+    /* storage blocked */
+  }
+}
+
+/** Whether the Christmas look is on: ?xmas=1/0 wins, then the admin's theme, then the calendar for 'auto'. */
+export function isChristmasActive(theme: SiteTheme, now = new Date()): boolean {
   if (typeof window !== 'undefined') {
     const force = new URLSearchParams(window.location.search).get('xmas');
     if (force === '1') return true;
     if (force === '0') return false;
   }
+  if (theme === 'christmas') return true;
+  if (theme === 'default') return false;
+  return isChristmasSeason(now);
+}
+
+/** 1 December - 6 January. */
+export function isChristmasSeason(now = new Date()): boolean {
   const month = now.getMonth(); // 0 = January
   const day = now.getDate();
   return month === 11 || (month === 0 && day <= 6);

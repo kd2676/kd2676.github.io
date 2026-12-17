@@ -1,5 +1,14 @@
 import { supabase } from './supabase';
 
+/** Site-wide look chosen in the admin page. 'auto' follows the calendar (Christmas 1 Dec - 6 Jan). */
+export type SiteTheme = 'auto' | 'default' | 'christmas';
+
+export const SITE_THEMES: SiteTheme[] = ['auto', 'default', 'christmas'];
+
+export function isSiteTheme(value: unknown): value is SiteTheme {
+  return typeof value === 'string' && (SITE_THEMES as string[]).includes(value);
+}
+
 export interface KingdomConfig {
   kingdom_id: string;
   name: string;
@@ -9,6 +18,7 @@ export interface KingdomConfig {
   contact_info: string;
   admin_username?: string;
   admin_pin?: string;
+  site_theme?: SiteTheme;
 }
 
 export interface RecruitmentData {
@@ -131,6 +141,23 @@ export async function updateKingdomConfig(config: KingdomConfig): Promise<{ succ
     return { success: true };
   } catch (err: any) {
     return { success: false, error: err?.message || 'Lỗi khi lưu cấu hình vương quốc' };
+  }
+}
+
+// Lưu chủ đề giao diện của trang (cột kingdom_config.site_theme)
+export async function updateSiteTheme(
+  kingdomId: string,
+  theme: SiteTheme,
+): Promise<{ success: boolean; error?: string; missingColumn?: boolean }> {
+  try {
+    const { error } = await supabase
+      .from('kingdom_config')
+      .upsert({ kingdom_id: kingdomId, site_theme: theme, updated_at: new Date().toISOString() }, { onConflict: 'kingdom_id' });
+    if (error) throw error;
+    return { success: true };
+  } catch (err: any) {
+    const message: string = err?.message || 'Lỗi khi lưu chủ đề giao diện';
+    return { success: false, error: message, missingColumn: /site_theme/i.test(message) };
   }
 }
 

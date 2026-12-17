@@ -16,19 +16,24 @@ import {
   createAdminUser,
   deleteAdminUser,
   updateUserPassword,
+  updateSiteTheme,
+  isSiteTheme,
+  type SiteTheme,
 } from '../lib/kingdomApi';
 
 interface AdminViewProps {
   lang: Lang;
   onNavigateHome: () => void;
   onLogoUpdated?: (newLogoUrl: string) => void;
+  onThemeUpdated?: (theme: SiteTheme) => void;
 }
 
-type DashboardTab = 'recruitment' | 'config' | 'users' | 'password';
+type DashboardTab = 'recruitment' | 'config' | 'theme' | 'users' | 'password';
 
 const TAB_TO_PATH: Record<DashboardTab, string> = {
   recruitment: '/admin/recruitment',
   config: '/admin/config',
+  theme: '/admin/theme',
   users: '/admin/users',
   password: '/admin/password',
 };
@@ -37,6 +42,7 @@ function getDashboardTabFromUrl(): DashboardTab {
   try {
     const raw = decodeURIComponent(window.location.pathname).toLowerCase().trim().replace(/\/+$/, '');
     if (raw.endsWith('/users')) return 'users';
+    if (raw.endsWith('/theme')) return 'theme';
     if (raw.endsWith('/config') || raw.endsWith('/info') || raw.endsWith('/logo')) return 'config';
     if (raw.endsWith('/password') || raw.endsWith('/pass')) return 'password';
     if (raw.endsWith('/recruitment') || raw.endsWith('/poster')) return 'recruitment';
@@ -46,7 +52,17 @@ function getDashboardTabFromUrl(): DashboardTab {
 
 const KINGDOM_ID = '2676';
 
-export function AdminView({ lang, onNavigateHome, onLogoUpdated }: AdminViewProps) {
+type ThemeOption = { id: SiteTheme | 'halloween' | 'lunar'; icon: string; vi: [string, string]; en: [string, string]; soon?: boolean };
+
+const THEME_OPTIONS: ThemeOption[] = [
+  { id: 'auto', icon: '🗓️', vi: ['Tự động theo mùa', 'Giáng sinh tự bật từ 1/12 đến 6/1, còn lại là mặc định'], en: ['Automatic', 'Christmas from 1 Dec to 6 Jan, default otherwise'] },
+  { id: 'default', icon: '✦', vi: ['Mặc định', 'Giao diện thường, không trang trí'], en: ['Default', 'The regular look, no decorations'] },
+  { id: 'christmas', icon: '🎄', vi: ['Giáng sinh', 'Làng tuyết 3D, tuyết rơi, đèn nháy, mũ Noel'], en: ['Christmas', '3D snowy village, snowfall, lights, Santa hat'] },
+  { id: 'lunar', icon: '🧧', vi: ['Tết Nguyên Đán', 'Sắp có'], en: ['Lunar New Year', 'Coming soon'], soon: true },
+  { id: 'halloween', icon: '🎃', vi: ['Halloween', 'Sắp có'], en: ['Halloween', 'Coming soon'], soon: true },
+];
+
+export function AdminView({ lang, onNavigateHome, onLogoUpdated, onThemeUpdated }: AdminViewProps) {
   // Authentication State
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     try {
@@ -142,6 +158,34 @@ export function AdminView({ lang, onNavigateHome, onLogoUpdated }: AdminViewProp
 
   // Form State
   const [config, setConfig] = useState<KingdomConfig>(DEFAULT_KINGDOM_CONFIG);
+
+  // Site theme
+  const [siteTheme, setSiteTheme] = useState<SiteTheme>('auto');
+  const [themeSaving, setThemeSaving] = useState(false);
+  const [themeMsg, setThemeMsg] = useState<{ type: 'ok' | 'error'; text: string } | null>(null);
+
+  const handleThemeChange = async (theme: SiteTheme) => {
+    if (theme === siteTheme) return;
+    setThemeSaving(true);
+    setThemeMsg(null);
+    const res = await updateSiteTheme(KINGDOM_ID, theme);
+    setThemeSaving(false);
+    if (res.success) {
+      setSiteTheme(theme);
+      onThemeUpdated?.(theme);
+      setThemeMsg({ type: 'ok', text: lang === 'vi' ? 'Đã lưu chủ đề giao diện.' : 'Theme saved.' });
+    } else if (res.missingColumn) {
+      setThemeMsg({
+        type: 'error',
+        text:
+          lang === 'vi'
+            ? 'Database chưa có cột site_theme. Mở Supabase → SQL Editor và chạy: ALTER TABLE public.kingdom_config ADD COLUMN IF NOT EXISTS site_theme TEXT DEFAULT \'auto\';'
+            : 'The database has no site_theme column yet. In Supabase → SQL Editor run: ALTER TABLE public.kingdom_config ADD COLUMN IF NOT EXISTS site_theme TEXT DEFAULT \'auto\';',
+      });
+    } else {
+      setThemeMsg({ type: 'error', text: res.error || 'Error' });
+    }
+  };
   const [recruitment, setRecruitment] = useState<RecruitmentData>(DEFAULT_RECRUITMENT);
   const [loading, setLoading] = useState<boolean>(false);
   const [saving, setSaving] = useState<boolean>(false);
@@ -165,6 +209,7 @@ export function AdminView({ lang, onNavigateHome, onLogoUpdated }: AdminViewProp
       .then(([cfg, rec, users]) => {
         if (!isMounted) return;
         setConfig(cfg);
+        if (isSiteTheme(cfg.site_theme)) setSiteTheme(cfg.site_theme);
         setRecruitment(rec);
         if (users) setAdminUsers(users);
       })
@@ -633,6 +678,13 @@ export function AdminView({ lang, onNavigateHome, onLogoUpdated }: AdminViewProp
         </button>
         <button
           type="button"
+          className={`admin-dash-tab ${dashboardTab === 'theme' ? 'active' : ''}`}
+          onClick={() => setDashboardTab('theme')}
+        >
+          🎨 {lang === 'vi' ? 'Chủ Đề Giao Diện' : 'Site Theme'}
+        </button>
+        <button
+          type="button"
           className={`admin-dash-tab ${dashboardTab === 'users' ? 'active' : ''}`}
           onClick={() => setDashboardTab('users')}
         >
@@ -805,6 +857,52 @@ export function AdminView({ lang, onNavigateHome, onLogoUpdated }: AdminViewProp
                 />
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB CHỦ ĐỀ GIAO DIỆN */}
+      {dashboardTab === 'theme' && (
+        <div className="admin-card">
+          <div className="admin-card-header">
+            <h3>🎨 {lang === 'vi' ? 'Chủ Đề Giao Diện' : 'Site Theme'}</h3>
+            <span className="section-pill">Theme</span>
+          </div>
+          <p className="admin-hint">
+            {lang === 'vi'
+              ? 'Chọn giao diện cho toàn bộ trang. Bấm vào một chủ đề là lưu ngay, người xem sẽ thấy khi mở hoặc tải lại trang.'
+              : 'Pick the look of the whole site. Clicking a theme saves it right away; visitors see it when they open or reload the page.'}
+          </p>
+
+          {themeMsg && (
+            <div className={`admin-alert ${themeMsg.type}`}>
+              {themeMsg.type === 'ok' ? '✓ ' : '⚠️ '}
+              {themeMsg.text}
+            </div>
+          )}
+
+          <div className="theme-options">
+            {THEME_OPTIONS.map((opt) => {
+              const [title, desc] = lang === 'vi' ? opt.vi : opt.en;
+              const active = !opt.soon && siteTheme === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`theme-option ${active ? 'active' : ''} ${opt.soon ? 'soon' : ''}`}
+                  disabled={opt.soon || themeSaving}
+                  aria-pressed={active}
+                  onClick={() => !opt.soon && handleThemeChange(opt.id as SiteTheme)}
+                >
+                  <span className="theme-option-icon" aria-hidden="true">{opt.icon}</span>
+                  <span className="theme-option-text">
+                    <strong>{title}</strong>
+                    <small>{desc}</small>
+                  </span>
+                  {active && <span className="theme-option-check">✓</span>}
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
