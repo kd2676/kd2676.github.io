@@ -8616,12 +8616,12 @@ html.xmas-early body {
 
 /* ── Christmas: snow resting on the top edge of cards and panels ── */
 .xmas :is(.panel, .my-kvk-card, .kvk-card, .table-card, .event-archive-selector-card, .selected-event-banner,
-  .discord-cta-card, .recruitment-poster-card, .zenith-skin-card) {
+  .discord-cta-card, .recruitment-poster-card, .zenith-skin-card, .admin-card, .admin-login-card) {
   position: relative;
 }
 
 .xmas :is(.panel, .my-kvk-card, .kvk-card, .table-card, .event-archive-selector-card, .selected-event-banner,
-  .discord-cta-card, .recruitment-poster-card, .zenith-skin-card)::after,
+  .discord-cta-card, .recruitment-poster-card, .zenith-skin-card, .admin-card, .admin-login-card)::after,
 .xmas .stat::before,
 html.xmas-early .kvk-dash-container::after {
   content: '';

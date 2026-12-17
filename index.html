@@ -24,7 +24,6 @@
         var d = new Date();
         var season = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);
         var on = f === '1' || (f !== '0' && (t === 'christmas' || (t !== 'default' && season)));
-        if (location.pathname.indexOf('/admin') === 0) on = false;
         if (!on) return;
         document.documentElement.classList.add('xmas-early');
         var l = document.createElement('link');

@@ -687,12 +687,14 @@ function App() {
 
   // html.xmas-early drives the still backdrop and styles for things rendered outside .shell
   useEffect(() => {
-    document.documentElement.classList.toggle('xmas-early', xmas && tab !== 'admin');
-  }, [xmas, tab]);
+    document.documentElement.classList.toggle('xmas-early', xmas);
+  }, [xmas]);
 
   if (tab === 'admin') {
     return (
-      <div className="shell admin-shell">
+      <div className={`shell admin-shell ${xmas ? 'xmas' : ''}`}>
+        {xmas && <WinterBackdrop3D />}
+        {xmas && snowOn && <Snowfall />}
         <AdminView
           lang={lang}
           onNavigateHome={() => setTab('overview')}
