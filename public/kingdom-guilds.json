@@ -2,7 +2,7 @@
   {
     "guildId": 4409628,
     "rank": 1,
-    "score": 4826169552,
+    "score": 4552087670,
     "guildInfo": {
       "guildName": "Rise of FinalFantasy",
       "guildAbbr": "ROFF",
@@ -17,13 +17,13 @@
   {
     "guildId": 4412523,
     "rank": 2,
-    "score": 1087151541,
+    "score": 1185820694,
     "guildInfo": {
       "guildName": "TＩTＡNＳ",
       "guildAbbr": "76T!",
       "guildLogo": "7_4_52_5_0_0",
-      "leaderId": 200379101,
-      "leaderName": "DoNotRemove1",
+      "leaderId": 179465155,
+      "leaderName": "Minihog",
       "serverId": 1676,
       "territory": 380
     },
@@ -32,7 +32,7 @@
   {
     "guildId": 4409450,
     "rank": 3,
-    "score": 913752260,
+    "score": 1028914859,
     "guildInfo": {
       "guildName": "Realm of Divine War",
       "guildAbbr": "RODW",
@@ -47,7 +47,7 @@
   {
     "guildId": 4410481,
     "rank": 4,
-    "score": 865035667,
+    "score": 865712337,
     "guildInfo": {
       "guildName": "Bold Farmers",
       "guildAbbr": "76BF",
@@ -62,36 +62,51 @@
   {
     "guildId": 4409569,
     "rank": 5,
-    "score": 556304916,
+    "score": 678010867,
     "guildInfo": {
       "guildName": "Farm76 fam",
       "guildAbbr": "76F!",
       "guildLogo": "16_15_4_6_0_0",
-      "leaderId": 130046035,
-      "leaderName": "Gold x1",
+      "leaderId": 169726840,
+      "leaderName": "Slow 6uild",
       "serverId": 1676,
-      "territory": 496
+      "territory": 499
     },
-    "previousRank": 4
+    "previousRank": 5
   },
   {
     "guildId": 4410136,
     "rank": 6,
-    "score": 345099993,
+    "score": 373161214,
     "guildInfo": {
       "guildName": "Soaring Heavens",
       "guildAbbr": "76Sh",
       "guildLogo": "10_7_12_6_0_0",
-      "leaderId": 201799052,
-      "leaderName": "DoNotRemove2",
+      "leaderId": 179463611,
+      "leaderName": "Hogggg",
       "serverId": 1676,
       "territory": 406
     },
     "previousRank": 6
   },
   {
-    "guildId": 6441077,
+    "guildId": 4414279,
     "rank": 7,
+    "score": 301545264,
+    "guildInfo": {
+      "guildName": "Farm 76fam",
+      "guildAbbr": "76Fr",
+      "guildLogo": "10_5_56_5_0_0",
+      "leaderId": 202516245,
+      "leaderName": "Pika pìka",
+      "serverId": 1676,
+      "territory": 215
+    },
+    "previousRank": 7
+  },
+  {
+    "guildId": 6441077,
+    "rank": 8,
     "score": 277863773,
     "guildInfo": {
       "guildName": "Be one",
@@ -106,7 +121,7 @@
   },
   {
     "guildId": 4409769,
-    "rank": 8,
+    "rank": 9,
     "score": 252153538,
     "guildInfo": {
       "guildName": "A Thousand Suns",
@@ -116,21 +131,6 @@
       "leaderName": "Governor94248730",
       "serverId": 1676,
       "territory": 0
-    },
-    "previousRank": 9
-  },
-  {
-    "guildId": 4414279,
-    "rank": 9,
-    "score": 238395843,
-    "guildInfo": {
-      "guildName": "Farm 76fam",
-      "guildAbbr": "76Fr",
-      "guildLogo": "10_5_56_5_0_0",
-      "leaderId": 202516245,
-      "leaderName": "Pika pìka",
-      "serverId": 1676,
-      "territory": 210
     },
     "previousRank": 9
   },
@@ -240,23 +240,8 @@
     "previousRank": 18
   },
   {
-    "guildId": 4416494,
-    "rank": 17,
-    "score": 30267269,
-    "guildInfo": {
-      "guildName": "Zodiac Team",
-      "guildAbbr": "ZT76",
-      "guildLogo": "16_1_31_1_0_0",
-      "leaderId": 211718150,
-      "leaderName": "Stone F18",
-      "serverId": 1676,
-      "territory": 94
-    },
-    "previousRank": 17
-  },
-  {
     "guildId": 4410927,
-    "rank": 18,
+    "rank": 17,
     "score": 26400371,
     "guildInfo": {
       "guildName": "76 Pride",
@@ -271,7 +256,7 @@
   },
   {
     "guildId": 4409954,
-    "rank": 19,
+    "rank": 18,
     "score": 20078718,
     "guildInfo": {
       "guildName": "TRĂNG MÁU",
@@ -286,7 +271,7 @@
   },
   {
     "guildId": 4417673,
-    "rank": 20,
+    "rank": 19,
     "score": 18668640,
     "guildInfo": {
       "guildName": "SUN ADVENTURE I",
@@ -301,7 +286,7 @@
   },
   {
     "guildId": 4411863,
-    "rank": 21,
+    "rank": 20,
     "score": 16220240,
     "guildInfo": {
       "guildName": "Disaster Warriors",
@@ -316,7 +301,7 @@
   },
   {
     "guildId": 4413097,
-    "rank": 22,
+    "rank": 21,
     "score": 16081972,
     "guildInfo": {
       "guildName": "VN88/TVT",
@@ -331,7 +316,7 @@
   },
   {
     "guildId": 4416998,
-    "rank": 23,
+    "rank": 22,
     "score": 15261714,
     "guildInfo": {
       "guildName": "S1VNno1",
@@ -343,6 +328,21 @@
       "territory": 1
     },
     "previousRank": 28
+  },
+  {
+    "guildId": 4416494,
+    "rank": 23,
+    "score": 15188825,
+    "guildInfo": {
+      "guildName": "Zodiac Team",
+      "guildAbbr": "ZT76",
+      "guildLogo": "16_1_31_1_0_0",
+      "leaderId": 211718150,
+      "leaderName": "Aii x3",
+      "serverId": 1676,
+      "territory": 94
+    },
+    "previousRank": 17
   },
   {
     "guildId": 4422396,
@@ -1020,23 +1020,8 @@
     "previousRank": 87
   },
   {
-    "guildId": 8963192,
-    "rank": 69,
-    "score": 1812981,
-    "guildInfo": {
-      "guildName": "kom loks",
-      "guildAbbr": "soka",
-      "guildLogo": "7_10_61_4_0_0",
-      "leaderId": 120326805,
-      "leaderName": "خالد 808",
-      "serverId": 1676,
-      "territory": 0
-    },
-    "previousRank": 69
-  },
-  {
     "guildId": 4410189,
-    "rank": 70,
+    "rank": 69,
     "score": 1685423,
     "guildInfo": {
       "guildName": "IOPs76",
@@ -1051,7 +1036,7 @@
   },
   {
     "guildId": 4410577,
-    "rank": 71,
+    "rank": 70,
     "score": 1674545,
     "guildInfo": {
       "guildName": "Afterglow",
@@ -1066,7 +1051,7 @@
   },
   {
     "guildId": 4416896,
-    "rank": 72,
+    "rank": 71,
     "score": 1621133,
     "guildInfo": {
       "guildName": "богатыри9062",
@@ -1081,7 +1066,7 @@
   },
   {
     "guildId": 4414376,
-    "rank": 73,
+    "rank": 72,
     "score": 1486289,
     "guildInfo": {
       "guildName": "fust push",
@@ -1096,7 +1081,7 @@
   },
   {
     "guildId": 4416483,
-    "rank": 74,
+    "rank": 73,
     "score": 1433018,
     "guildInfo": {
       "guildName": "Casa BELMONT",
@@ -1111,7 +1096,7 @@
   },
   {
     "guildId": 4409641,
-    "rank": 75,
+    "rank": 74,
     "score": 1352267,
     "guildInfo": {
       "guildName": "FC Wolf_Fr",
@@ -1126,7 +1111,7 @@
   },
   {
     "guildId": 4414977,
-    "rank": 76,
+    "rank": 75,
     "score": 1201636,
     "guildInfo": {
       "guildName": "ПрыгунЫ",
@@ -1141,7 +1126,7 @@
   },
   {
     "guildId": 4419483,
-    "rank": 77,
+    "rank": 76,
     "score": 1066513,
     "guildInfo": {
       "guildName": "76 M0B",
@@ -1156,7 +1141,7 @@
   },
   {
     "guildId": 4411525,
-    "rank": 78,
+    "rank": 77,
     "score": 1059830,
     "guildInfo": {
       "guildName": "AUSDAUER",
@@ -1171,7 +1156,7 @@
   },
   {
     "guildId": 4409689,
-    "rank": 79,
+    "rank": 78,
     "score": 1037164,
     "guildInfo": {
       "guildName": "abdo1",
@@ -1186,7 +1171,7 @@
   },
   {
     "guildId": 4416397,
-    "rank": 80,
+    "rank": 79,
     "score": 771372,
     "guildInfo": {
       "guildName": "Zakon Wolności",
@@ -1201,7 +1186,7 @@
   },
   {
     "guildId": 4409656,
-    "rank": 81,
+    "rank": 80,
     "score": 611325,
     "guildInfo": {
       "guildName": "-Night Raven-",
@@ -1216,7 +1201,7 @@
   },
   {
     "guildId": 4411321,
-    "rank": 82,
+    "rank": 81,
     "score": 584988,
     "guildInfo": {
       "guildName": "Soup ark",
@@ -1231,7 +1216,7 @@
   },
   {
     "guildId": 4412393,
-    "rank": 83,
+    "rank": 82,
     "score": 577028,
     "guildInfo": {
       "guildName": "Farm ville Alliance",
@@ -1246,7 +1231,7 @@
   },
   {
     "guildId": 4413296,
-    "rank": 84,
+    "rank": 83,
     "score": 544914,
     "guildInfo": {
       "guildName": "Farm 76",
@@ -1261,7 +1246,7 @@
   },
   {
     "guildId": 4431557,
-    "rank": 85,
+    "rank": 84,
     "score": 422328,
     "guildInfo": {
       "guildName": "Kingnaroc",
@@ -1276,7 +1261,7 @@
   },
   {
     "guildId": 4409844,
-    "rank": 86,
+    "rank": 85,
     "score": 388795,
     "guildInfo": {
       "guildName": "INDOKABI",
@@ -1291,7 +1276,7 @@
   },
   {
     "guildId": 4412076,
-    "rank": 87,
+    "rank": 86,
     "score": 387986,
     "guildInfo": {
       "guildName": "Старички",
@@ -1306,7 +1291,7 @@
   },
   {
     "guildId": 8962092,
-    "rank": 88,
+    "rank": 87,
     "score": 256217,
     "guildInfo": {
       "guildName": "Nightshades",
@@ -1321,7 +1306,7 @@
   },
   {
     "guildId": 4413976,
-    "rank": 89,
+    "rank": 88,
     "score": 122648,
     "guildInfo": {
       "guildName": "Passport_Bank",
@@ -1336,7 +1321,7 @@
   },
   {
     "guildId": 4414793,
-    "rank": 90,
+    "rank": 89,
     "score": 110658,
     "guildInfo": {
       "guildName": "As_1671100094_1",
@@ -1351,7 +1336,7 @@
   },
   {
     "guildId": 4430679,
-    "rank": 91,
+    "rank": 90,
     "score": 102905,
     "guildInfo": {
       "guildName": "RenacidosS",
@@ -1366,7 +1351,7 @@
   },
   {
     "guildId": 4409768,
-    "rank": 92,
+    "rank": 91,
     "score": 72141,
     "guildInfo": {
       "guildName": "西游",
@@ -1381,7 +1366,7 @@
   },
   {
     "guildId": 4417465,
-    "rank": 93,
+    "rank": 92,
     "score": 64922,
     "guildInfo": {
       "guildName": "Farm 76Fam",
@@ -1396,7 +1381,7 @@
   },
   {
     "guildId": 4415199,
-    "rank": 94,
+    "rank": 93,
     "score": 28853,
     "guildInfo": {
       "guildName": "Be One",
@@ -1411,7 +1396,7 @@
   },
   {
     "guildId": 4411004,
-    "rank": 95,
+    "rank": 94,
     "score": 26516,
     "guildInfo": {
       "guildName": "Godsonn",
@@ -1426,7 +1411,7 @@
   },
   {
     "guildId": 4411489,
-    "rank": 96,
+    "rank": 95,
     "score": 19866,
     "guildInfo": {
       "guildName": "Farmer Shop",
@@ -1441,7 +1426,7 @@
   },
   {
     "guildId": 4410346,
-    "rank": 97,
+    "rank": 96,
     "score": 13368,
     "guildInfo": {
       "guildName": "WOLF-ARMY",
@@ -1456,7 +1441,7 @@
   },
   {
     "guildId": 4410197,
-    "rank": 98,
+    "rank": 97,
     "score": 4957,
     "guildInfo": {
       "guildName": "FEARLESS PEOPLE",
@@ -1471,7 +1456,7 @@
   },
   {
     "guildId": 4414701,
-    "rank": 99,
+    "rank": 98,
     "score": 4947,
     "guildInfo": {
       "guildName": "Passport_Bank02",
@@ -1486,7 +1471,7 @@
   },
   {
     "guildId": 4412350,
-    "rank": 100,
+    "rank": 99,
     "score": 4840,
     "guildInfo": {
       "guildName": "Iberic0s",

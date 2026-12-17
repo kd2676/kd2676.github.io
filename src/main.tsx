@@ -11,6 +11,7 @@ import { KvkDashboardModal } from './components/KvkDashboardModal';
 import { Pagination } from './components/Pagination';
 import { FlagVN, FlagGB } from './components/FlagIcons';
 import { CopyIdButton } from './components/CopyIdButton';
+import { GovernorDetailModal, type GovernorDetails } from './components/GovernorDetailModal';
 import { MgeView, type MgeEvent } from './components/MgeView';
 import { ZenithView, type ZenithEvent } from './components/ZenithView';
 import { RecruitmentView } from './components/RecruitmentView';
@@ -29,7 +30,7 @@ type Governor = {
   guildKingdom?: number;
   acclaim?: number;
   maxAcclaim?: number;
-};
+} & GovernorDetails;
 type Dataset = { source: string; exportedAt: string; rows: Governor[] };
 type KvK = { code: string; name: string; dates: string; status?: string; kp?: string; deaths?: string };
 type CurrentKingInfo = {
@@ -301,6 +302,7 @@ function App() {
   const [kingdomGuilds, setKingdomGuilds] = useState<KingdomGuild[]>([]);
   const [kvkList, setKvkList] = useState<KvKItem[]>([]);
   const [selectedKvkCode, setSelectedKvkCode] = useState<number | null>(null);
+  const [selectedGovernorId, setSelectedGovernorId] = useState<string | null>(null);
   const [kvkModalSection, setKvkModalSection] = useState<'overview' | 'ranking'>('overview');
   const [mgeData, setMgeData] = useState<{ updatedAt?: string; events: MgeEvent[] } | null>(null);
   const [zenithData, setZenithData] = useState<{ updatedAt?: string; events: ZenithEvent[] } | null>(null);
@@ -987,9 +989,13 @@ function App() {
                     {[...rows].sort((a, b) => b.power - a.power).slice(0, 5).map((row, index) => (
                       <div className="top-row" key={row.id}>
                         <span className="rank">#{index + 1}</span>
-                        <GovernorAvatar src={row.avatar} frame={row.avatarFrame} name={row.name} size={40} />
+                        <button type="button" className="gov-open-btn" onClick={() => setSelectedGovernorId(row.id)}>
+                          <GovernorAvatar src={row.avatar} frame={row.avatarFrame} name={row.name} size={40} />
+                        </button>
                         <div>
-                          <b>{row.name}</b>
+                          <button type="button" className="gov-name-link" onClick={() => setSelectedGovernorId(row.id)}>
+                            {row.name}
+                          </button>
                           <div className="gov-meta-row">
                             <small>{row.alliance || i18n.overview.noAlliance}</small>
                             <CopyIdButton id={row.id} lang={lang} />
@@ -1190,9 +1196,23 @@ function App() {
                       <tr key={row.id}>
                         <td>
                           <div className="gov-cell">
-                            <GovernorAvatar src={row.avatar} frame={row.avatarFrame} name={row.name} size={38} />
+                            <button
+                              type="button"
+                              className="gov-open-btn"
+                              onClick={() => setSelectedGovernorId(row.id)}
+                              title={lang === 'vi' ? 'Xem thông tin chi tiết' : 'View details'}
+                            >
+                              <GovernorAvatar src={row.avatar} frame={row.avatarFrame} name={row.name} size={38} />
+                            </button>
                             <div className="gov-cell-text">
-                              <b>{row.name}</b>
+                              <button
+                                type="button"
+                                className="gov-name-link"
+                                onClick={() => setSelectedGovernorId(row.id)}
+                                title={lang === 'vi' ? 'Xem thông tin chi tiết' : 'View details'}
+                              >
+                                {row.name}
+                              </button>
                               <div className="gov-meta-row">
                                 <CopyIdButton id={row.id} lang={lang} />
                                 <span className="gov-ch-pill">CH {row.ch ?? '?'}</span>
@@ -1298,6 +1318,18 @@ function App() {
           )
         )}
       </main>
+
+      {selectedGovernorId && (() => {
+        const gov = rows.find((r) => r.id === selectedGovernorId);
+        return gov ? (
+          <GovernorDetailModal
+            governor={gov}
+            kvks={kvkList}
+            lang={lang}
+            onClose={() => setSelectedGovernorId(null)}
+          />
+        ) : null;
+      })()}
 
       {selectedKvkCode !== null && kvkList.length > 0 && (
         <KvkDashboardModal
