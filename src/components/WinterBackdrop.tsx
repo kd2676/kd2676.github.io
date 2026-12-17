@@ -169,9 +169,8 @@ function Castle({ x, y }: { x: number; y: number }) {
   );
 }
 
-function WinterBackdropInner() {
+function WinterSceneSvgInner() {
   return (
-    <div className="xmas-backdrop" aria-hidden="true">
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
         <defs>
           <linearGradient id="xb-sky" x1="0" y1="0" x2="0" y2="1">
@@ -253,9 +252,17 @@ function WinterBackdropInner() {
         {/* Christmas tree */}
         <ChristmasTree x={1470} y={860} h={260} />
       </svg>
+  );
+}
+
+/** The SVG scene alone, also used as the fallback for the 3D scene. */
+export const WinterSceneSvg = memo(WinterSceneSvgInner);
+
+export function WinterBackdrop() {
+  return (
+    <div className="xmas-backdrop" aria-hidden="true">
+      <WinterSceneSvg />
       <div className="xmas-backdrop-shade" />
     </div>
   );
 }
-
-export const WinterBackdrop = memo(WinterBackdropInner);

@@ -8568,3 +8568,17 @@ footer {
     animation: none;
   }
 }
+
+.xmas-3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.xmas-3d-canvas.ready {
+  opacity: 1;
+}
