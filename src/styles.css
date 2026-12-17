@@ -8486,3 +8486,85 @@ footer {
     font-size: 12px;
   }
 }
+
+/* Winter scene behind the page (Christmas season) */
+.xmas-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.xmas-backdrop svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* darkens the scene where the content sits so text stays readable */
+.xmas-backdrop-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 10, 23, 0) 0%, rgba(5, 10, 23, 0.45) 22%, rgba(5, 10, 23, 0.5) 50%, rgba(5, 10, 23, 0.45) 78%, rgba(5, 10, 23, 0) 100%),
+    linear-gradient(180deg, rgba(5, 10, 23, 0.15) 0%, rgba(5, 10, 23, 0.35) 100%);
+}
+
+.xmas-star {
+  animation: xmas-star-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes xmas-star-twinkle {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.25; }
+}
+
+.xmas-aurora {
+  animation: xmas-aurora 14s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes xmas-aurora {
+  from { opacity: 0.55; transform: translateX(-30px) scaleY(0.9); }
+  to { opacity: 0.95; transform: translateX(30px) scaleY(1.1); }
+}
+
+.xmas-window {
+  animation: xmas-window 3.5s ease-in-out infinite;
+}
+
+@keyframes xmas-window {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.xmas-ornament {
+  animation: xmas-ornament 2.2s ease-in-out infinite;
+}
+
+@keyframes xmas-ornament {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.xmas-tree-star {
+  filter: drop-shadow(0 0 8px #fde047);
+}
+
+/* let the scene show through the main panels a little */
+.xmas .hero {
+  background:
+    linear-gradient(130deg, rgba(13, 20, 38, 0.86) 0%, rgba(18, 28, 50, 0.8) 50%, rgba(22, 34, 60, 0.74) 100%),
+    radial-gradient(ellipse 60% 90% at 92% 40%, rgba(220, 38, 38, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 55% 80% at 4% 60%, rgba(22, 163, 74, 0.15) 0%, transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-star,
+  .xmas-aurora,
+  .xmas-window,
+  .xmas-ornament {
+    animation: none;
+  }
+}

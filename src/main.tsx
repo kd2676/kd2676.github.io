@@ -12,6 +12,7 @@ import { Pagination } from './components/Pagination';
 import { FlagVN, FlagGB } from './components/FlagIcons';
 import { CopyIdButton } from './components/CopyIdButton';
 import { GovernorDetailModal, type GovernorDetails } from './components/GovernorDetailModal';
+import { WinterBackdrop } from './components/WinterBackdrop';
 import { isChristmasSeason, useSnowSetting, Snowfall, XmasLights, SantaHat, XmasGreeting } from './components/Christmas';
 import { MgeView, type MgeEvent } from './components/MgeView';
 import { ZenithView, type ZenithEvent } from './components/ZenithView';
@@ -702,6 +703,7 @@ function App() {
 
   return (
     <div className={`shell ${xmas ? 'xmas' : ''}`}>
+      {xmas && <WinterBackdrop />}
       {xmas && snowOn && <Snowfall />}
       {toast && (
         <div className={`floating-toast ${toast.type}`}>
