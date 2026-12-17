@@ -8590,7 +8590,74 @@ footer {
   opacity: 1;
 }
 
-/* plain night sky (same colours as the 3D sky) while the scene loads */
+/* still render of the 3D scene (same camera) shown until the live one is ready;
+   html.xmas-early is set by the inline script in index.html so it shows before the app loads */
 .xmas-backdrop.is-3d {
-  background: linear-gradient(180deg, #02050e 0%, #0b1530 45%, #2a3c6c 100%);
+  background: #0b1530 url('/xmas/scene.webp') center / cover no-repeat;
+}
+
+/* before the app mounts: same still with the backdrop shade baked in, so nothing jumps */
+html.xmas-early {
+  background:
+    linear-gradient(90deg, rgba(5, 10, 23, 0) 0%, rgba(5, 10, 23, 0.45) 22%, rgba(5, 10, 23, 0.5) 50%, rgba(5, 10, 23, 0.45) 78%, rgba(5, 10, 23, 0) 100%),
+    linear-gradient(180deg, rgba(5, 10, 23, 0.15) 0%, rgba(5, 10, 23, 0.35) 100%),
+    #0b1530 url('/xmas/scene.webp') center / cover no-repeat;
+  background-attachment: fixed;
+}
+
+html.xmas-early body {
+  background: transparent;
+}
+
+@media (max-width: 767px) {
+  .xmas-backdrop.is-3d {
+    background-image: url('/xmas/scene-small.webp');
+  }
+
+  html.xmas-early {
+    background-image:
+      linear-gradient(90deg, rgba(5, 10, 23, 0) 0%, rgba(5, 10, 23, 0.45) 22%, rgba(5, 10, 23, 0.5) 50%, rgba(5, 10, 23, 0.45) 78%, rgba(5, 10, 23, 0) 100%),
+      linear-gradient(180deg, rgba(5, 10, 23, 0.15) 0%, rgba(5, 10, 23, 0.35) 100%),
+      url('/xmas/scene-small.webp');
+  }
+}
+
+/* ── Christmas: snow resting on the top edge of cards and panels ── */
+.xmas :is(.panel, .my-kvk-card, .kvk-card, .table-card, .event-archive-selector-card, .selected-event-banner,
+  .discord-cta-card, .recruitment-poster-card, .zenith-skin-card) {
+  position: relative;
+}
+
+.xmas :is(.panel, .my-kvk-card, .kvk-card, .table-card, .event-archive-selector-card, .selected-event-banner,
+  .discord-cta-card, .recruitment-poster-card, .zenith-skin-card)::after,
+.xmas .stat::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  height: 11px;
+  z-index: 2;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 11'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23ffffff'/><stop offset='1' stop-color='%23d3dff0'/></linearGradient></defs><path fill='url(%23g)' d='M0 0H120V4C113 4 111 8 103 8C95 8 94 5 87 5C79 5 77 10 67 10C58 10 57 5 49 5C41 5 39 8 31 8C23 8 21 4 13 4C7 4 4 4 0 4Z'/></svg>") repeat-x 0 0 / 120px 11px;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  opacity: 0.95;
+  pointer-events: none;
+  transition: none;
+}
+
+/* vary the drift so neighbouring cards do not look stamped */
+.xmas :is(.panel, .stat, .my-kvk-card, .kvk-card, .table-card):nth-child(3n + 2)::after,
+.xmas .stat:nth-child(3n + 2)::before {
+  background-position: 47px 0;
+}
+
+.xmas :is(.panel, .stat, .my-kvk-card, .kvk-card, .table-card):nth-child(3n)::after,
+.xmas .stat:nth-child(3n)::before {
+  background-position: 83px 0;
+}
+
+.xmas .stat:hover::before {
+  opacity: 0.95;
 }

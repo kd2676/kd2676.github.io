@@ -11,8 +11,9 @@ function hasWebGL() {
 }
 
 /**
- * 3D Christmas village behind the page. The three.js code is loaded on demand; while it loads
- * only a plain night sky shows, and the flat SVG scene is used only when WebGL is missing.
+ * 3D Christmas village behind the page. The three.js code is loaded on demand; until it is ready a
+ * still render of the same scene shows (public/xmas/scene.webp), and the flat SVG scene is used only
+ * when WebGL is missing.
  */
 export function WinterBackdrop3D() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -27,9 +28,12 @@ export function WinterBackdrop3D() {
     import('./winterScene3d')
       .then(({ startWinterScene }) => {
         if (disposed || !canvasRef.current) return;
-        handle = startWinterScene(canvasRef.current, {
+        return startWinterScene(canvasRef.current, {
           animate,
           onReady: () => !disposed && setState('ready'),
+        }).then((h) => {
+          if (disposed) h.dispose();
+          else handle = h;
         });
       })
       .catch((err) => {

@@ -182,7 +182,13 @@ function makeFir(seed: number, H: number, R: number, snowiness: number, segs = 2
 
 // ── main ──────────────────────────────────────────────────
 
-export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): WinterSceneHandle {
+/** Lets the browser paint and handle input between the heavy build steps. */
+const pause = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+/** Time (s) the still image public/xmas/scene.webp was rendered at; the live scene starts from it. */
+const STILL_TIME = 8;
+
+export async function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Promise<WinterSceneHandle> {
   const small = window.innerWidth < 768 || (navigator.hardwareConcurrency ?? 8) <= 4;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' });
@@ -206,15 +212,19 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
   const snowT = kit.snow();
   const groundMap = snowT.map.clone();
   const groundBump = snowT.bump.clone();
-  groundMap.repeat.set(70, 70);
-  groundBump.repeat.set(140, 140);
+  groundMap.repeat.set(94, 94);
+  groundBump.repeat.set(188, 188);
   groundMap.needsUpdate = groundBump.needsUpdate = true;
+  await pause();
   const stoneT = kit.stone();
   const stoneDarkT = kit.stone([128, 122, 116]);
+  await pause();
   const slateT = kit.slate();
   const plankT = kit.planks();
+  await pause();
   const timberT = kit.halfTimber();
   const barkT = kit.bark();
+  await pause();
   const bannerT = kit.banner();
   const extraTextures = [groundMap, groundBump];
 
@@ -242,6 +252,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     wreath: new THREE.MeshStandardMaterial({ color: '#1f4a2b', roughness: 0.9 }),
   };
 
+  await pause();
   // ── sky ──
   const skyMat = new THREE.ShaderMaterial({
     side: THREE.BackSide,
@@ -353,10 +364,11 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     return l;
   };
 
+  await pause();
   // ── ground ──
   {
-    const segs = small ? 120 : 230;
-    const g = new THREE.PlaneGeometry(520, 520, segs, segs);
+    const segs = small ? 150 : 290;
+    const g = new THREE.PlaneGeometry(700, 700, segs, segs);
     g.rotateX(-Math.PI / 2);
     const p = g.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < p.count; i++) p.setY(i, heightAt(p.getX(i), p.getZ(i)));
@@ -372,6 +384,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     scene.add(lake);
   }
 
+  await pause();
   // ── mountains (ridged terrain, rock on steep faces, snow elsewhere) ──
   {
     const g = new THREE.PlaneGeometry(2000, 420, small ? 220 : 400, small ? 46 : 84);
@@ -406,6 +419,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 })));
   }
 
+  await pause();
   // ── castle on the levelled hilltop ──
   const flags: { mesh: THREE.Mesh; base: Float32Array }[] = [];
   const castle = new THREE.Group();
@@ -701,6 +715,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     }
   }
 
+  await pause();
   // ── village cottages ──
   const smokeSources: THREE.Vector3[] = [];
   const houseBulbs: { p: THREE.Vector3; c: THREE.Color }[] = [];
@@ -818,15 +833,16 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     scene.add(bulbMesh);
   }
 
+  await pause();
   // ── forest ──
   {
     const r = seeded(29);
-    const count = small ? 160 : 340;
+    const count = small ? 240 : 560;
     const spots: { x: number; z: number; s: number; ry: number }[] = [];
     let guard = 0;
-    while (spots.length < count && guard++ < 20000) {
-      const x = -170 + r() * 340;
-      const z = -200 + r() * 240;
+    while (spots.length < count && guard++ < 40000) {
+      const x = -260 + r() * 520;
+      const z = -235 + r() * 275;
       if (Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 4) continue;
       if (Math.hypot(x - CASTLE.x, z - CASTLE.z) < 36) continue;
       if (z > 6 && Math.abs(x) < 20) continue;
@@ -852,6 +868,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     });
   }
 
+  await pause();
   // ── decorated Christmas tree in the village square (kept near the right edge) ──
   const xmasTree = new THREE.Group();
   const fairyBase = new THREE.Color(1.9, 1.35, 0.7);
@@ -1005,6 +1022,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     scene.add(g);
   }
 
+  await pause();
   // ── campfire ──
   const flameTex = kit.flame();
   const flames: THREE.Sprite[] = [];
@@ -1190,6 +1208,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     return new THREE.Vector3(moonCross.x - 330 + u * 660, moonCross.y + Math.sin(u * Math.PI * 2) * 6 + Math.sin(t * 2.2) * 0.4, moonCross.z);
   };
 
+  await pause();
   // ── post-processing & layout ──
   const composer = new EffectComposer(renderer);
   composer.setPixelRatio(pixelRatio);
@@ -1302,7 +1321,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     frame = requestAnimationFrame(loop);
     if (now - lastRender < minFrameMs) return;
     lastRender = now;
-    renderAt(clock.getElapsedTime());
+    renderAt(STILL_TIME + clock.getElapsedTime());
   };
   const onVisibility = () => {
     cancelAnimationFrame(frame);
@@ -1310,7 +1329,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
   };
   const onResize = () => {
     layout();
-    if (!opts.animate) renderAt(8);
+    if (!opts.animate) renderAt(STILL_TIME);
   };
 
   window.addEventListener('resize', onResize);
@@ -1318,7 +1337,10 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     document.addEventListener('visibilitychange', onVisibility);
     frame = requestAnimationFrame(loop);
   }
-  renderAt(8);
+  // compile shaders without blocking the page where the browser supports it
+  await renderer.compileAsync(scene, camera).catch(() => undefined);
+  renderAt(STILL_TIME);
+  clock.start();
   opts.onReady?.();
 
   return {
