@@ -12,6 +12,7 @@ import { Pagination } from './components/Pagination';
 import { FlagVN, FlagGB } from './components/FlagIcons';
 import { CopyIdButton } from './components/CopyIdButton';
 import { GovernorDetailModal, type GovernorDetails } from './components/GovernorDetailModal';
+import { isChristmasSeason, useSnowSetting, Snowfall, XmasLights, SantaHat, XmasGreeting } from './components/Christmas';
 import { MgeView, type MgeEvent } from './components/MgeView';
 import { ZenithView, type ZenithEvent } from './components/ZenithView';
 import { RecruitmentView } from './components/RecruitmentView';
@@ -303,6 +304,8 @@ function App() {
   const [kvkList, setKvkList] = useState<KvKItem[]>([]);
   const [selectedKvkCode, setSelectedKvkCode] = useState<number | null>(null);
   const [selectedGovernorId, setSelectedGovernorId] = useState<string | null>(null);
+  const [xmas] = useState(() => isChristmasSeason());
+  const [snowOn, toggleSnow] = useSnowSetting();
   const [kvkModalSection, setKvkModalSection] = useState<'overview' | 'ranking'>('overview');
   const [mgeData, setMgeData] = useState<{ updatedAt?: string; events: MgeEvent[] } | null>(null);
   const [zenithData, setZenithData] = useState<{ updatedAt?: string; events: ZenithEvent[] } | null>(null);
@@ -698,7 +701,8 @@ function App() {
   }
 
   return (
-    <div className="shell">
+    <div className={`shell ${xmas ? 'xmas' : ''}`}>
+      {xmas && snowOn && <Snowfall />}
       {toast && (
         <div className={`floating-toast ${toast.type}`}>
           <span>{toast.message}</span>
@@ -707,9 +711,10 @@ function App() {
       )}
 
       <header className={`hero ${tab === 'overview' ? '' : 'hero-compact'}`}>
+        {xmas && <XmasLights />}
         <div className="hero-top">
           <div className="brand">
-            <span className="brand-icon">✦</span>
+            <span className="brand-icon">{xmas ? '❄' : '✦'}</span>
             <span>{i18n.brandSubtitle}</span>
           </div>
           <div className="hero-top-actions">
@@ -807,6 +812,8 @@ function App() {
                 </span>
               </div>
               <div className="current-king-card-main">
+                <span className="xmas-hat-wrap">
+                {xmas && <SantaHat />}
                 <GovernorAvatar
                   src={snapshot?.currentKing?.avatar || 'https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-06-17/067E6C0EC9CADA52480295114135F8E1_250x250.jpg'}
                   frame={snapshot?.currentKing?.avatarFrame || 'https://imimg.lilithcdn.com/roc/img_AvatarFrame_259.png'}
@@ -814,6 +821,7 @@ function App() {
                   size={56}
                   className="current-king-avatar"
                 />
+                </span>
                 <div className="current-king-text-block">
                   <div className="current-king-gov-name" title={snapshot?.currentKing?.name || snapshot?.king}>
                     {snapshot?.currentKing?.name || snapshot?.king || 'Spicy Salsa'}
@@ -834,7 +842,8 @@ function App() {
           )}
         </div>
 
-        <div className="hero-foot">
+        <div className={`hero-foot ${xmas ? 'has-xmas' : ''}`}>
+          {xmas && <XmasGreeting lang={lang} snowOn={snowOn} onToggleSnow={toggleSnow} />}
           <span>
             <i className={`status-dot ${dataset ? 'ready' : ''}`} />
             {i18n.lastUpdate} {formatDate(updatedAt)}
