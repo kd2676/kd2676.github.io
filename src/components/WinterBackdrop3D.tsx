@@ -11,8 +11,8 @@ function hasWebGL() {
 }
 
 /**
- * Cartoon 3D Christmas village behind the page. The three.js code is loaded on demand,
- * and the flat SVG scene is shown while it loads, or instead of it when WebGL is missing.
+ * 3D Christmas village behind the page. The three.js code is loaded on demand; while it loads
+ * only a plain night sky shows, and the flat SVG scene is used only when WebGL is missing.
  */
 export function WinterBackdrop3D() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -53,8 +53,8 @@ export function WinterBackdrop3D() {
   }, []);
 
   return (
-    <div className="xmas-backdrop" aria-hidden="true">
-      {state !== 'ready' && <WinterSceneSvg />}
+    <div className={`xmas-backdrop ${state === 'failed' ? '' : 'is-3d'}`} aria-hidden="true">
+      {state === 'failed' && <WinterSceneSvg />}
       {state !== 'failed' && <canvas ref={canvasRef} className={`xmas-3d-canvas ${state === 'ready' ? 'ready' : ''}`} />}
       <div className="xmas-backdrop-shade" />
     </div>

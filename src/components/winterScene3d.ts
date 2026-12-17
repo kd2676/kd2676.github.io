@@ -30,8 +30,8 @@ const smooth = (e0: number, e1: number, x: number) => {
 
 const CASTLE = { x: -34, z: -98, ry: 0.3 };
 const LAKE = { x: 14, z: -8, r: 10 };
-const CAM_BASE = new THREE.Vector3(0, 14, 52);
-const LOOK = new THREE.Vector3(-6, 15, -40);
+const CAM_BASE = new THREE.Vector3(0, 19, 68);
+const LOOK = new THREE.Vector3(-4, 9, -36);
 
 function naturalHeight(x: number, z: number) {
   let h = (fbm(x * 0.018 + 3, z * 0.018 + 7, 4) - 0.5) * 5;
@@ -708,7 +708,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
   {
     const candidates: [number, number, number][] = [
       [-8, -2, 0.5], [24, -2, -0.6], [28, -18, -1.0], [-2, -24, 0.9], [14, -30, 0.1],
-      [-18, 8, 0.2], [32, 8, -0.3], [-16, -16, 0.7], [22, 18, -0.2], [-24, 22, 0.35], [36, -32, -0.8],
+      [-18, 8, 0.2], [34, 4, -0.3], [-16, -16, 0.7], [-24, 22, 0.35], [36, -32, -0.8],
     ];
     const houses = candidates.filter(([x, z]) => distToPath(x, z) > 6.5 && Math.hypot(x - LAKE.x, z - LAKE.z) > LAKE.r + 4);
     const sillG = new THREE.BoxGeometry(1.2, 0.14, 0.3);
@@ -952,8 +952,8 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
   // ── snowman ──
   {
     const g = new THREE.Group();
-    const sx = -8;
-    const sz = 26;
+    const sx = -19;
+    const sz = 24;
     g.position.set(sx, heightAt(sx, sz) - 0.25, sz);
     g.rotation.y = 0.5;
     const ball = new THREE.SphereGeometry(1, 40, 28);
@@ -1206,9 +1206,11 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     composer.setSize(w, h);
     camera.aspect = w / h;
     portrait = camera.aspect < 0.8;
-    camera.fov = portrait ? 62 : 42;
+    camera.fov = portrait ? 66 : 50;
     camera.updateProjectionMatrix();
-    const depth = 40;
+    camera.position.set(CAM_BASE.x, CAM_BASE.y, CAM_BASE.z + (portrait ? 8 : 0));
+    camera.lookAt(LOOK);
+    const depth = 48;
     const halfW = depth * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
     const tx = Math.min(halfW * 0.8, 30);
     const tz = CAM_BASE.z - depth;
@@ -1218,11 +1220,6 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
   layout();
 
   // ── animation ──
-  const pointer = { x: 0, y: 0 };
-  const onPointer = (e: PointerEvent) => {
-    pointer.x = e.clientX / window.innerWidth - 0.5;
-    pointer.y = e.clientY / window.innerHeight - 0.5;
-  };
   const tmpColor = new THREE.Color();
   const clock = new THREE.Clock();
   let frame = 0;
@@ -1230,9 +1227,7 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
   const minFrameMs = small ? 1000 / 30 : 1000 / 50;
 
   const renderAt = (t: number) => {
-    camera.position.set(Math.sin(t * 0.04) * 3 + pointer.x * 2.5, CAM_BASE.y + Math.sin(t * 0.05) * 0.4 - pointer.y * 1.2, CAM_BASE.z + (portrait ? 8 : 0));
-    camera.lookAt(LOOK);
-
+    
     fairyPhase.forEach((ph, i) => {
       const k = 0.55 + 0.45 * Math.sin(t * 1.6 + ph);
       fairyMesh.setColorAt(i, tmpColor.copy(fairyBase).multiplyScalar(0.35 + k * 0.8));
@@ -1320,7 +1315,6 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
 
   window.addEventListener('resize', onResize);
   if (opts.animate) {
-    window.addEventListener('pointermove', onPointer, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
     frame = requestAnimationFrame(loop);
   }
@@ -1331,7 +1325,6 @@ export function startWinterScene(canvas: HTMLCanvasElement, opts: Options): Wint
     dispose() {
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', onResize);
-      window.removeEventListener('pointermove', onPointer);
       document.removeEventListener('visibilitychange', onVisibility);
       const seen = new Set<THREE.Material>();
       scene.traverse((o) => {

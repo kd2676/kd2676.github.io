@@ -8398,14 +8398,21 @@ footer {
 
 .xmas-hat {
   position: absolute;
-  top: -20px;
-  left: 8px;
+  /* brim centre (20.6px, 30px of the hat) sits on the gold ring of the 72px frame,
+     at its top-right, tilted to follow the ring */
+  top: -31px;
+  left: 21px;
   z-index: 3;
   width: 44px;
   height: 36px;
-  transform: rotate(-14deg);
+  transform-origin: 20.6px 30px;
+  transform: rotate(25deg);
   filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
   pointer-events: none;
+}
+
+.xmas .xmas-hat-wrap {
+  margin-top: 14px;
 }
 
 .xmas .current-king-hero-card {
@@ -8581,4 +8588,9 @@ footer {
 
 .xmas-3d-canvas.ready {
   opacity: 1;
+}
+
+/* plain night sky (same colours as the 3D sky) while the scene loads */
+.xmas-backdrop.is-3d {
+  background: linear-gradient(180deg, #02050e 0%, #0b1530 45%, #2a3c6c 100%);
 }
