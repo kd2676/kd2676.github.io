@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T02:05:02.089Z",
+  "updatedAt": "2026-12-20T00:33:51.576Z",
   "events": [
     {
       "id": "mge_bc36ff31877ee15bb101804a9ec12926",
@@ -7,7 +7,7 @@
       "title": "Dec 14, 2026 · #127",
       "dateLabel": "Dec 14, 2026",
       "dates": "Dec 14, 2026 — Dec 20, 2026",
-      "status": "active",
+      "status": "finished",
       "commanders": [
         "Selim I",
         "Ivar",
@@ -17,31 +17,31 @@
       "rankings": [
         {
           "rank": 1,
-          "governorId": "56070382",
-          "name": "Miştah J",
-          "score": 2604305,
+          "governorId": "15981459",
+          "name": "Noobo Genie",
+          "score": 18886407,
           "allianceTag": "ROFF",
           "allianceName": "Rise of FinalFantasy",
           "ch": 25,
-          "avatar": "https://imimg.lilithcdn.com/roc/llc_avatar/56070382/21/10/08/37f6bb7dc768a8c5_506x506.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_7.png"
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/14504362/2026-12-02/A0580745B1EB638DC1FFCC98F389BE47_250x250.jpg",
+          "avatarFrame": "https://imimg.lilithcdn.com/roc/img_AvatarFrame_261.png"
         },
         {
           "rank": 2,
-          "governorId": "11830771",
-          "name": "PsicoLabile",
-          "score": 2567400,
-          "allianceTag": "76Fr",
-          "allianceName": "Farm 76fam",
+          "governorId": "125918725",
+          "name": "Sent0sa",
+          "score": 14363676,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
           "ch": 25,
-          "avatar": "https://imimg.lilithcdn.com/roc/llc_avatar/11830771/22/07/18/0dc52e19c6fd43aa_398x398.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-12-14/42DDA98128917CAB2B44B410ABBE0967_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_144.png"
         },
         {
           "rank": 3,
           "governorId": "116999038",
           "name": "S is prafa34",
-          "score": 1977800,
+          "score": 13099760,
           "allianceTag": "ROFF",
           "allianceName": "Rise of FinalFantasy",
           "ch": 25,
@@ -50,20 +50,31 @@
         },
         {
           "rank": 4,
-          "governorId": "55754603",
-          "name": "ﷻB๖E๖A๖Rﷻ",
-          "score": 1910100,
+          "governorId": "149530952",
+          "name": "Sterlingsilver",
+          "score": 11809904,
           "allianceTag": "ROFF",
           "allianceName": "Rise of FinalFantasy",
           "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/13864/2026-05-10/09345F673EA18AAB0C5DCC99DA42F55E_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_16.png"
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/207448894/2026-10-30/BB3AFE46C89FF419AB4A651548B1F753_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_230.png"
         },
         {
           "rank": 5,
+          "governorId": "2709537",
+          "name": "Ҝ0乇几iG",
+          "score": 9886791,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/2554018/2026-12-01/6DEDF3ED52CCD40056DB746C68F5F879_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_82.png"
+        },
+        {
+          "rank": 6,
           "governorId": "141021766",
           "name": "ᴷᴰJumbo",
-          "score": 1490090,
+          "score": 7533753,
           "allianceTag": "ROFF",
           "allianceName": "Rise of FinalFantasy",
           "ch": 25,
@@ -71,59 +82,48 @@
           "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_149.png"
         },
         {
-          "rank": 6,
+          "rank": 7,
+          "governorId": "29075929",
+          "name": "WildPeachPie",
+          "score": 6866127,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/26124463/2026-11-30/E084BD2583BD88CC8568C7F798C8BA5D_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
+        },
+        {
+          "rank": 8,
+          "governorId": "129642353",
+          "name": "๛ÐRACULEAツ",
+          "score": 6807277,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/102932530/2026-11-30/AF15A681FBE22131F1A49CB92C8B92F1_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
+        },
+        {
+          "rank": 9,
+          "governorId": "175779115",
+          "name": "Hellebud",
+          "score": 6337274,
+          "allianceTag": "ROFF",
+          "allianceName": "Rise of FinalFantasy",
+          "ch": 25,
+          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/222136983/2026-11-30/6B12446B11EA0CA17E4F8EE6B273588F_250x250.jpg",
+          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_14.png"
+        },
+        {
+          "rank": 10,
           "governorId": "71364810",
           "name": "Ashina Khaga",
-          "score": 1412050,
+          "score": 6261322,
           "allianceTag": "ROFF",
           "allianceName": "Rise of FinalFantasy",
           "ch": 25,
           "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/58323922/2026-08-22/7E4AEB974EDC0D224C917E4F467A43AC_250x250.jpg",
           "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_26.png"
-        },
-        {
-          "rank": 7,
-          "governorId": "81617240",
-          "name": "JOKER ᴬʳᴹ",
-          "score": 1125030,
-          "allianceTag": "ROFF",
-          "allianceName": "Rise of FinalFantasy",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/IM/10043/0/12352/2024-10-28/64166365C433E5E634F0E4DEDE8524B4_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_206.png"
-        },
-        {
-          "rank": 8,
-          "governorId": "135589782",
-          "name": "bighog",
-          "score": 1060639,
-          "allianceTag": "ROFF",
-          "allianceName": "Rise of FinalFantasy",
-          "ch": 25,
-          "avatar": "https://imv2-gl.lilithgame.com/p/10043/0/135589782/220924/9AEC77B0E92A9022CE5467016589B084_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_41.png"
-        },
-        {
-          "rank": 9,
-          "governorId": "58947895",
-          "name": "Soda Pressed",
-          "score": 1021781,
-          "allianceTag": "ROFF",
-          "allianceName": "Rise of FinalFantasy",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/23693469/2026-07-29/27413CF6231CB605AC3AFD76A91858B3_250x250.jpg",
-          "avatarFrame": "https://imimg.lilithcdn.com/img_AvatarFrame_263.png"
-        },
-        {
-          "rank": 10,
-          "governorId": "139416575",
-          "name": "Spicy Salsa",
-          "score": 921574,
-          "allianceTag": "ROFF",
-          "allianceName": "Rise of FinalFantasy",
-          "ch": 25,
-          "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-06-17/067E6C0EC9CADA52480295114135F8E1_250x250.jpg",
-          "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_41.png"
         }
       ]
     },

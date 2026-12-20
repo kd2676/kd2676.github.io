@@ -138,10 +138,16 @@ export async function fetchAndSyncMge(requestHeaders = headers) {
     if (status !== 'upcoming') {
       try {
         const view = ['finished', 'closed'].includes(ev.lifecycle) ? 'final' : 'latest';
-        const rankRes = await fetch(`https://app.rokstats.online/api/kingdoms/${kingdom}/mge/events/${ev.eventUid}/rankings?board=overall&view=${view}&limit=10`, { headers: requestHeaders });
-        if (rankRes.ok) {
+        const fetchRows = async (v) => {
+          const rankRes = await fetch(`https://app.rokstats.online/api/kingdoms/${kingdom}/mge/events/${ev.eventUid}/rankings?board=overall&view=${v}&limit=10`, { headers: requestHeaders });
+          if (!rankRes.ok) return [];
           const rankJson = await rankRes.json();
-          const rows = rankJson.data?.rows || rankJson.data?.entries || [];
+          return rankJson.data?.rows || rankJson.data?.entries || [];
+        };
+        let rows = await fetchRows(view);
+        // Kỳ vừa kết thúc chưa có bảng final (state "missing_final") → tạm dùng bảng latest
+        if (rows.length === 0 && view === 'final') rows = await fetchRows('latest');
+        if (rows.length > 0) {
           // Strictly Top 10
           rankings = rows.slice(0, 10).map((r, idx) => {
             let avatarUrl = '';

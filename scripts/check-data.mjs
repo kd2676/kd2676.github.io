@@ -119,7 +119,10 @@ async function main() {
     if (!done) fail('mge', `không thấy giá trị lifecycle quen thuộc (${[...new Set(events.map((e) => e.lifecycle))].join(', ')})`);
     else {
       const view = done.lifecycle === 'active' ? 'latest' : 'final';
-      const rk = await fetchJson('mge-rankings', `/api/kingdoms/${kingdom}/mge/events/${done.eventUid}/rankings?board=overall&view=${view}&limit=10`);
+      const rankPath = (v) => `/api/kingdoms/${kingdom}/mge/events/${done.eventUid}/rankings?board=overall&view=${v}&limit=10`;
+      let rk = await fetchJson('mge-rankings', rankPath(view));
+      // Kỳ vừa kết thúc chưa có bảng final → sync-events.mjs dùng bảng latest, nên kiểm tra bảng đó
+      if (rk?.data?.state === 'missing_final') rk = await fetchJson('mge-rankings', rankPath('latest'));
       const rows = rk?.data?.rows || rk?.data?.entries;
       if (rk && !Array.isArray(rows)) fail('mge-rankings', 'thiếu data.rows');
       else if (rk && rows.length === 0 && done.lifecycle !== 'active') fail('mge-rankings', 'data.rows rỗng ở kỳ MGE đã kết thúc');

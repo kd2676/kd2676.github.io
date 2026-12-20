@@ -2,7 +2,7 @@
   {
     "guildId": 4409628,
     "rank": 1,
-    "score": 4552087670,
+    "score": 5240142468,
     "guildInfo": {
       "guildName": "Rise of FinalFantasy",
       "guildAbbr": "ROFF",
@@ -15,24 +15,9 @@
     "previousRank": 1
   },
   {
-    "guildId": 4412523,
-    "rank": 2,
-    "score": 1185820694,
-    "guildInfo": {
-      "guildName": "TＩTＡNＳ",
-      "guildAbbr": "76T!",
-      "guildLogo": "7_4_52_5_0_0",
-      "leaderId": 179465155,
-      "leaderName": "Minihog",
-      "serverId": 1676,
-      "territory": 380
-    },
-    "previousRank": 2
-  },
-  {
     "guildId": 4409450,
-    "rank": 3,
-    "score": 1028914859,
+    "rank": 2,
+    "score": 1026306433,
     "guildInfo": {
       "guildName": "Realm of Divine War",
       "guildAbbr": "RODW",
@@ -46,8 +31,8 @@
   },
   {
     "guildId": 4410481,
-    "rank": 4,
-    "score": 865712337,
+    "rank": 3,
+    "score": 865614137,
     "guildInfo": {
       "guildName": "Bold Farmers",
       "guildAbbr": "76BF",
@@ -61,23 +46,38 @@
   },
   {
     "guildId": 4409569,
-    "rank": 5,
-    "score": 678010867,
+    "rank": 4,
+    "score": 658979098,
     "guildInfo": {
       "guildName": "Farm76 fam",
       "guildAbbr": "76F!",
       "guildLogo": "16_15_4_6_0_0",
-      "leaderId": 169726840,
-      "leaderName": "Slow 6uild",
+      "leaderId": 179093422,
+      "leaderName": "Shíneeツ",
       "serverId": 1676,
-      "territory": 499
+      "territory": 498
+    },
+    "previousRank": 4
+  },
+  {
+    "guildId": 4412523,
+    "rank": 5,
+    "score": 505942249,
+    "guildInfo": {
+      "guildName": "TＩTＡNＳ",
+      "guildAbbr": "76T!",
+      "guildLogo": "7_4_52_5_0_0",
+      "leaderId": 179465155,
+      "leaderName": "Minihog",
+      "serverId": 1676,
+      "territory": 380
     },
     "previousRank": 5
   },
   {
     "guildId": 4410136,
     "rank": 6,
-    "score": 373161214,
+    "score": 373035719,
     "guildInfo": {
       "guildName": "Soaring Heavens",
       "guildAbbr": "76Sh",
@@ -90,23 +90,8 @@
     "previousRank": 6
   },
   {
-    "guildId": 4414279,
-    "rank": 7,
-    "score": 301545264,
-    "guildInfo": {
-      "guildName": "Farm 76fam",
-      "guildAbbr": "76Fr",
-      "guildLogo": "10_5_56_5_0_0",
-      "leaderId": 202516245,
-      "leaderName": "Pika pìka",
-      "serverId": 1676,
-      "territory": 215
-    },
-    "previousRank": 7
-  },
-  {
     "guildId": 6441077,
-    "rank": 8,
+    "rank": 7,
     "score": 277863773,
     "guildInfo": {
       "guildName": "Be one",
@@ -121,7 +106,7 @@
   },
   {
     "guildId": 4409769,
-    "rank": 9,
+    "rank": 8,
     "score": 252153538,
     "guildInfo": {
       "guildName": "A Thousand Suns",
@@ -131,6 +116,21 @@
       "leaderName": "Governor94248730",
       "serverId": 1676,
       "territory": 0
+    },
+    "previousRank": 9
+  },
+  {
+    "guildId": 4414279,
+    "rank": 9,
+    "score": 229779725,
+    "guildInfo": {
+      "guildName": "Farm 76fam",
+      "guildAbbr": "76Fr",
+      "guildLogo": "10_5_56_5_0_0",
+      "leaderId": 202516245,
+      "leaderName": "Pika pìka",
+      "serverId": 1676,
+      "territory": 215
     },
     "previousRank": 9
   },
@@ -332,7 +332,7 @@
   {
     "guildId": 4416494,
     "rank": 23,
-    "score": 15188825,
+    "score": 15200535,
     "guildInfo": {
       "guildName": "Zodiac Team",
       "guildAbbr": "ZT76",
@@ -340,9 +340,9 @@
       "leaderId": 211718150,
       "leaderName": "Aii x3",
       "serverId": 1676,
-      "territory": 94
+      "territory": 84
     },
-    "previousRank": 17
+    "previousRank": 23
   },
   {
     "guildId": 4422396,
