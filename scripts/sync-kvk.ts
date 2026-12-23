@@ -22,7 +22,7 @@ const STORY_MAP: Record<number, { codePrefix: string; name: string; cover: strin
   19: { codePrefix: 'C', name: 'King of All Britain', cover: 's19king_of_all_britain_cover.png' },
   20: { codePrefix: 'C', name: 'Song of Troy', cover: 's20song_of_troy_cover.png' },
   21: { codePrefix: 'C', name: 'Mighty Assembly', cover: 's21mighty_assembly_cover.png' },
-  22: { codePrefix: 'C', name: 'March of the Legions', cover: 's22march_of_the_legions_cover.svg' },
+  22: { codePrefix: 'C', name: 'March of the Legions', cover: 's22march_of_the_legions_cover.webp' },
 };
 
 function formatCompactNum(num?: number): string {

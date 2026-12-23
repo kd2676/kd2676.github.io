@@ -163,7 +163,7 @@ export function KvkPerformanceGrid({ kvks, lang = 'vi', onOpenDashboard }: KvkPe
               {/* Card Body: Active Banner or 6-stat Metrics Grid */}
               <div className="kvk-card-body">
                 {kvk.isUpcoming ? (
-                  <div className="kvk-in-progress-banner">
+                  <div className="kvk-in-progress-banner is-upcoming">
                     <span className="kvk-progress-text">
                       {lang === 'vi' ? 'Sắp diễn ra, chưa có số liệu' : 'Upcoming, no stats yet'}
                     </span>

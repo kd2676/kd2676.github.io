@@ -39,6 +39,33 @@ const STORY_CAMPS: Record<number, CampStyle[]> = {
   ],
 };
 
+/** Season map: our own render of the terrain; pin = centre of each camp's land, in % of the image. */
+export interface KvkMap {
+  src: string;
+  width: number;
+  height: number;
+  /** side: which column the camp's panel sits in */
+  pins: Record<number, { x: number; y: number; side: 'left' | 'right'; label: string }>;
+}
+
+const STORY_MAPS: Record<number, KvkMap> = {
+  22: {
+    src: '/maps/march-of-the-legions.webp',
+    width: 1600,
+    height: 1100,
+    pins: {
+      1: { x: 32, y: 13.6, side: 'left', label: 'X' },
+      2: { x: 77.7, y: 14.1, side: 'right', label: 'XIII' },
+      3: { x: 82.8, y: 65.9, side: 'right', label: 'VIII' },
+      4: { x: 32.8, y: 65, side: 'left', label: 'V' },
+    },
+  },
+};
+
+export function getKvkMap(storyId: number | undefined): KvkMap | undefined {
+  return STORY_MAPS[storyId ?? 0];
+}
+
 export function getCampStyle(storyId: number | undefined, camp: number): CampStyle {
   return STORY_CAMPS[storyId ?? 0]?.[camp - 1] ?? {
     name: `Camp ${ROMAN[camp - 1] ?? camp}`,
