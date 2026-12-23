@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { getCampStyle, getKvkMap } from '../lib/kvkCamps';
+import { CampIcon } from './CampIcon';
 import { formatDay, type CurrentKvkInfo } from './CurrentKvkCard';
 
 export interface KvkKingdomRow {
@@ -210,7 +211,8 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
                       onMouseLeave={() => setHovered(null)}
                     >
                       <h4>
-                        {c.name}
+                        {c.icon && <CampIcon name={c.icon} />}
+                        <span>{c.name}</span>
                         {c.camp === kvk.yourCamp && <em>{vi ? 'Phe mình' : 'Yours'}</em>}
                       </h4>
                       <div className={`kvk-map-row kvk-map-labels${hasResults ? ' has-results' : ''}`}>
@@ -279,7 +281,7 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
                     onMouseEnter={() => setHovered(c.camp)}
                     onMouseLeave={() => setHovered(null)}
                   >
-                    {pin.label}
+                    {c.icon ? <CampIcon name={c.icon} /> : c.camp}
                   </span>
                 );
               })}
@@ -297,6 +299,7 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
             >
               <div className="kvk-details-camp-head">
                 <h4>
+                  {c.icon && <CampIcon name={c.icon} />}
                   {c.name}
                   {c.camp === kvk.yourCamp && <em>{vi ? 'Phe mình' : 'Yours'}</em>}
                 </h4>

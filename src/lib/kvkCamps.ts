@@ -1,16 +1,19 @@
-/** Camp names and colours of each KvK story. Keyed by ROKStats storyId, camps are numbered from 1. */
+import type { CampIconName } from '../components/CampIcon';
+
+/** Camp names, colours and emblems of each KvK story. Keyed by ROKStats storyId, camps are numbered from 1. */
 export interface CampStyle {
   name: string;
   /** Readable on the dark cards (dots, borders, headings). */
   color: string;
+  icon?: CampIconName;
 }
 
-const FIRE = { name: 'Fire', color: '#f87171' };
-const EARTH = { name: 'Earth', color: '#f0a63c' };
-const WIND = { name: 'Wind', color: '#c084fc' };
-const WATER = { name: 'Water', color: '#60a5fa' };
-const GREENWOOD = { name: 'Greenwood', color: '#4ade80' };
-const DAYBREAK = { name: 'Daybreak', color: '#e3cf5a' };
+const FIRE: CampStyle = { name: 'Fire', icon: 'fire', color: '#f87171' };
+const EARTH: CampStyle = { name: 'Earth', icon: 'earth', color: '#f0a63c' };
+const WIND: CampStyle = { name: 'Wind', icon: 'wind', color: '#c084fc' };
+const WATER: CampStyle = { name: 'Water', icon: 'water', color: '#60a5fa' };
+const GREENWOOD: CampStyle = { name: 'Greenwood', icon: 'greenwood', color: '#4ade80' };
+const DAYBREAK: CampStyle = { name: 'Daybreak', icon: 'daybreak', color: '#e3cf5a' };
 
 const NUMBER_COLORS = ['#60a5fa', '#f87171', '#34d399', '#fbbf24', '#a78bfa', '#22d3ee', '#a3e635', '#fb923c'];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
@@ -31,23 +34,23 @@ const STORY_CAMPS: Record<number, CampStyle[]> = {
   16: ELEMENTS,
   18: named('Northumbria', 'East Anglia', 'Wessex', 'Mercia'),
   19: [
-    { name: 'Northumbria', color: '#cf9bdc' },
-    { name: 'East Anglia', color: '#60a5fa' },
-    { name: 'Wessex', color: '#e8bd45' },
-    { name: 'Mercia', color: '#f87171' },
+    { name: 'Northumbria', icon: 'northumbria', color: '#cf9bdc' },
+    { name: 'East Anglia', icon: 'eastAnglia', color: '#60a5fa' },
+    { name: 'Wessex', icon: 'wessex', color: '#e8bd45' },
+    { name: 'Mercia', icon: 'mercia', color: '#f87171' },
   ],
   20: [
-    { name: 'Aeolia', color: '#4fb8f5' },
-    { name: 'Dardania', color: '#f87171' },
-    { name: 'Lycia', color: '#e8d44a' },
-    { name: 'Mycenae', color: '#f0a03c' },
+    { name: 'Aeolia', icon: 'aeolia', color: '#4fb8f5' },
+    { name: 'Dardania', icon: 'dardania', color: '#f87171' },
+    { name: 'Lycia', icon: 'lycia', color: '#e8d44a' },
+    { name: 'Mycenae', icon: 'mycenae', color: '#f0a03c' },
   ],
   21: ELEMENTS,
   22: [
-    { name: 'Legion X · Equestris', color: '#ee7d6c' },
-    { name: 'Legion XIII · Gemina', color: '#dfb850' },
-    { name: 'Legion VIII · Augusta', color: '#b3a6e0' },
-    { name: 'Legion V · Alaudae', color: '#5fc3d6' },
+    { name: 'Legion X · Equestris', icon: 'legionX', color: '#ee7d6c' },
+    { name: 'Legion XIII · Gemina', icon: 'legionXiii', color: '#dfb850' },
+    { name: 'Legion VIII · Augusta', icon: 'legionViii', color: '#b3a6e0' },
+    { name: 'Legion V · Alaudae', icon: 'legionV', color: '#5fc3d6' },
   ],
 };
 
@@ -57,17 +60,17 @@ export interface KvkMap {
   width: number;
   height: number;
   /** side: which column the camp's panel sits in */
-  pins: Record<number, { x: number; y: number; side: 'left' | 'right'; label: string }>;
+  pins: Record<number, { x: number; y: number; side: 'left' | 'right' }>;
 }
 
 type Pin = [x: number, y: number, side: 'left' | 'right'];
 
-/** Pins in camp order, labelled with the camp number. */
+/** Pins in camp order. */
 const map = (file: string, height: number, ...pins: Pin[]): KvkMap => ({
   src: `/maps/${file}.webp`,
   width: 1400,
   height,
-  pins: Object.fromEntries(pins.map(([x, y, side], i) => [i + 1, { x, y, side, label: ROMAN[i] }])),
+  pins: Object.fromEntries(pins.map(([x, y, side], i) => [i + 1, { x, y, side }])),
 });
 
 const STORY_MAPS: Record<number, KvkMap> = {
@@ -83,10 +86,10 @@ const STORY_MAPS: Record<number, KvkMap> = {
     width: 1600,
     height: 1100,
     pins: {
-      1: { x: 32, y: 13.6, side: 'left', label: 'X' },
-      2: { x: 77.7, y: 14.1, side: 'right', label: 'XIII' },
-      3: { x: 82.8, y: 65.9, side: 'right', label: 'VIII' },
-      4: { x: 32.8, y: 65, side: 'left', label: 'V' },
+      1: { x: 32, y: 13.6, side: 'left' },
+      2: { x: 77.7, y: 14.1, side: 'right' },
+      3: { x: 82.8, y: 65.9, side: 'right' },
+      4: { x: 32.8, y: 65, side: 'left' },
     },
   },
 };
