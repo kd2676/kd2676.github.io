@@ -8,6 +8,10 @@ export interface KvkKingdomRow {
   camp: number;
   power: number;
   kp: number;
+  /** Results of the season itself; absent until the war has started */
+  seasonKp?: number;
+  seasonDead?: number;
+  seasonHealed?: number;
   king?: string;
   kingTag?: string;
   updated?: string;
@@ -50,14 +54,19 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
   }, [onClose]);
 
   const rows = kvk.kingdoms ?? [];
+  const hasResults = rows.some((r) => r.seasonKp);
   const camps = [...new Set(rows.map((r) => r.camp))].sort((a, b) => a - b).map((camp) => {
-    const kingdoms = rows.filter((r) => r.camp === camp).sort((a, b) => b.power - a.power);
+    const kingdoms = rows
+      .filter((r) => r.camp === camp)
+      .sort((a, b) => (hasResults ? (b.seasonKp ?? 0) - (a.seasonKp ?? 0) : b.power - a.power));
     return {
       camp,
       ...getCampStyle(kvk.storyId, camp),
       kingdoms,
       power: kingdoms.reduce((n, r) => n + r.power, 0),
       kp: kingdoms.reduce((n, r) => n + r.kp, 0),
+      seasonKp: kingdoms.reduce((n, r) => n + (r.seasonKp ?? 0), 0),
+      seasonDead: kingdoms.reduce((n, r) => n + (r.seasonDead ?? 0), 0),
     };
   });
   const topPower = Math.max(1, ...rows.map((r) => r.power));
@@ -75,10 +84,16 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
     { label: vi ? 'Kết thúc' : 'Ends', value: kvk.endDate },
   ].filter((d) => d.value);
 
-  const compare = [
-    { key: 'power' as const, label: 'Power' },
-    { key: 'kp' as const, label: 'Kill Points' },
-  ];
+  const compare: { key: 'power' | 'kp' | 'seasonKp' | 'seasonDead'; label: string }[] = hasResults
+    ? [
+        { key: 'power', label: 'Power' },
+        { key: 'seasonKp', label: vi ? 'KP trong mùa' : 'KP gained' },
+        { key: 'seasonDead', label: vi ? 'Tử trận' : 'Deaths' },
+      ]
+    : [
+        { key: 'power', label: 'Power' },
+        { key: 'kp', label: 'Kill Points' },
+      ];
 
   return createPortal(
     <div className="kvk-details-overlay" onClick={onClose}>
@@ -251,16 +266,27 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
                   {c.camp === kvk.yourCamp && <em>{vi ? 'Phe mình' : 'Yours'}</em>}
                 </h4>
                 <p>
-                  <b>{show(c.power)}</b> power · <b>{show(c.kp)}</b> KP
+                  {hasResults ? (
+                    <><b>{show(c.seasonKp)}</b> KP · <b>{show(c.seasonDead)}</b> {vi ? 'tử trận' : 'dead'}</>
+                  ) : (
+                    <><b>{show(c.power)}</b> power · <b>{show(c.kp)}</b> KP</>
+                  )}
                 </p>
               </div>
-              <table>
+              <table className={hasResults ? 'has-results' : undefined}>
                 <thead>
                   <tr>
                     <th scope="col">KD</th>
                     <th scope="col" className="num">Power</th>
                     <th scope="col" className="num">KP</th>
-                    <th scope="col">{vi ? 'Vua' : 'King'}</th>
+                    {hasResults ? (
+                      <>
+                        <th scope="col" className="num">{vi ? 'Tử trận' : 'Dead'}</th>
+                        <th scope="col" className="num">{vi ? 'Hồi phục' : 'Healed'}</th>
+                      </>
+                    ) : (
+                      <th scope="col">{vi ? 'Vua' : 'King'}</th>
+                    )}
                   </tr>
                 </thead>
                 <tbody>
@@ -268,10 +294,20 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
                     <tr key={r.kingdom} className={r.kingdom === homeKingdom ? 'is-home' : undefined}>
                       <th scope="row">#{r.kingdom}</th>
                       <td className="num">{show(r.power)}</td>
-                      <td className="num">{show(r.kp)}</td>
-                      <td className="king" title={r.king}>
-                        {r.kingTag && <small>[{r.kingTag}]</small>} {r.king || '—'}
-                      </td>
+                      {hasResults ? (
+                        <>
+                          <td className="num">{show(r.seasonKp ?? 0)}</td>
+                          <td className="num">{showShort(r.seasonDead ?? 0)}</td>
+                          <td className="num">{showShort(r.seasonHealed ?? 0)}</td>
+                        </>
+                      ) : (
+                        <>
+                          <td className="num">{show(r.kp)}</td>
+                          <td className="king" title={r.king}>
+                            {r.kingTag && <small>[{r.kingTag}]</small>} {r.king || '—'}
+                          </td>
+                        </>
+                      )}
                     </tr>
                   ))}
                 </tbody>
@@ -282,7 +318,11 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
         )}
 
         <p className="kvk-details-note">
-          {vi
+          {hasResults && view === 'table'
+            ? vi
+              ? 'Power là lúc vào mùa. KP, tử trận và hồi phục là số kiếm được trong mùa này. Nguồn ROKStats.'
+              : 'Power is at the start of the season. KP, dead and healed were gained during it. Source: ROKStats.'
+            : vi
             ? `Power và KP tính trên 1.200 người mạnh nhất mỗi vương quốc. Nguồn ROKStats, cập nhật ${formatDay(updated, lang)}.`
             : `Power and KP cover each kingdom's top 1,200 players. Source: ROKStats, updated ${formatDay(updated, lang)}.`}
         </p>

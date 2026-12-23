@@ -8912,6 +8912,7 @@ html.xmas-early .kvk-dash-container::after {
 
 .kvk-details-camp table {
   width: 100%;
+  min-width: 0;
   table-layout: fixed;
   border-collapse: collapse;
   font-size: 13.5px;
@@ -9287,5 +9288,49 @@ html.xmas-early .kvk-details-modal {
     width: 28px;
     height: 28px;
     font-size: 10px;
+  }
+}
+
+/* ── KvK cards: Details + Dashboard buttons, results columns ── */
+.kvk-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.kvk-details-camp table.has-results th:nth-child(1) { width: 20%; }
+.kvk-details-camp table.has-results th:nth-child(2) { width: 18%; }
+.kvk-details-camp table.has-results th:nth-child(3) { width: 21%; }
+.kvk-details-camp table.has-results thead th:nth-child(4) { padding-left: 0; }
+
+.kvk-details-camp table.has-results :is(th, td):last-child {
+  padding-right: 16px;
+}
+
+@media (max-width: 540px) {
+  .kvk-card-actions {
+    flex-direction: column;
+  }
+
+  .kvk-details-camp table.has-results {
+    font-size: 12.5px;
+  }
+
+  .kvk-details-camp table.has-results thead th {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
+  .kvk-details-camp table.has-results th:nth-child(1) { width: 18%; }
+  .kvk-details-camp table.has-results th:nth-child(3) { width: 20%; }
+  .kvk-details-camp table.has-results th:nth-child(5) { width: 23%; }
+
+  .kvk-details-camp table.has-results :is(th, td) {
+    padding-left: 8px;
+  }
+
+  .kvk-details-camp table.has-results :is(th, td):last-child {
+    padding-right: 10px;
   }
 }

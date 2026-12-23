@@ -22,6 +22,7 @@ const ELEMENTS = [FIRE, EARTH, WIND, WATER, GREENWOOD, DAYBREAK];
 const STORY_CAMPS: Record<number, CampStyle[]> = {
   4: ELEMENTS,
   5: named('Seth I', 'Horus II', 'Seth III', 'Horus IV', 'Seth V', 'Horus VI'),
+  9: named('Seth I', 'Horus II', 'Seth III', 'Horus IV', 'Seth V', 'Horus VI'),
   10: named('Brittany', 'Picardy', 'Bourbon', 'Auvergne', 'La Marche', 'Poitou'),
   11: ELEMENTS,
   12: ELEMENTS,
@@ -29,6 +30,7 @@ const STORY_CAMPS: Record<number, CampStyle[]> = {
   15: ELEMENTS,
   16: ELEMENTS,
   18: named('Northumbria', 'East Anglia', 'Wessex', 'Mercia'),
+  19: named('Northumbria', 'East Anglia', 'Wessex', 'Mercia'),
   20: named('Aeolia', 'Dardania', 'Lycia', 'Mycenae'),
   21: ELEMENTS,
   22: [

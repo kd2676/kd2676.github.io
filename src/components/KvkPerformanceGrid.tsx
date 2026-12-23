@@ -1,4 +1,9 @@
 
+import { useCallback, useState } from 'react';
+import { KvkDetailsModal, type KvkKingdomRow } from './KvkDetailsModal';
+
+const HOME_KINGDOM = 2676;
+
 export interface KvKPlayer {
   playerId: number;
   name: string;
@@ -48,6 +53,8 @@ export interface KvKItem {
   isActive: boolean;
   /** Camps are drawn but the war has not started yet */
   isUpcoming?: boolean;
+  /** Every kingdom of the season (absent in older data) */
+  details?: { battleDate?: string; immigrationDate?: string; kingdoms: KvkKingdomRow[] };
   perf?: {
     kp: number;
     kpFormatted: string;
@@ -75,6 +82,9 @@ interface KvkPerformanceGridProps {
 
 export function KvkPerformanceGrid({ kvks, lang = 'vi', onOpenDashboard }: KvkPerformanceGridProps) {
   const activeKvk = kvks.find(k => k.isActive);
+  const [detailsCode, setDetailsCode] = useState<number | null>(null);
+  const closeDetails = useCallback(() => setDetailsCode(null), []);
+  const detailsKvk = kvks.find(k => k.code === detailsCode && k.details);
 
   return (
     <section className="kvk-perf-section">
@@ -145,6 +155,20 @@ export function KvkPerformanceGrid({ kvks, lang = 'vi', onOpenDashboard }: KvkPe
                   </div>
                 </div>
 
+                <div className="kvk-card-actions">
+                {kvk.details && kvk.details.kingdoms.length > 0 && (
+                  <button
+                    type="button"
+                    className="kvk-btn-dashboard"
+                    onClick={() => setDetailsCode(kvk.code)}
+                    title={lang === 'vi' ? `Các phe và vương quốc trong KvK ${kvk.formattedCode}` : `Camps and kingdoms of KvK ${kvk.formattedCode}`}
+                  >
+                    <svg className="kvk-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M9 3 3 5.5v15L9 18l6 3 6-2.5v-15L15 6 9 3zM9 3v15M15 6v15" />
+                    </svg>
+                    <span>{lang === 'vi' ? 'Chi tiết' : 'Details'}</span>
+                  </button>
+                )}
                 <button
                   type="button"
                   className="kvk-btn-dashboard"
@@ -158,6 +182,7 @@ export function KvkPerformanceGrid({ kvks, lang = 'vi', onOpenDashboard }: KvkPe
                   </svg>
                   <span>Dashboard</span>
                 </button>
+                </div>
               </div>
 
               {/* Card Body: Active Banner or 6-stat Metrics Grid */}
@@ -265,6 +290,26 @@ export function KvkPerformanceGrid({ kvks, lang = 'vi', onOpenDashboard }: KvkPe
           );
         })}
       </div>
+
+      {detailsKvk?.details && (
+        <KvkDetailsModal
+          kvk={{
+            name: detailsKvk.storyName,
+            code: detailsKvk.formattedCode.replace('#', ''),
+            storyId: detailsKvk.storyId,
+            startDate: detailsKvk.openTime.slice(0, 10),
+            endDate: detailsKvk.closeTime?.slice(0, 10),
+            battleDate: detailsKvk.details.battleDate,
+            immigrationDate: detailsKvk.details.immigrationDate,
+            yourCamp: detailsKvk.details.kingdoms.find(r => r.kingdom === HOME_KINGDOM)?.camp,
+            kingdoms: detailsKvk.details.kingdoms,
+          }}
+          status={detailsKvk.isUpcoming ? 'upcoming' : detailsKvk.isActive ? 'active' : 'ended'}
+          homeKingdom={HOME_KINGDOM}
+          lang={lang}
+          onClose={closeDetails}
+        />
+      )}
     </section>
   );
 }

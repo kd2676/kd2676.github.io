@@ -43,6 +43,12 @@ function formatCompactNum(num?: number): string {
   return num.toLocaleString();
 }
 
+// kvk-performance trả "2026-09-25 00:00:00.000" (giờ UTC nhưng không ghi múi giờ) → máy ở VN sẽ hiểu lệch 7 tiếng.
+function toUtcIso(value?: string) {
+  if (!value) return '';
+  return /^\d{4}-\d\d-\d\d \d\d:\d\d/.test(value) && !/(Z|[+-]\d\d:?\d\d)$/.test(value) ? `${value.replace(' ', 'T')}Z` : value;
+}
+
 function formatDates(startIso?: string, endIso?: string) {
   if (!startIso) return { en: 'TBD', vi: 'Chưa xác định' };
   const s = new Date(startIso);
@@ -84,41 +90,70 @@ async function saveToAll(relPath: string, content: string) {
   }
 }
 
-// Chi tiết từng vương quốc trong mùa KvK (nút Details của khung My KvK):
-// power / KP lấy từ seed-ranking (Top 1200, cùng lựa chọn mặc định với ROKStats), vua lấy từ /api/kingdoms/kings.
-async function fetchKvkKingdoms(latest: any, headers: any) {
-  const soc = Number(latest.storyId) >= 4;
+// Chi tiết từng vương quốc trong một mùa KvK (nút Details):
+// - power / KP: seed-ranking (Top 1200, cùng lựa chọn mặc định với ROKStats; mùa cũ là số lúc vào mùa)
+// - KP kiếm được, tử trận, hồi phục trong mùa: kvk-performance, thiếu thì lấy domainStats của dashboard
+// - vua: chỉ lấy cho mùa hiện tại, vì API chỉ trả về vua lúc này
+type KvkSeasonDetails = { battleDate?: string; kingdoms: any[] };
+async function fetchKvkDetails(
+  lk: { code: number; storyId: number },
+  headers: any,
+  options: { kings: boolean; domainStats?: any }
+): Promise<KvkSeasonDetails> {
   const res = await fetch(
-    `https://app.rokstats.online/api/kingdoms/seed-ranking?type=t1200&lkCode=${latest.code}&soc=${soc}`,
+    `https://app.rokstats.online/api/kingdoms/seed-ranking?type=t1200&lkCode=${lk.code}&soc=${Number(lk.storyId) >= 4}`,
     { headers }
   );
   if (!res.ok) throw new Error(`seed-ranking HTTP ${res.status}`);
-  const rows: any[] = (await res.json())?.ranking || [];
+  const body: any = await res.json();
+  const rows: any[] = body?.ranking || [];
   if (rows.length === 0) throw new Error('seed-ranking không có dữ liệu');
 
-  const kings: Record<string, any> = {};
   const ids = rows.map((r) => Number(r.kingdom)).filter(Boolean);
+  const kings: Record<string, any> = {};
+  const seasons: Record<string, any> = {};
   for (let i = 0; i < ids.length; i += 30) {
-    const r = await fetch(`https://app.rokstats.online/api/kingdoms/kings?kingdoms=${ids.slice(i, i + 30).join(',')}`, { headers })
-      .then((x) => (x.ok ? x.json() : null))
-      .catch(() => null);
-    Object.assign(kings, r?.data?.kings || {});
+    const batch = ids.slice(i, i + 30).join(',');
+    const getJson = (url: string) => fetch(url, { headers }).then((x) => (x.ok ? x.json() : null)).catch(() => null);
+    const [kingRes, perfRes]: any[] = await Promise.all([
+      options.kings ? getJson(`https://app.rokstats.online/api/kingdoms/kings?kingdoms=${batch}`) : null,
+      getJson(`https://app.rokstats.online/api/kingdoms/seed-ranking/kvk-performance?kingdoms=${batch}&limit=10&includeSelectionMeta=0`),
+    ]);
+    Object.assign(kings, kingRes?.data?.kings || {});
+    for (const [id, value] of Object.entries<any>(perfRes?.byKingdom || {})) {
+      seasons[id] = value?.recentKvks?.find((k: any) => Number(k.lkCode) === Number(lk.code));
+    }
   }
 
-  return rows.map((r) => ({
-    kingdom: Number(r.kingdom),
-    camp: Number(r.campNum ?? r.camp),
-    power: r.noData ? 0 : Number(r.power) || 0,
-    kp: r.noData ? 0 : Number(r.kp) || 0,
-    king: kings[r.kingdom]?.playerName || undefined,
-    kingTag: kings[r.kingdom]?.guildAbbr || undefined,
-    updated: r.updated || undefined,
-  }));
+  const start = body?.lostKingdom?.battlePhaseStart;
+  return {
+    battleDate: start ? String(start).slice(0, 10) : undefined,
+    kingdoms: rows.map((r) => {
+      const season = seasons[r.kingdom];
+      const domain = options.domainStats?.[r.domain];
+      const gained = Number(season?.kp ?? domain?.killPoints) || 0;
+      return {
+        kingdom: Number(r.kingdom),
+        camp: Number(r.campNum ?? r.camp),
+        power: r.noData ? 0 : Number(r.power) || 0,
+        kp: r.noData ? 0 : Number(r.kp) || 0,
+        // Chưa khai chiến thì chưa có kết quả
+        ...(gained > 0 && {
+          seasonKp: gained,
+          seasonDead: Number(season?.dead ?? domain?.dead) || 0,
+          seasonHealed: Number(season?.healed ?? domain?.troopsHealed) || 0,
+        }),
+        king: kings[r.kingdom]?.playerName || undefined,
+        kingTag: kings[r.kingdom]?.guildAbbr || undefined,
+        updated: r.updated || undefined,
+      };
+    }),
+  };
 }
 
 // Mùa KvK cho khung "My KvK": mùa đang diễn ra, nếu không có thì mùa gần nhất.
 // Ghi vào kingdom-snapshot.json (trường currentKvk) thay cho dữ liệu viết tay trước đây.
-async function updateCurrentKvk(activeLk: any, lostKingdoms: any[], headers: any) {
+async function updateCurrentKvk(activeLk: any, lostKingdoms: any[], kvkList: any[]) {
   const latest = activeLk?.code
     ? activeLk
     : [...lostKingdoms]
@@ -155,12 +190,8 @@ async function updateCurrentKvk(activeLk: any, lostKingdoms: any[], headers: any
   }
   // Lỗi mạng thì giữ danh sách đã lưu của đúng mùa này, không để trống.
   const previous = snapshot.currentKvk;
-  let kingdoms = previous?.codeNumber === Number(latest.code) ? previous.kingdoms : undefined;
-  try {
-    kingdoms = await fetchKvkKingdoms(latest, headers);
-  } catch (err) {
-    console.warn('⚠️ Không lấy được chi tiết các vương quốc trong KvK:', (err as Error).message);
-  }
+  const details = kvkList.find((k) => Number(k.code) === Number(latest.code))?.details;
+  const kingdoms = details?.kingdoms ?? (previous?.codeNumber === Number(latest.code) ? previous.kingdoms : undefined);
 
   snapshot.currentKvk = {
     name: story.name,
@@ -208,11 +239,15 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
 
   console.log(`Tìm thấy ${orderedCodes.length} mùa KvK của KD ${kingdom}:`, orderedCodes);
 
+  // Kết quả đã lưu lần trước: mùa kết thúc hẳn thì số không đổi nữa, dùng lại để đỡ gọi API.
+  const saved = new Map<number, any>();
   try {
-    await updateCurrentKvk(activeLk, lostKingdoms, headers);
-  } catch (err) {
-    console.warn('⚠️ Không cập nhật được khung My KvK:', (err as Error).message);
+    const old = JSON.parse(await readFile(path.resolve('public/kvk-performance.json'), 'utf8'));
+    for (const k of old.kvks || []) if (k.details?.kingdoms?.length) saved.set(Number(k.code), k.details);
+  } catch {
+    // chưa có file cũ
   }
+  const currentCode = Number(activeLk?.code || orderedCodes[0]);
 
   const kvkList: any[] = [];
 
@@ -224,15 +259,16 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
     const story = STORY_MAP[storyId] || { codePrefix: 'C', name: 'Lost Kingdom', cover: '' };
     const tier = lkMatch?.tier !== undefined && lkMatch?.tier !== null ? Number(lkMatch.tier) : 0;
     const tierBadge = tier === 1 ? 'S' : tier === 2 ? 'S+' : undefined;
-    const openTime = perfMatch?.openTime || lkMatch?.openTime || '';
+    const openTime = toUtcIso(perfMatch?.openTime || lkMatch?.openTime);
     const isUpcoming = Boolean(openTime) && Date.now() < new Date(openTime).getTime();
     const isActive = !isUpcoming && (code === activeLk?.code || lkMatch?.isActive === true);
-    const closeTime = perfMatch?.closeTime || lkMatch?.closeTime || '';
+    const closeTime = toUtcIso(perfMatch?.closeTime || lkMatch?.closeTime);
     const dateFormatted = formatDates(openTime, closeTime);
 
     // Fetch leaderboard & dashboard stats for this KvK - FILTER STRICTLY FOR KINGDOM 2676 ONLY!
     let kdPlayers: any[] = [];
     let domainData: any = null;
+    let domainStats: any = null;
 
     try {
       const dashRes = await fetch(
@@ -242,6 +278,7 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
       if (dashRes.ok) {
         const dashData = await dashRes.json();
         const allPlayers = dashData.stats?.players || [];
+        domainStats = dashData.stats?.domainStats || null;
         domainData = dashData.stats?.domainStats?.[1676] || dashData.stats?.domainStats?.['1676'] || null;
 
         // Rank all players across Lost Kingdom by DKP (totalPoints)
@@ -341,6 +378,19 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
       campNum: perfMatch?.campNum || perfMatch?.camp || 4,
     };
 
+    let details: (KvkSeasonDetails & { immigrationDate?: string }) | undefined = saved.get(Number(code));
+    const settled = Boolean(closeTime) && Date.now() > new Date(closeTime).getTime() + 7 * 86400000;
+    if (!(settled && details?.kingdoms.some((k) => k.seasonKp))) {
+      try {
+        details = {
+          ...(await fetchKvkDetails({ code, storyId }, headers, { kings: Number(code) === currentCode, domainStats })),
+          immigrationDate: lkMatch?.immigrationBegins ? String(lkMatch.immigrationBegins).slice(0, 10) : undefined,
+        };
+      } catch (err) {
+        console.warn(`⚠️ Không lấy được chi tiết các vương quốc của KvK ${code}:`, (err as Error).message);
+      }
+    }
+
     kvkList.push({
       code,
       codePrefix: story.codePrefix,
@@ -359,10 +409,17 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
       isUpcoming,
       perf: perfObj,
       kdPlayersCount: kdPlayers.length,
+      details,
       players: kdPlayers
     });
 
     console.log(`  ✓ KvK #${story.codePrefix}${code} (${story.name}): ${kdPlayers.length} thống đốc KD 2676`);
+  }
+
+  try {
+    await updateCurrentKvk(activeLk, lostKingdoms, kvkList);
+  } catch (err) {
+    console.warn('⚠️ Không cập nhật được khung My KvK:', (err as Error).message);
   }
 
   const payload = JSON.stringify({
