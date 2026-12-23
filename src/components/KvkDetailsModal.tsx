@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { getCampStyle, getKvkMap } from '../lib/kvkCamps';
 import { formatDay, type CurrentKvkInfo } from './CurrentKvkCard';
@@ -35,6 +35,8 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
   const map = getKvkMap(kvk.storyId);
   const [view, setView] = useState<'map' | 'table'>(map ? 'map' : 'table');
   const [hovered, setHovered] = useState<number | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [links, setLinks] = useState<Record<number, string>>({});
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -54,6 +56,34 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
   }, [onClose]);
 
   const rows = kvk.kingdoms ?? [];
+  // Draw a line from each camp's panel to its land; re-measured whenever the layout changes.
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (view !== 'map' || !stage) return;
+    const measure = () => {
+      const box = stage.getBoundingClientRect();
+      const next: Record<number, string> = {};
+      stage.querySelectorAll<HTMLElement>('[data-card]').forEach((card) => {
+        const camp = Number(card.dataset.card);
+        const pin = stage.querySelector<HTMLElement>(`[data-pin="${camp}"]`);
+        if (!pin) return;
+        const from = card.getBoundingClientRect();
+        const to = pin.getBoundingClientRect();
+        const x1 = to.left + to.width / 2 - box.left;
+        const y1 = to.top + to.height / 2 - box.top;
+        const x0 = (from.left < to.left ? from.right : from.left) - box.left;
+        const y0 = from.top + from.height / 2 - box.top;
+        const mid = (x0 + x1) / 2;
+        next[camp] = `M${x0} ${y0}C${mid} ${y0} ${mid} ${y1} ${x1} ${y1}`;
+      });
+      setLinks(next);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(stage);
+    return () => observer.disconnect();
+  }, [view, kvk.code]);
+
   const hasResults = rows.some((r) => r.seasonKp);
   const camps = [...new Set(rows.map((r) => r.camp))].sort((a, b) => a - b).map((camp) => {
     const kingdoms = rows
@@ -70,6 +100,7 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
     };
   });
   const topPower = Math.max(1, ...rows.map((r) => r.power));
+  const topKp = Math.max(1, ...rows.map((r) => r.seasonKp ?? 0));
   const updated = rows.reduce<string | undefined>((max, r) => (r.updated && (!max || r.updated > max) ? r.updated : max), undefined);
 
   const statusLabel = {
@@ -163,7 +194,7 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
         )}
 
         {view === 'map' && map && (
-          <div className="kvk-map-stage">
+          <div className="kvk-map-stage" ref={stageRef}>
             {(['left', 'right'] as const).map((side) => (
               <div className={`kvk-map-col ${side}`} key={side}>
                 {camps
@@ -172,6 +203,7 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
                   .map((c) => (
                     <section
                       key={c.camp}
+                      data-card={c.camp}
                       className={`kvk-map-card${c.camp === kvk.yourCamp ? ' is-yours' : ''}${hovered === c.camp ? ' is-hot' : ''}`}
                       style={{ '--camp': c.color } as CSSProperties}
                       onMouseEnter={() => setHovered(c.camp)}
@@ -181,35 +213,53 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
                         {c.name}
                         {c.camp === kvk.yourCamp && <em>{vi ? 'Phe mình' : 'Yours'}</em>}
                       </h4>
-                      <div className="kvk-map-row kvk-map-labels">
+                      <div className={`kvk-map-row kvk-map-labels${hasResults ? ' has-results' : ''}`}>
                         <span>KD</span>
                         <span>Power</span>
                         <span>KP</span>
+                        {hasResults && <span>{vi ? 'Tử trận' : 'Dead'}</span>}
                       </div>
                       <ul>
                         {c.kingdoms.map((r) => (
                           <li key={r.kingdom} className={r.kingdom === homeKingdom ? 'is-home' : undefined}>
-                            <div className="kvk-map-row">
+                            <div className={`kvk-map-row${hasResults ? ' has-results' : ''}`}>
                               <b>{r.kingdom}</b>
                               <span>{showShort(r.power)}</span>
-                              <span>{showShort(r.kp)}</span>
+                              <span>{showShort(hasResults ? r.seasonKp ?? 0 : r.kp)}</span>
+                              {hasResults && <span>{showShort(r.seasonDead ?? 0)}</span>}
                             </div>
-                            <p title={r.king}>
-                              👑 {r.kingTag && `[${r.kingTag}] `}{r.king || '—'}
-                            </p>
-                            <i style={{ width: `${(r.power / topPower) * 100}%` }} />
+                            {!hasResults && (
+                              <p title={r.king}>
+                                👑 {r.kingTag && `[${r.kingTag}] `}{r.king || '—'}
+                              </p>
+                            )}
+                            <i style={{ width: `${hasResults ? ((r.seasonKp ?? 0) / topKp) * 100 : (r.power / topPower) * 100}%` }} />
                           </li>
                         ))}
                       </ul>
                       <div className="kvk-map-total">
-                        <span><b>{show(c.power)}</b> power</span>
-                        <span><b>{show(c.kp)}</b> KP</span>
+                        {hasResults ? (
+                          <>
+                            <span><b>{show(c.seasonKp)}</b> KP</span>
+                            <span><b>{show(c.seasonDead)}</b> {vi ? 'tử trận' : 'dead'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <span><b>{show(c.power)}</b> power</span>
+                            <span><b>{show(c.kp)}</b> KP</span>
+                          </>
+                        )}
                       </div>
                     </section>
                   ))}
               </div>
             ))}
 
+            <svg className="kvk-map-links" aria-hidden="true">
+              {camps.map((c) => links[c.camp] && (
+                <path key={c.camp} d={links[c.camp]} stroke={c.color} className={hovered === c.camp ? 'is-hot' : undefined} />
+              ))}
+            </svg>
             <div className="kvk-map-canvas">
               <img
                 src={map.src}
@@ -217,27 +267,12 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
                 height={map.height}
                 alt={vi ? 'Bản đồ vị trí các phe' : 'Map of where each camp starts'}
               />
-              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                {camps.filter((c) => map.pins[c.camp]).map((c) => {
-                  const pin = map.pins[c.camp];
-                  const x0 = pin.side === 'left' ? 0 : 100;
-                  const y0 = pin.y < 45 ? 26 : 76;
-                  const mid = (x0 + pin.x) / 2;
-                  return (
-                    <path
-                      key={c.camp}
-                      d={`M${x0} ${y0}C${mid} ${y0} ${mid} ${pin.y} ${pin.x} ${pin.y}`}
-                      stroke={c.color}
-                      className={hovered === c.camp ? 'is-hot' : undefined}
-                    />
-                  );
-                })}
-              </svg>
               {camps.filter((c) => map.pins[c.camp]).map((c) => {
                 const pin = map.pins[c.camp];
                 return (
                   <span
                     key={c.camp}
+                    data-pin={c.camp}
                     className={`kvk-map-pin${hovered === c.camp ? ' is-hot' : ''}`}
                     style={{ left: `${pin.x}%`, top: `${pin.y}%`, '--camp': c.color } as CSSProperties}
                     title={c.name}
@@ -318,9 +353,9 @@ export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: Kvk
         )}
 
         <p className="kvk-details-note">
-          {hasResults && view === 'table'
+          {hasResults
             ? vi
-              ? 'Power là lúc vào mùa. KP, tử trận và hồi phục là số kiếm được trong mùa này. Nguồn ROKStats.'
+              ? 'Power là lúc vào mùa. KP, tử trận và hồi phục là số trong riêng mùa này. Nguồn ROKStats.'
               : 'Power is at the start of the season. KP, dead and healed were gained during it. Source: ROKStats.'
             : vi
             ? `Power và KP tính trên 1.200 người mạnh nhất mỗi vương quốc. Nguồn ROKStats, cập nhật ${formatDay(updated, lang)}.`
