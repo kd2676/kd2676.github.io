@@ -202,8 +202,7 @@ export function KvkDashboardModal({
 
   if (!currentKvk) return null;
 
-  const isTier2 = currentKvk.tier === 2 || currentKvk.tierBadge === 'S+';
-  const tierBadge = currentKvk.tierBadge || (isTier2 ? 'S+' : 'S');
+  const { tierBadge } = currentKvk;
 
   return createPortal(
     <div className="kvk-dash-overlay" role="dialog" aria-modal="true" onClick={onClose}>
@@ -237,9 +236,11 @@ export function KvkDashboardModal({
         >
           <div className="kvk-dash-hero-content">
             <div className="kvk-hero-badge-row">
-              <span className={`kvk-grade-badge ${tierBadge === 'S+' ? 'grade-s-plus' : 'grade-s'}`} title={`Tier ${tierBadge}`}>
-                {tierBadge}
-              </span>
+              {tierBadge && (
+                <span className={`kvk-grade-badge ${tierBadge === 'S+' ? 'grade-s-plus' : 'grade-s'}`} title={`Tier ${tierBadge}`}>
+                  {tierBadge}
+                </span>
+              )}
               <span className="kvk-hero-code">{currentKvk.formattedCode}</span>
               {currentKvk.season ? <span className="kvk-season-pill">S{currentKvk.season}</span> : null}
               {currentKvk.perf?.campNum && (

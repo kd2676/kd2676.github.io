@@ -116,9 +116,10 @@ export function KvkPerformanceGrid({ kvks, lang = 'vi', onOpenDashboard }: KvkPe
       {/* Cards Grid (matching Image 1 & 2) */}
       <div className="kvk-perf-grid">
         {kvks.map(kvk => {
-          const isTier2 = kvk.tier === 2 || kvk.tierBadge === 'S+';
-          const tierBorderClass = isTier2 ? 'tier-border-gold' : 'tier-border-purple';
-          const tierBadge = kvk.tierBadge || (isTier2 ? 'S+' : 'S');
+          // ROKStats has not graded every season (none before it starts): show no badge then
+          const { tierBadge } = kvk;
+          const tierBorderClass =
+            tierBadge === 'S+' ? 'tier-border-gold' : tierBadge === 'S' ? 'tier-border-purple' : 'tier-border-default';
 
           return (
             <article
@@ -133,9 +134,11 @@ export function KvkPerformanceGrid({ kvks, lang = 'vi', onOpenDashboard }: KvkPe
               {/* Card Top: Grade Badge, Code, Season, Active, Story Name, Dates & Dashboard button */}
               <div className="kvk-card-top">
                 <div className="kvk-card-identity">
-                  <div className={`kvk-grade-badge ${tierBadge === 'S+' ? 'grade-s-plus' : 'grade-s'}`} title={`Tier ${tierBadge}`}>
-                    <span className="kvk-grade-letter">{tierBadge}</span>
-                  </div>
+                  {tierBadge && (
+                    <div className={`kvk-grade-badge ${tierBadge === 'S+' ? 'grade-s-plus' : 'grade-s'}`} title={`Tier ${tierBadge}`}>
+                      <span className="kvk-grade-letter">{tierBadge}</span>
+                    </div>
+                  )}
 
                   <div className="kvk-card-meta">
                     <div className="kvk-code-line">
