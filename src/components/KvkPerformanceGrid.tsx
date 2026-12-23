@@ -46,6 +46,8 @@ export interface KvKItem {
   datesEn: string;
   datesVi: string;
   isActive: boolean;
+  /** Camps are drawn but the war has not started yet */
+  isUpcoming?: boolean;
   perf?: {
     kp: number;
     kpFormatted: string;
@@ -160,7 +162,13 @@ export function KvkPerformanceGrid({ kvks, lang = 'vi', onOpenDashboard }: KvkPe
 
               {/* Card Body: Active Banner or 6-stat Metrics Grid */}
               <div className="kvk-card-body">
-                {kvk.isActive ? (
+                {kvk.isUpcoming ? (
+                  <div className="kvk-in-progress-banner">
+                    <span className="kvk-progress-text">
+                      {lang === 'vi' ? 'Sắp diễn ra, chưa có số liệu' : 'Upcoming, no stats yet'}
+                    </span>
+                  </div>
+                ) : kvk.isActive ? (
                   <div className="kvk-in-progress-banner">
                     <span className="kvk-progress-pulse-dot" />
                     <span className="kvk-progress-text">

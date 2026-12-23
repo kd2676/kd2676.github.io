@@ -143,35 +143,255 @@
     }
   ],
   "currentKvk": {
-    "name": "Mighty Assembly",
-    "code": "C13315",
-    "codeNumber": 13315,
-    "season": 143,
-    "storyId": 21,
-    "startDate": "2026-09-25",
-    "endDate": "2026-11-16",
-    "status": "ended",
-    "coverUrl": "/covers/s21mighty_assembly_cover.png",
-    "totalKingdoms": 35,
+    "name": "March of the Legions",
+    "code": "C13431",
+    "codeNumber": 13431,
+    "season": 147,
+    "storyId": 22,
+    "startDate": "2026-12-25",
+    "endDate": "2027-02-15",
+    "battleDate": "2026-12-25",
+    "immigrationDate": "2027-02-13",
+    "status": "upcoming",
+    "coverUrl": "/covers/s22march_of_the_legions_cover.svg",
+    "totalKingdoms": 24,
     "camps": [
       {
         "camp": 1,
-        "count": 9
+        "count": 6
       },
       {
         "camp": 2,
-        "count": 10
+        "count": 6
       },
       {
         "camp": 3,
-        "count": 11
+        "count": 6
       },
       {
         "camp": 4,
-        "count": 5
+        "count": 6
       }
     ],
-    "yourCamp": 3
+    "yourCamp": 4,
+    "kingdoms": [
+      {
+        "kingdom": 1467,
+        "camp": 2,
+        "power": 14337098303,
+        "kp": 328531254536,
+        "king": "JS buff 5",
+        "kingTag": "467D",
+        "updated": "2026-12-23T00:36:15.549Z"
+      },
+      {
+        "kingdom": 2825,
+        "camp": 3,
+        "power": 11099068551,
+        "kp": 99670206954,
+        "king": "ᴾᴿ Dawizerd",
+        "kingTag": "Pr25",
+        "updated": "2026-12-22T02:07:12.983Z"
+      },
+      {
+        "kingdom": 1118,
+        "camp": 4,
+        "power": 10300270941,
+        "kp": 103186576500,
+        "king": "Ŝmílɛ",
+        "kingTag": "118F",
+        "updated": "2026-12-22T00:53:08.429Z"
+      },
+      {
+        "kingdom": 3644,
+        "camp": 1,
+        "power": 9874933276,
+        "kp": 129152091195,
+        "king": "ᴮᴾLegdor",
+        "kingTag": "B_P",
+        "updated": "2026-12-23T00:24:41.768Z"
+      },
+      {
+        "kingdom": 3873,
+        "camp": 1,
+        "power": 9443166914,
+        "kp": 146938172271,
+        "king": "ғᴏʀᴛ uk",
+        "kingTag": "IN-A",
+        "updated": "2026-12-22T02:09:16.938Z"
+      },
+      {
+        "kingdom": 2926,
+        "camp": 3,
+        "power": 8873923836,
+        "kp": 184353146152,
+        "king": "ˢᶸLyknight",
+        "kingTag": "26SU",
+        "updated": "2026-12-23T00:56:07.576Z"
+      },
+      {
+        "kingdom": 1549,
+        "camp": 2,
+        "power": 8793859400,
+        "kp": 242758081547,
+        "king": "슼대장",
+        "kingTag": "NK49",
+        "updated": "2026-12-23T01:35:10.561Z"
+      },
+      {
+        "kingdom": 1010,
+        "camp": 2,
+        "power": 8771824047,
+        "kp": 127862280635,
+        "king": "Nyawu",
+        "kingTag": "K10W",
+        "updated": "2026-12-23T01:18:42.994Z"
+      },
+      {
+        "kingdom": 2659,
+        "camp": 3,
+        "power": 8682307556,
+        "kp": 172722551227,
+        "king": "Thangnx2",
+        "kingTag": "VNer",
+        "updated": "2026-12-22T00:07:12.495Z"
+      },
+      {
+        "kingdom": 1121,
+        "camp": 1,
+        "power": 8506605483,
+        "kp": 143291057948,
+        "king": "北斗ノ賽亞",
+        "kingTag": "EVA",
+        "updated": "2026-12-23T01:38:36.001Z"
+      },
+      {
+        "kingdom": 1596,
+        "camp": 4,
+        "power": 8493640530,
+        "kp": 359743303073,
+        "king": "Raon ᵔᴥᵔ",
+        "kingTag": "596Q",
+        "updated": "2026-12-23T00:38:09.121Z"
+      },
+      {
+        "kingdom": 1788,
+        "camp": 2,
+        "power": 8492967806,
+        "kp": 132000074416,
+        "king": "MICKY MONSTER",
+        "kingTag": "LY88",
+        "updated": "2026-12-23T00:32:54.886Z"
+      },
+      {
+        "kingdom": 1139,
+        "camp": 2,
+        "power": 8463342566,
+        "kp": 163000287033,
+        "king": "Saltywanker",
+        "kingTag": "39FX",
+        "updated": "2026-12-23T00:06:09.408Z"
+      },
+      {
+        "kingdom": 2842,
+        "camp": 1,
+        "power": 8385271936,
+        "kp": 140400310178,
+        "king": "メUnNeganメ",
+        "kingTag": "Un42",
+        "updated": "2026-12-23T01:27:42.823Z"
+      },
+      {
+        "kingdom": 1699,
+        "camp": 3,
+        "power": 8359406934,
+        "kp": 153813639015,
+        "king": "Dark Capitán",
+        "kingTag": "DKS-",
+        "updated": "2026-12-23T00:31:22.206Z"
+      },
+      {
+        "kingdom": 3619,
+        "camp": 4,
+        "power": 8269783742,
+        "kp": 109667154066,
+        "king": "彡 MORES 彡",
+        "kingTag": "3619",
+        "updated": "2026-12-23T00:22:54.986Z"
+      },
+      {
+        "kingdom": 1362,
+        "camp": 2,
+        "power": 8196479104,
+        "kp": 188984142144,
+        "king": "mystic rider",
+        "kingTag": "!HM!",
+        "updated": "2026-12-23T01:18:39.076Z"
+      },
+      {
+        "kingdom": 1740,
+        "camp": 1,
+        "power": 8096812731,
+        "kp": 183045390886,
+        "king": "ᵀᴿメLucy爱",
+        "kingTag": "T40R",
+        "updated": "2026-12-23T00:34:56.935Z"
+      },
+      {
+        "kingdom": 2676,
+        "camp": 4,
+        "power": 8037687075,
+        "kp": 194799295585,
+        "king": "Sent0sa",
+        "kingTag": "ROFF",
+        "updated": "2026-12-22T01:09:08.520Z"
+      },
+      {
+        "kingdom": 2880,
+        "camp": 3,
+        "power": 7753447161,
+        "kp": 119678518821,
+        "king": "ᶦᴿSoul",
+        "kingTag": "Ir80",
+        "updated": "2026-12-23T00:51:20.201Z"
+      },
+      {
+        "kingdom": 1371,
+        "camp": 3,
+        "power": 7715905773,
+        "kp": 294481300354,
+        "king": "Ødīnsøn",
+        "kingTag": "71TS",
+        "updated": "2026-12-22T00:11:36.281Z"
+      },
+      {
+        "kingdom": 3817,
+        "camp": 4,
+        "power": 6894143270,
+        "kp": 109147177500,
+        "king": "金Elisabeta金",
+        "kingTag": "AP17",
+        "updated": "2026-12-23T00:39:21.878Z"
+      },
+      {
+        "kingdom": 1138,
+        "camp": 4,
+        "power": 6609353228,
+        "kp": 160306320040,
+        "king": "AdaStéph",
+        "kingTag": "IKoM",
+        "updated": "2026-12-22T00:39:11.347Z"
+      },
+      {
+        "kingdom": 1454,
+        "camp": 1,
+        "power": 6067751006,
+        "kp": 284059263272,
+        "king": "몬스터ᴷᴼ",
+        "kingTag": "54cc",
+        "updated": "2026-12-23T01:41:47.044Z"
+      }
+    ]
   },
   "alliances": [
     [

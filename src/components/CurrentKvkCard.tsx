@@ -1,4 +1,6 @@
-import { useRef } from 'react';
+import { useCallback, useRef, useState, type CSSProperties } from 'react';
+import { getCampStyle } from '../lib/kvkCamps';
+import { KvkDetailsModal, type KvkKingdomRow } from './KvkDetailsModal';
 
 export interface ChronicleStage {
   id: string;
@@ -19,27 +21,26 @@ export interface CurrentKvkInfo {
   storyId?: number;
   startDate?: string;
   endDate?: string;
+  battleDate?: string;
+  immigrationDate?: string;
   /** 'active' | 'ended' | 'upcoming' (do scripts/sync-kvk.ts tính) */
   status?: string;
   coverUrl?: string;
   totalKingdoms?: number;
   camps?: { camp: number; count: number }[];
   yourCamp?: number;
+  /** Every kingdom of the season with power, KP and king (absent in older data) */
+  kingdoms?: KvkKingdomRow[];
   chronicles?: ChronicleStage[];
 }
 
-const CAMP_INFO: Record<number, { key: string; name: string }> = {
-  1: { key: 'fire', name: 'Fire' },
-  2: { key: 'earth', name: 'Earth' },
-  3: { key: 'wind', name: 'Wind' },
-  4: { key: 'water', name: 'Water' },
-};
+const HOME_KINGDOM = 2676;
 
 // Bộ 26 giai đoạn có sẵn chỉ đúng cho kịch bản Mighty Assembly (storyId 21).
 const DEFAULT_CHRONICLES_STORY_ID = 21;
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-function formatDay(iso: string | undefined, lang: 'vi' | 'en') {
+export function formatDay(iso: string | undefined, lang: 'vi' | 'en') {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
@@ -335,7 +336,9 @@ export function CurrentKvkCard({
   checkedAt,
 }: CurrentKvkCardProps) {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  
+  const [showDetails, setShowDetails] = useState(false);
+  const closeDetails = useCallback(() => setShowDetails(false), []);
+  const hasDetails = Boolean(kvk?.kingdoms?.length);
 
   const name = kvk?.name || 'Mighty Assembly';
   const code = kvk?.code || 'C13315';
@@ -437,15 +440,16 @@ export function CurrentKvkCard({
 
           <div className="my-kvk-camps-grid">
             {camps.map(({ camp, count }) => {
-              const info = CAMP_INFO[camp] || { key: 'water', name: `Camp ${camp}` };
+              const info = getCampStyle(kvk?.storyId ?? DEFAULT_CHRONICLES_STORY_ID, camp);
               const isYours = camp === yourCamp;
               return (
                 <div
                   key={camp}
-                  className={`my-kvk-camp-pill camp-${info.key}${isYours ? ' is-yours' : ''}`}
-                  title={`${info.name} Camp: ${count} Kingdoms${isYours ? ' (Kingdom 2676 Camp)' : ''}`}
+                  className={`my-kvk-camp-pill${isYours ? ' is-yours' : ''}`}
+                  style={{ '--camp': info.color } as CSSProperties}
+                  title={`${info.name}: ${count} Kingdoms${isYours ? ' (Kingdom 2676 Camp)' : ''}`}
                 >
-                  <span className={`camp-dot dot-${info.key}`} />
+                  <span className="camp-dot" />
                   <span className="camp-name">{info.name}</span>
                   <span className="camp-count">{count} KD</span>
                   {isYours && <span className="camp-yours-tag">· Yours</span>}
@@ -483,11 +487,24 @@ export function CurrentKvkCard({
             </div>
           </div>
 
-          {/* Action Button: Kingdom ranking */}
-          <div className="my-kvk-actions-grid single-btn">
+          {/* Action buttons: Details + Kingdom ranking */}
+          <div className={`my-kvk-actions-grid single-btn${hasDetails ? ' has-details' : ''}`}>
+            {hasDetails && (
+              <button
+                type="button"
+                className="my-kvk-action-btn"
+                onClick={() => setShowDetails(true)}
+                title={lang === 'vi' ? 'Xem các phe, vương quốc, power, KP và vua trong mùa này' : 'Camps, kingdoms, power, KP and kings of this season'}
+              >
+                <svg className="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9 3 3 5.5v15L9 18l6 3 6-2.5v-15L15 6 9 3zM9 3v15M15 6v15" />
+                </svg>
+                <span>{lang === 'vi' ? 'Chi tiết' : 'Details'}</span>
+              </button>
+            )}
             <button
               type="button"
-              className="my-kvk-action-btn primary full-width"
+              className={`my-kvk-action-btn primary${hasDetails ? '' : ' full-width'}`}
               onClick={onNavigateRanking}
               title={lang === 'vi' ? 'Xem bảng xếp hạng thống đốc Vương quốc 2676 mùa này' : 'Kingdom ranking'}
             >
@@ -577,6 +594,10 @@ export function CurrentKvkCard({
           </div>
         </div>
       </article>
+
+      {showDetails && kvk && (
+        <KvkDetailsModal kvk={kvk} status={status} homeKingdom={HOME_KINGDOM} lang={lang} onClose={closeDetails} />
+      )}
     </div>
   );
 }

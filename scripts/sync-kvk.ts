@@ -22,6 +22,7 @@ const STORY_MAP: Record<number, { codePrefix: string; name: string; cover: strin
   19: { codePrefix: 'C', name: 'King of All Britain', cover: 's19king_of_all_britain_cover.png' },
   20: { codePrefix: 'C', name: 'Song of Troy', cover: 's20song_of_troy_cover.png' },
   21: { codePrefix: 'C', name: 'Mighty Assembly', cover: 's21mighty_assembly_cover.png' },
+  22: { codePrefix: 'C', name: 'March of the Legions', cover: 's22march_of_the_legions_cover.svg' },
 };
 
 function formatCompactNum(num?: number): string {
@@ -83,9 +84,41 @@ async function saveToAll(relPath: string, content: string) {
   }
 }
 
+// Chi tiết từng vương quốc trong mùa KvK (nút Details của khung My KvK):
+// power / KP lấy từ seed-ranking (Top 1200, cùng lựa chọn mặc định với ROKStats), vua lấy từ /api/kingdoms/kings.
+async function fetchKvkKingdoms(latest: any, headers: any) {
+  const soc = Number(latest.storyId) >= 4;
+  const res = await fetch(
+    `https://app.rokstats.online/api/kingdoms/seed-ranking?type=t1200&lkCode=${latest.code}&soc=${soc}`,
+    { headers }
+  );
+  if (!res.ok) throw new Error(`seed-ranking HTTP ${res.status}`);
+  const rows: any[] = (await res.json())?.ranking || [];
+  if (rows.length === 0) throw new Error('seed-ranking không có dữ liệu');
+
+  const kings: Record<string, any> = {};
+  const ids = rows.map((r) => Number(r.kingdom)).filter(Boolean);
+  for (let i = 0; i < ids.length; i += 30) {
+    const r = await fetch(`https://app.rokstats.online/api/kingdoms/kings?kingdoms=${ids.slice(i, i + 30).join(',')}`, { headers })
+      .then((x) => (x.ok ? x.json() : null))
+      .catch(() => null);
+    Object.assign(kings, r?.data?.kings || {});
+  }
+
+  return rows.map((r) => ({
+    kingdom: Number(r.kingdom),
+    camp: Number(r.campNum ?? r.camp),
+    power: r.noData ? 0 : Number(r.power) || 0,
+    kp: r.noData ? 0 : Number(r.kp) || 0,
+    king: kings[r.kingdom]?.playerName || undefined,
+    kingTag: kings[r.kingdom]?.guildAbbr || undefined,
+    updated: r.updated || undefined,
+  }));
+}
+
 // Mùa KvK cho khung "My KvK": mùa đang diễn ra, nếu không có thì mùa gần nhất.
 // Ghi vào kingdom-snapshot.json (trường currentKvk) thay cho dữ liệu viết tay trước đây.
-async function updateCurrentKvk(activeLk: any, lostKingdoms: any[]) {
+async function updateCurrentKvk(activeLk: any, lostKingdoms: any[], headers: any) {
   const latest = activeLk?.code
     ? activeLk
     : [...lostKingdoms]
@@ -97,9 +130,12 @@ async function updateCurrentKvk(activeLk: any, lostKingdoms: any[]) {
   const now = Date.now();
   const open = new Date(latest.openTime).getTime();
   const close = latest.closeTime ? new Date(latest.closeTime).getTime() : NaN;
-  const status = latest.isActive || activeLk?.code === latest.code
-    ? 'active'
-    : Number.isFinite(close) && now >= close ? 'ended' : now < open ? 'upcoming' : 'active';
+  // ROKStats đánh dấu isActive ngay từ lúc chia trại, trước ngày khai chiến → phải so ngày trước.
+  const status = now < open
+    ? 'upcoming'
+    : latest.isActive || activeLk?.code === latest.code
+      ? 'active'
+      : Number.isFinite(close) && now >= close ? 'ended' : 'active';
 
   const participants: any[] = Array.isArray(latest.participants) ? latest.participants : [];
   const homeServer = Number(kingdom) - 1000;
@@ -117,6 +153,15 @@ async function updateCurrentKvk(activeLk: any, lostKingdoms: any[]) {
   } catch {
     snapshot = {};
   }
+  // Lỗi mạng thì giữ danh sách đã lưu của đúng mùa này, không để trống.
+  const previous = snapshot.currentKvk;
+  let kingdoms = previous?.codeNumber === Number(latest.code) ? previous.kingdoms : undefined;
+  try {
+    kingdoms = await fetchKvkKingdoms(latest, headers);
+  } catch (err) {
+    console.warn('⚠️ Không lấy được chi tiết các vương quốc trong KvK:', (err as Error).message);
+  }
+
   snapshot.currentKvk = {
     name: story.name,
     code: `${story.codePrefix}${latest.code}`,
@@ -125,11 +170,14 @@ async function updateCurrentKvk(activeLk: any, lostKingdoms: any[]) {
     storyId: Number(latest.storyId) || undefined,
     startDate: String(latest.openTime).slice(0, 10),
     endDate: latest.closeTime ? String(latest.closeTime).slice(0, 10) : undefined,
+    battleDate: latest.battlePhaseStart ? String(latest.battlePhaseStart).slice(0, 10) : undefined,
+    immigrationDate: latest.immigrationBegins ? String(latest.immigrationBegins).slice(0, 10) : undefined,
     status,
     coverUrl: story.cover ? `/covers/${story.cover}` : '',
     totalKingdoms: participants.length || undefined,
     camps: [...campCounts.entries()].sort((a, b) => a[0] - b[0]).map(([camp, count]) => ({ camp, count })),
     yourCamp: home ? Number(home.campNum ?? home.camp) : undefined,
+    kingdoms,
   };
   await saveToAll('kingdom-snapshot.json', JSON.stringify(snapshot, null, 2));
   console.log(`🗡️ My KvK: ${snapshot.currentKvk.code} (${story.name}) — ${status}`);
@@ -161,7 +209,7 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
   console.log(`Tìm thấy ${orderedCodes.length} mùa KvK của KD ${kingdom}:`, orderedCodes);
 
   try {
-    await updateCurrentKvk(activeLk, lostKingdoms);
+    await updateCurrentKvk(activeLk, lostKingdoms, headers);
   } catch (err) {
     console.warn('⚠️ Không cập nhật được khung My KvK:', (err as Error).message);
   }
@@ -176,8 +224,9 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
     const story = STORY_MAP[storyId] || { codePrefix: 'C', name: 'Lost Kingdom', cover: '' };
     const tier = lkMatch?.tier !== undefined && lkMatch?.tier !== null ? Number(lkMatch.tier) : 0;
     const tierBadge = tier === 1 ? 'S' : tier === 2 ? 'S+' : undefined;
-    const isActive = code === activeLk?.code || lkMatch?.isActive === true;
     const openTime = perfMatch?.openTime || lkMatch?.openTime || '';
+    const isUpcoming = Boolean(openTime) && Date.now() < new Date(openTime).getTime();
+    const isActive = !isUpcoming && (code === activeLk?.code || lkMatch?.isActive === true);
     const closeTime = perfMatch?.closeTime || lkMatch?.closeTime || '';
     const dateFormatted = formatDates(openTime, closeTime);
 
@@ -307,6 +356,7 @@ export async function fetchAndBuildKvkData(headers: any, overviewApiData: any) {
       datesEn: dateFormatted.en,
       datesVi: dateFormatted.vi,
       isActive,
+      isUpcoming,
       perf: perfObj,
       kdPlayersCount: kdPlayers.length,
       players: kdPlayers

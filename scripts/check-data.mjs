@@ -107,6 +107,16 @@ async function main() {
     }
   }
 
+  // 4b. Chi tiết vương quốc trong KvK hiện tại (sync-kvk.ts → currentKvk.kingdoms)
+  const curLk = ov?.activeLostKingdom?.code;
+  if (curLk) {
+    const lk = await fetchJson('kvk-kingdoms', `/api/kingdoms/seed-ranking?type=t1200&lkCode=${curLk}&soc=${Number(ov.activeLostKingdom.storyId) >= 4}`);
+    if (lk && !(Array.isArray(lk.ranking) && lk.ranking.length > 0)) fail('kvk-kingdoms', 'thiếu mảng ranking');
+    else if (lk) expectFields('kvk-kingdoms.ranking[0]', lk.ranking[0], ['kingdom', 'campNum:num', 'power:num', 'kp:num']);
+    const kings = await fetchJson('kvk-kings', `/api/kingdoms/kings?kingdoms=${kingdom}`);
+    if (kings) expectFields('kvk-kings', kings, [`data.kings.${kingdom}.playerName`]);
+  }
+
   // 5. MGE (sync-events.mjs → mge-events.json)
   const mge = await fetchJson('mge', `/api/kingdoms/${kingdom}/mge/events?limit=30&historyScope=kingdom`);
   const events = mge?.data;

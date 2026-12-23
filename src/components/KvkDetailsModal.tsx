@@ -1,0 +1,182 @@
+import { useEffect, useRef, type CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
+import { getCampStyle } from '../lib/kvkCamps';
+import { formatDay, type CurrentKvkInfo } from './CurrentKvkCard';
+
+export interface KvkKingdomRow {
+  kingdom: number;
+  camp: number;
+  power: number;
+  kp: number;
+  king?: string;
+  kingTag?: string;
+  updated?: string;
+}
+
+interface KvkDetailsModalProps {
+  kvk: CurrentKvkInfo;
+  status: 'active' | 'ended' | 'upcoming';
+  homeKingdom: number;
+  lang: 'vi' | 'en';
+  onClose: () => void;
+}
+
+const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 2 });
+const show = (n: number) => (n > 0 ? compact.format(n) : '—');
+
+export function KvkDetailsModal({ kvk, status, homeKingdom, lang, onClose }: KvkDetailsModalProps) {
+  const vi = lang === 'vi';
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    const prevOverflow = document.body.style.overflow;
+    const prevFocus = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prevOverflow;
+      prevFocus?.focus({ preventScroll: true });
+    };
+  }, [onClose]);
+
+  const rows = kvk.kingdoms ?? [];
+  const camps = [...new Set(rows.map((r) => r.camp))].sort((a, b) => a - b).map((camp) => {
+    const kingdoms = rows.filter((r) => r.camp === camp).sort((a, b) => b.power - a.power);
+    return {
+      camp,
+      ...getCampStyle(kvk.storyId, camp),
+      kingdoms,
+      power: kingdoms.reduce((n, r) => n + r.power, 0),
+      kp: kingdoms.reduce((n, r) => n + r.kp, 0),
+    };
+  });
+  const updated = rows.reduce<string | undefined>((max, r) => (r.updated && (!max || r.updated > max) ? r.updated : max), undefined);
+
+  const statusLabel = {
+    upcoming: vi ? 'Chuẩn bị' : 'Preparation',
+    active: vi ? 'Đang diễn ra' : 'In progress',
+    ended: vi ? 'Đã kết thúc' : 'Ended',
+  }[status];
+
+  const dates = [
+    { label: vi ? 'Khai chiến' : 'War phase', value: kvk.battleDate || kvk.startDate },
+    { label: vi ? 'Di dân' : 'Immigration', value: kvk.immigrationDate },
+    { label: vi ? 'Kết thúc' : 'Ends', value: kvk.endDate },
+  ].filter((d) => d.value);
+
+  const compare = [
+    { key: 'power' as const, label: 'Power' },
+    { key: 'kp' as const, label: 'Kill Points' },
+  ];
+
+  return createPortal(
+    <div className="kvk-details-overlay" onClick={onClose}>
+      <div
+        className="kvk-details-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="kvk-details-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button ref={closeRef} type="button" className="gov-detail-close" onClick={onClose} aria-label={vi ? 'Đóng' : 'Close'}>
+          ✕
+        </button>
+
+        <header className="kvk-details-head">
+          <h3 id="kvk-details-title">{kvk.name}</h3>
+          <div className="gov-detail-meta">
+            <span className="gov-detail-chip">{kvk.code}</span>
+            <span className={`my-kvk-status-pill ${status}`}>{statusLabel}</span>
+            <span className="kvk-details-count">
+              {rows.length} {vi ? 'vương quốc' : 'kingdoms'} · {camps.length} {vi ? 'phe' : 'camps'}
+            </span>
+          </div>
+          <dl className="kvk-details-dates">
+            {dates.map((d) => (
+              <div key={d.label}>
+                <dt>{d.label}</dt>
+                <dd>{formatDay(d.value, lang)}</dd>
+              </div>
+            ))}
+          </dl>
+        </header>
+
+        <div className="kvk-details-compare">
+          {compare.map(({ key, label }) => {
+            const total = camps.reduce((n, c) => n + c[key], 0) || 1;
+            return (
+              <div className="kvk-details-compare-row" key={key}>
+                <span>{label}</span>
+                <div className="kvk-details-bar">
+                  {camps.map((c) => (
+                    <i
+                      key={c.camp}
+                      style={{ flexGrow: c[key] / total, '--camp': c.color } as CSSProperties}
+                      title={`${c.name}: ${show(c[key])}`}
+                    >
+                      {((c[key] / total) * 100).toFixed(0)}%
+                    </i>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="kvk-details-camps">
+          {camps.map((c) => (
+            <section
+              key={c.camp}
+              className={`kvk-details-camp${c.camp === kvk.yourCamp ? ' is-yours' : ''}`}
+              style={{ '--camp': c.color } as CSSProperties}
+            >
+              <div className="kvk-details-camp-head">
+                <h4>
+                  {c.name}
+                  {c.camp === kvk.yourCamp && <em>{vi ? 'Phe mình' : 'Yours'}</em>}
+                </h4>
+                <p>
+                  <b>{show(c.power)}</b> power · <b>{show(c.kp)}</b> KP
+                </p>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">KD</th>
+                    <th scope="col" className="num">Power</th>
+                    <th scope="col" className="num">KP</th>
+                    <th scope="col">{vi ? 'Vua' : 'King'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {c.kingdoms.map((r) => (
+                    <tr key={r.kingdom} className={r.kingdom === homeKingdom ? 'is-home' : undefined}>
+                      <th scope="row">#{r.kingdom}</th>
+                      <td className="num">{show(r.power)}</td>
+                      <td className="num">{show(r.kp)}</td>
+                      <td className="king" title={r.king}>
+                        {r.kingTag && <small>[{r.kingTag}]</small>} {r.king || '—'}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          ))}
+        </div>
+
+        <p className="kvk-details-note">
+          {vi
+            ? `Power và KP tính trên 1.200 người mạnh nhất mỗi vương quốc. Nguồn ROKStats, cập nhật ${formatDay(updated, lang)}.`
+            : `Power and KP cover each kingdom's top 1,200 players. Source: ROKStats, updated ${formatDay(updated, lang)}.`}
+        </p>
+      </div>
+    </div>,
+    document.body
+  );
+}
