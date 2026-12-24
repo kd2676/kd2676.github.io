@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2026-12-18",
+  "capturedAt": "2026-12-22",
   "kingdom": "Zipporania",
-  "globalRank": 1735,
+  "globalRank": 1726,
   "opened": "10/02/2022",
   "king": "Sen 3",
   "kingAlliance": "[ROFF] Rise of FinalFantasy",
@@ -11,17 +11,17 @@
     "allianceTag": "ROFF",
     "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-06-17/DC9EAB76ECE7575ADED511B929BEEA2F_250x250.jpg",
     "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png",
-    "sinceDate": "2026-12-19T00:59:51.354Z",
-    "since": "Since 1 day ago",
-    "sinceVi": "Từ 1 ngày trước"
+    "sinceDate": "2026-12-23T22:31:51.958Z",
+    "since": "Since 3 hours ago",
+    "sinceVi": "Từ 3 giờ trước"
   },
   "recentKings": [
     {
       "name": "Sent0sa",
       "alliance": "[ROFF] Rise of FinalFantasy",
       "allianceTag": "ROFF",
-      "dates": "Dec 18, 2026 — Dec 19, 2026",
-      "datesVi": "18/12/2026 — 19/12/2026",
+      "dates": "Dec 23, 2026 — Dec 23, 2026",
+      "datesVi": "23/12/2026 — 23/12/2026",
       "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-12-14/42DDA98128917CAB2B44B410ABBE0967_250x250.jpg",
       "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_144.png"
     },
@@ -29,8 +29,8 @@
       "name": "Sen 3",
       "alliance": "[ROFF] Rise of FinalFantasy",
       "allianceTag": "ROFF",
-      "dates": "Dec 17, 2026 — Dec 18, 2026",
-      "datesVi": "17/12/2026 — 18/12/2026",
+      "dates": "Dec 23, 2026 — Dec 23, 2026",
+      "datesVi": "23/12/2026 — 23/12/2026",
       "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-06-17/DC9EAB76ECE7575ADED511B929BEEA2F_250x250.jpg",
       "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
     },
@@ -38,8 +38,8 @@
       "name": "Sent0sa",
       "alliance": "[ROFF] Rise of FinalFantasy",
       "allianceTag": "ROFF",
-      "dates": "Dec 17, 2026 — Dec 17, 2026",
-      "datesVi": "17/12/2026 — 17/12/2026",
+      "dates": "Dec 23, 2026 — Dec 23, 2026",
+      "datesVi": "23/12/2026 — 23/12/2026",
       "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-12-14/42DDA98128917CAB2B44B410ABBE0967_250x250.jpg",
       "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_144.png"
     },
@@ -47,8 +47,8 @@
       "name": "Sen 3",
       "alliance": "[ROFF] Rise of FinalFantasy",
       "allianceTag": "ROFF",
-      "dates": "Dec 17, 2026 — Dec 17, 2026",
-      "datesVi": "17/12/2026 — 17/12/2026",
+      "dates": "Dec 22, 2026 — Dec 23, 2026",
+      "datesVi": "22/12/2026 — 23/12/2026",
       "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2025-06-17/DC9EAB76ECE7575ADED511B929BEEA2F_250x250.jpg",
       "avatarFrame": "http://imimg.lilithcdn.com/roc/img_ProfileBg220x220_a.png"
     },
@@ -56,8 +56,8 @@
       "name": "Sent0sa",
       "alliance": "[ROFF] Rise of FinalFantasy",
       "allianceTag": "ROFF",
-      "dates": "Dec 16, 2026 — Dec 17, 2026",
-      "datesVi": "16/12/2026 — 17/12/2026",
+      "dates": "Dec 22, 2026 — Dec 22, 2026",
+      "datesVi": "22/12/2026 — 22/12/2026",
       "avatar": "https://plat-fau-global.lilithgame.com/p/astc/IM/10043/0/97142368/2026-12-14/42DDA98128917CAB2B44B410ABBE0967_250x250.jpg",
       "avatarFrame": "http://imimg.lilithcdn.com/roc/img_AvatarFrame_144.png"
     }
@@ -109,7 +109,7 @@
       "key": "power",
       "label": "Power",
       "grade": "D",
-      "percentile": 18.54
+      "percentile": 18.59
     },
     {
       "key": "tech",
@@ -252,7 +252,7 @@
         "camp": 3,
         "power": 8689623068,
         "kp": 172722551865,
-        "king": "Thangnx2",
+        "king": "ᵛⁿˢThangNX",
         "kingTag": "VNer",
         "updated": "2026-12-23T02:48:41.093Z"
       },
@@ -270,7 +270,7 @@
         "camp": 2,
         "power": 8492398022,
         "kp": 163001508034,
-        "king": "Saltywanker",
+        "king": "屮AmerLin屮",
         "kingTag": "39FX",
         "updated": "2026-12-23T00:06:09.408Z"
       },
@@ -342,7 +342,7 @@
         "camp": 4,
         "power": 8032957650,
         "kp": 194798980695,
-        "king": "Sent0sa",
+        "king": "Sen 3",
         "kingTag": "ROFF",
         "updated": "2026-12-23T02:42:13.605Z"
       },
@@ -378,7 +378,7 @@
         "camp": 4,
         "power": 6698328370,
         "kp": 160856935462,
-        "king": "AdaStéph",
+        "king": "Siege55",
         "kingTag": "IKoM",
         "updated": "2026-12-23T02:42:54.092Z"
       },
@@ -578,34 +578,18 @@
     }
   ],
   "kingdomStats": {
-    "day": "2026-12-18",
-    "updatedAt": "2026-12-19T05:30:27.623Z",
-    "power": 8050911954,
-    "killPoints": 194817959983,
-    "dead": 1482408320,
-    "t4Kills": 4760269164,
-    "t5Kills": 7248589512,
-    "changePower": 31961595,
-    "changeKill": 1277439469,
-    "changeDead": 10838550,
+    "day": "2026-12-22",
+    "updatedAt": "2026-12-23T04:09:17.523Z",
+    "power": 8032957650,
+    "killPoints": 194798980695,
+    "dead": 1483595630,
+    "t4Kills": 4757489247,
+    "t5Kills": 7249817691,
+    "changePower": -4729425,
+    "changeKill": -314890,
+    "changeDead": -270511,
     "trend": {
       "power": [
-        {
-          "x": "2026-11-20",
-          "y": 7655190446
-        },
-        {
-          "x": "2026-11-21",
-          "y": 7626845007
-        },
-        {
-          "x": "2026-11-22",
-          "y": 7649432783
-        },
-        {
-          "x": "2026-11-23",
-          "y": 7653164232
-        },
         {
           "x": "2026-11-24",
           "y": 7711305821
@@ -709,25 +693,25 @@
         {
           "x": "2026-12-19",
           "y": 8050911954
+        },
+        {
+          "x": "2026-12-20",
+          "y": 8042885735
+        },
+        {
+          "x": "2026-12-21",
+          "y": 8052619148
+        },
+        {
+          "x": "2026-12-22",
+          "y": 8037687075
+        },
+        {
+          "x": "2026-12-23",
+          "y": 8032957650
         }
       ],
       "kill": [
-        {
-          "x": "2026-11-20",
-          "y": 177941872507
-        },
-        {
-          "x": "2026-11-21",
-          "y": 177895285495
-        },
-        {
-          "x": "2026-11-22",
-          "y": 178019775297
-        },
-        {
-          "x": "2026-11-23",
-          "y": 178019755424
-        },
         {
           "x": "2026-11-24",
           "y": 178020900481
@@ -831,25 +815,25 @@
         {
           "x": "2026-12-19",
           "y": 194817959983
+        },
+        {
+          "x": "2026-12-20",
+          "y": 194872902273
+        },
+        {
+          "x": "2026-12-21",
+          "y": 194852450946
+        },
+        {
+          "x": "2026-12-22",
+          "y": 194799295585
+        },
+        {
+          "x": "2026-12-23",
+          "y": 194798980695
         }
       ],
       "dead": [
-        {
-          "x": "2026-11-20",
-          "y": 1418036333
-        },
-        {
-          "x": "2026-11-21",
-          "y": 1411377479
-        },
-        {
-          "x": "2026-11-22",
-          "y": 1422497554
-        },
-        {
-          "x": "2026-11-23",
-          "y": 1422448726
-        },
         {
           "x": "2026-11-24",
           "y": 1424273496
@@ -953,35 +937,35 @@
         {
           "x": "2026-12-19",
           "y": 1482408320
+        },
+        {
+          "x": "2026-12-20",
+          "y": 1483500996
+        },
+        {
+          "x": "2026-12-21",
+          "y": 1486230417
+        },
+        {
+          "x": "2026-12-22",
+          "y": 1483866141
+        },
+        {
+          "x": "2026-12-23",
+          "y": 1483595630
         }
       ]
     },
     "top300": {
-      "power": 5560846802,
-      "killPoints": 194594144461,
-      "dead": 1375748576,
-      "troopPower": 1633289216,
-      "ch25Count": 115,
-      "maxAcclaim": 325085570,
+      "power": 5549628889,
+      "killPoints": 194568514015,
+      "dead": 1377061045,
+      "troopPower": 1631465336,
+      "ch25Count": 114,
+      "maxAcclaim": 325122372,
       "players": 300,
-      "scannedAt": "2026-12-19T05:03:10.035Z",
+      "scannedAt": "2026-12-23T02:42:13.605Z",
       "trendPower": [
-        {
-          "x": "2026-11-18",
-          "y": 5233567582
-        },
-        {
-          "x": "2026-11-20",
-          "y": 5285789185
-        },
-        {
-          "x": "2026-11-21",
-          "y": 5284748353
-        },
-        {
-          "x": "2026-11-22",
-          "y": 5281398480
-        },
         {
           "x": "2026-11-23",
           "y": 5297849659
@@ -1085,6 +1069,22 @@
         {
           "x": "2026-12-19",
           "y": 5560846802
+        },
+        {
+          "x": "2026-12-20",
+          "y": 5540867758
+        },
+        {
+          "x": "2026-12-21",
+          "y": 5554601759
+        },
+        {
+          "x": "2026-12-22",
+          "y": 5544284115
+        },
+        {
+          "x": "2026-12-23",
+          "y": 5549628889
         }
       ]
     }

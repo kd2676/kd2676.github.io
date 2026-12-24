@@ -146,11 +146,17 @@ async function main() {
   if (zen && !(Array.isArray(tasks) && tasks.length > 0)) fail('zenith', 'thiếu data.tasks');
   else if (tasks) {
     expectFields('zenith.tasks[0]', tasks[0], ['taskId', 'label', 'startDate', 'endDate']);
-    const kds = await fetchJson('zenith-kingdoms', `/api/events/zenith/kingdoms?taskId=${tasks[0].taskId}`);
+    // A season that has not started yet only lists a guessed district (source "formula"),
+    // without KD 2676 and without a ranking: check the newest season that has started.
+    const started = tasks
+      .filter((t) => new Date(t.startDate).getTime() <= Date.now())
+      .sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime());
+    const task = started[0] || tasks[0];
+    const kds = await fetchJson('zenith-kingdoms', `/api/events/zenith/kingdoms?taskId=${task.taskId}`);
     const district = kds?.data?.districts?.find((d) => d.kingdoms?.some((k) => String(k.kingdom) === kingdom));
     if (kds && !district) fail('zenith-kingdoms', `không tìm thấy district chứa KD ${kingdom}`);
     if (district) {
-      const zr = await fetchJson('zenith-ranking', `/api/events/zenith/ranking?taskId=${tasks[0].taskId}&districtId=${district.districtId}`);
+      const zr = await fetchJson('zenith-ranking', `/api/events/zenith/ranking?taskId=${task.taskId}&districtId=${district.districtId}`);
       if (zr && !(Array.isArray(zr.data) && zr.data.length > 0)) fail('zenith-ranking', 'data không phải mảng không rỗng');
       else if (zr) expectFields('zenith-ranking.data[0]', zr.data[0], ['playerId', 'rank:num', 'score', 'name', 'serverId:num']);
     }
